@@ -1,4 +1,4 @@
-package model;
+package model.contract;
 
 public enum ContractStatus {
   ARCHIVED,
