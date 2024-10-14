@@ -8,7 +8,7 @@ public class Contract {
   private Item item;
   private Member borrower;
   private Member lender;
-  private int startDate; // startDay variable name?
+  private int startDate;
   private int endDate;
   private int totalCost;
   private ContractStatus status;
@@ -35,11 +35,7 @@ public class Contract {
     this.totalCost = totalCost;
     this.status = status;
 
-    try {
-      validateLenderCredits(lender.getCredits());
-    } catch (Exception e) {
-      // TODO: handle exception
-    }
+    validateBorrowerCredits(totalCost); // Throws error
   }
 
   /**
@@ -58,9 +54,16 @@ public class Contract {
     this.status = other.status;
   }
 
-  private void validateLenderCredits(int credits) {
+  // Functional requirement 3.1.2
+  /**
+   * Validates that borrower has enough credits to borrow item
+   *
+   * @param credits - The borrower's current credit balance
+   * @throws Error - If lender does not ahve enough credits
+   */
+  private void validateBorrowerCredits(int credits) {
     if (credits < this.totalCost) {
-      throw new Error('The lender does not have enough credits.')
+      throw new Error("The lender does not have enough credits.")
     }
   }
 }
