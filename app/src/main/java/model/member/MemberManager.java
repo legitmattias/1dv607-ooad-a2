@@ -9,6 +9,14 @@ public class MemberManager {
   private MemberFactory memberFactory = new MemberFactory();
   private int currentDay;
 
+  public MemberManager (int currentDay) {
+    this.setCurrentDay (currentDay);
+  }
+
+  private void setCurrentDay (int currentDay) {
+    this.currentDay = currentDay;
+  }
+
   public ArrayList<Member> getMembers () {
     return members.stream()
       .map(Member::new)
