@@ -4,9 +4,11 @@ import java.util.ArrayList;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
+import model.utils.IdGenerator;
+
 public class MemberManager {
   private ArrayList<Member> members = new ArrayList<Member>();
-  private MemberFactory memberFactory = new MemberFactory();
+  private MemberFactory memberFactory = new MemberFactory(new IdGenerator());
   private int currentDay;
 
   public MemberManager (int currentDay) {
