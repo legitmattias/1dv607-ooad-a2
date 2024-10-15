@@ -1,5 +1,8 @@
 package model.contract;
 
+import model.item;
+import model.member;
+
 public class ContractFactory {
   public Contract createContract(
       Item item,

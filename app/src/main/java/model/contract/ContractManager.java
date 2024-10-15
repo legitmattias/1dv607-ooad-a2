@@ -2,6 +2,7 @@ package model.contract;
 
 import java.util.ArrayList;
 import java.util.Optional;
+import model.time;
 
 public class ContractManager implements TimeObserver {
   private ArrayList<Contract> contracts;

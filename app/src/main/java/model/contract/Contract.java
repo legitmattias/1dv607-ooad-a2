@@ -2,6 +2,8 @@ package model.contract;
 
 // import item
 // import member
+import model.member;
+import model.item;
 
 public class Contract {
   private String id;
