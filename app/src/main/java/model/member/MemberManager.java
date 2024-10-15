@@ -10,7 +10,7 @@ public class MemberManager {
   private int currentDay;
 
   public MemberManager (int currentDay) {
-    this.setCurrentDay (currentDay);
+    this.setCurrentDay(currentDay);
   }
 
   private void setCurrentDay (int currentDay) {
