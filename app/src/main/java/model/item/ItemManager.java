@@ -24,10 +24,17 @@ public class ItemManager {
         // Method implementation
     }
 
+    // Method to find an item by id
     public Optional<Item> getItemById(String id) {
-        // Method implementation
-        return Optional.empty();
-    }
+      for (Item item : items) {
+          // If the item's id matches the given id, return it wrapped in Optional (.isPresent() = true).
+          if (item.getId().equals(id)) {
+              return Optional.of(item);
+          }
+      }
+      // If no match, Optional is empty (.isPresent() = false).
+      return Optional.empty();
+  }
 
     public ArrayList<Item> getItemsOfMember(Member member) {
         // Method implementation
