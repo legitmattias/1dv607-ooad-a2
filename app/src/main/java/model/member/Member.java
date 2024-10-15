@@ -1,5 +1,7 @@
 package model.member;
 
+import java.util.Objects;
+
 public class Member {
   private String id;
   private String name;
@@ -22,6 +24,23 @@ public class Member {
     this.setEmail(other.getEmail());
     this.setPhonenumber(other.getPhonenumber());
     this.setCreationDay(other.getCreationDay());
+  }
+
+  public boolean equals (Object object) {
+    if (this == object) {
+      return true;
+    }
+
+    if (object == null || getClass() != object.getClass()) {
+      return false;
+    }
+
+    Member member = (Member) object;
+    return this.id.equals(member.getId());
+  }
+
+  public int hashCode () {
+    return Objects.hash(this.getId());
   }
 
   public String getId () {
