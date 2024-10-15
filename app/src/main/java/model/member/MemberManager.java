@@ -29,11 +29,11 @@ public class MemberManager {
   }
 
   public void updateMember (Member member) {
-    if (isEmailAvailable(member.getEmail())) {
+    if (isEmailTaken(member.getEmail())) {
       throw new IllegalArgumentException("Email is taken");
     }
     
-    if (isPhonenumberAvailable(member.getPhonenumber())) {
+    if (isPhonenumberTaken(member.getPhonenumber())) {
       throw new IllegalArgumentException("phone number is taken");
     }
 
@@ -46,11 +46,11 @@ public class MemberManager {
   }
 
   public void addMember (String name, String email, String phonenumber) {
-    if (isEmailAvailable(email)) {
+    if (isEmailTaken(email)) {
         throw new IllegalArgumentException("Email is taken");
       }
       
-    if (isPhonenumberAvailable(phonenumber)) {
+    if (isPhonenumberTaken(phonenumber)) {
       throw new IllegalArgumentException("phone number is taken");
     }
 
@@ -61,12 +61,12 @@ public class MemberManager {
     members.remove(member);
   }
 
-  private boolean isEmailAvailable (String email) {
+  private boolean isEmailTaken (String email) {
     return members.stream()
       .anyMatch(member -> email.equals(member.getEmail()));
   }
 
-  private boolean isPhonenumberAvailable (String phonenumber) {
+  private boolean isPhonenumberTaken (String phonenumber) {
     return members.stream()
       .anyMatch(member -> phonenumber.equals(member.getPhonenumber()));
   }
