@@ -75,10 +75,11 @@ public class Contract {
    * @return The id property
    */
   public String getId() {
-    return id;
+    return this.id;
   }
 
   public Item getItem() {
+    return this.item;
   }
 
   public Member getBorrower() {
@@ -90,18 +91,18 @@ public class Contract {
   }
 
   public int getStartDate() {
-    return startDate;
+    return this.startDate;
   }
 
   public int getEndDate() {
-    return endDate;
+    return this.endDate;
   }
 
   public int getTotalCost() {
-    return totalCost;
+    return this.totalCost;
   }
 
   public ContractStatus getStatus() {
-    return status;
+    return this.status;
   }
 }
