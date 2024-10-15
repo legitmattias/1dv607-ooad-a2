@@ -27,7 +27,7 @@ public class Contract {
    * @param totalCost - Total cost of the rental
    * @param status - Archived, Active, or Future
    */
-  Contract (String id, Item item, Member borrower, Member lender, int startDate, int endDate, int totalCost, ContractStatus status) {
+  public Contract (String id, Item item, Member borrower, Member lender, int startDate, int endDate, int totalCost, ContractStatus status) {
     this.id = id;
     this.item = item;
     this.borrower = borrower;
@@ -45,15 +45,15 @@ public class Contract {
    *
    * @param other - The contract to copy. 
    */
-  Contract (Contract other) {
-    this.id = other.id;
-    this.item = other.item;
-    this.borrower = other.borrower;
-    this.lender = other.lender;
-    this.startDate = other.startDate;
-    this.endDate = other.endDate;
-    this.totalCost = other.totalCost;
-    this.status = other.status;
+  public Contract (Contract other) {
+    this.id = other.getId();
+    this.item = other.getItem();
+    this.borrower = other.getBorrower();
+    this.lender = other.getLender();
+    this.startDate = other.getStartDate();
+    this.endDate = other.getEndDate();
+    this.totalCost = other.getTotalCost();
+    this.status = other.getStatus();
   }
 
   // Functional requirement 3.1.2
@@ -65,7 +65,43 @@ public class Contract {
    */
   private void validateBorrowerCredits(int credits) {
     if (credits < this.totalCost) {
-      throw new Error("The lender does not have enough credits.")
+      throw new Error("The borrower does not have enough credits.");
     }
+  }
+
+  /**
+   * Returns the id of the contract.
+   * 
+   * @return The id property
+   */
+  public String getId() {
+    return id;
+  }
+
+  public Item getItem() {
+  }
+
+  public Member getBorrower() {
+    return borrower;
+  }
+  
+  public Member getLender() {
+    return this.lender;
+  }
+
+  public int getStartDate() {
+    return startDate;
+  }
+
+  public int getEndDate() {
+    return endDate;
+  }
+
+  public int getTotalCost() {
+    return totalCost;
+  }
+
+  public ContractStatus getStatus() {
+    return status;
   }
 }
