@@ -1,9 +1,8 @@
 package model.contract;
 
-// import item
-// import member
-import model.member;
-import model.item;
+
+// import model.member.Member;
+// import model.item.Item;
 
 public class Contract {
   private String id;
@@ -26,6 +25,7 @@ public class Contract {
    * @param endDate - The last day the contract is active
    * @param totalCost - Total cost of the rental
    * @param status - Archived, Active, or Future
+   * @throws Error - If the borrower does not have enough credits
    */
   public Contract (String id, Item item, Member borrower, Member lender, int startDate, int endDate, int totalCost, ContractStatus status) {
     this.id = id;
@@ -61,7 +61,7 @@ public class Contract {
    * Validates that borrower has enough credits to borrow item
    *
    * @param credits - The borrower's current credit balance
-   * @throws Error - If lender does not ahve enough credits
+   * @throws Error - If lender does not have enough credits
    */
   private void validateBorrowerCredits(int credits) {
     if (credits < this.totalCost) {
