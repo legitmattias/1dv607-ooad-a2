@@ -22,24 +22,24 @@ public class ContractManager implements TimeObserver {
    * @param item - The item the contract should cover
    * @param borrower - The member that borrows the item
    * @param lender - The member that lends the item
-   * @param startDate - The day which the contract starts being active
-   * @param endDate - The last day the contract is active
+   * @param startDay - The day which the contract starts being active
+   * @param endDay - The last day the contract is active
    * @param totalCost - The total amount of credits for borrowing the item during the given time period
    */
   public void addContract(
     Item item,
     Member borrower,
     Member lender,
-    int startDate,
-    int endDate,
+    int startDay,
+    int endDay,
     int totalCost
   ) {
     contracts.add(contractFactory.createContract(
       item,
       borrower,
       lender,
-      startDate,
-      endDate,
+      startDay,
+      endDay,
       totalCost
     ));
   }
@@ -50,6 +50,7 @@ public class ContractManager implements TimeObserver {
    * @param contract
    */
   public void updateContract(Contract contract) {
+    // TODO
   }
 
   /**
@@ -59,6 +60,7 @@ public class ContractManager implements TimeObserver {
    * @return The contract with the passed id
    */
   public Optional<Contract> getContractById(String id) {
+    // TODO
   } 
 
   /**
@@ -68,6 +70,7 @@ public class ContractManager implements TimeObserver {
    * @return The active contract of the item
    */
   public Optional<Contract> getActiveContractOfItem(Item item) {
+    // TODO
   }
 
   /**
@@ -77,6 +80,7 @@ public class ContractManager implements TimeObserver {
    * @return The archived contracts of the item
    */
   public ArrayList<Contract> getArchivedContractsOfItem(Item item) {
+    // TODO
   }
 
   /**
@@ -86,6 +90,23 @@ public class ContractManager implements TimeObserver {
    * @return The future contracts of the item
    */
   public ArrayList<Contract> getFutureContractsOfItem(Item item) {
+    // TODO
+  }
+
+  /**
+   * Updates the status of all contracts
+   */
+  private void updateStatusOfContracts() {
+    // TODO
+  }
+
+  /**
+   * Returns the status of the contract
+   *
+   * @return The status of the contract
+   */
+  private ContractStatus calculateContractStatus(int startDay, int endDay) {
+    // TODO
   }
 
   /**
@@ -93,5 +114,6 @@ public class ContractManager implements TimeObserver {
    */
   @Override
   public void onDayAdvance() {
+    //TODO
   }
 }
