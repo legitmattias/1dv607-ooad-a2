@@ -105,7 +105,7 @@ public class ContractManager implements TimeObserver {
    *
    * @return The status of the contract
    */
-  private ContractStatus calculateContractStatus(int startDay, int endDay) {
+  private ContractStatus determineContractStatus(int startDay, int endDay) {
     // TODO
   }
 
