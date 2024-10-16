@@ -9,8 +9,8 @@ public class Contract {
   private Item item;
   private Member borrower;
   private Member lender;
-  private int startDate;
-  private int endDate;
+  private int startDay;
+  private int endDay;
   private int totalCost;
   private ContractStatus status;
 
@@ -21,19 +21,19 @@ public class Contract {
    * @param item - The item the contract should involve
    * @param borrower - The member that borrows the item
    * @param lender - The member that lends the item
-   * @param startDate - The first day of the contract period
-   * @param endDate - The last day the contract is active
+   * @param startDay - The first day of the contract period
+   * @param endDay - The last day the contract is active
    * @param totalCost - Total cost of the rental
    * @param status - Archived, Active, or Future
    * @throws Error - If the borrower does not have enough credits
    */
-  public Contract (String id, Item item, Member borrower, Member lender, int startDate, int endDate, int totalCost, ContractStatus status) {
+  public Contract (String id, Item item, Member borrower, Member lender, int startDay, int endDay, int totalCost, ContractStatus status) {
     this.id = id;
     this.item = item;
     this.borrower = borrower;
     this.lender = lender;
-    this.startDate = startDate;
-    this.endDate = endDate;
+    this.startDay = startDay;
+    this.endDay = endDay;
     this.totalCost = totalCost;
     this.status = status;
 
@@ -50,8 +50,8 @@ public class Contract {
     this.item = other.getItem();
     this.borrower = other.getBorrower();
     this.lender = other.getLender();
-    this.startDate = other.getStartDate();
-    this.endDate = other.getEndDate();
+    this.startDay = other.getStartDay();
+    this.endDay = other.getEndDay();
     this.totalCost = other.getTotalCost();
     this.status = other.getStatus();
   }
@@ -79,23 +79,23 @@ public class Contract {
   }
 
   public Item getItem() {
-    return this.item;
+    // TODO
   }
 
   public Member getBorrower() {
-    return borrower;
+    // TODO
   }
   
   public Member getLender() {
-    return this.lender;
+    // TODO
   }
 
-  public int getStartDate() {
-    return this.startDate;
+  public int getStartDay() {
+    return this.startDay;
   }
 
-  public int getEndDate() {
-    return this.endDate;
+  public int getEndDay() {
+    return this.endDay;
   }
 
   public int getTotalCost() {

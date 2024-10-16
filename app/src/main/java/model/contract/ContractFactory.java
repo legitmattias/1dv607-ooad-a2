@@ -18,8 +18,8 @@ public class ContractFactory {
    * @param item - The item the contract should involve
    * @param borrower - The member that borrows the item
    * @param lender - The member that lends the item
-   * @param startDate - The first day of the contract period
-   * @param endDate - The last day the contract is active
+   * @param startDay - The first day of the contract period
+   * @param endDay - The last day the contract is active
    * @param totalCost - Total cost of the rental
    * @return - A Contract instance
    */
@@ -27,8 +27,8 @@ public class ContractFactory {
     Item item,
     Member borrower,
     Member lender,
-    int startDate,
-    int endDate,
+    int startDay,
+    int endDay,
     int totalCost
   ) {
     return new Contract(
@@ -36,8 +36,8 @@ public class ContractFactory {
       item,
       borrower,
       lender,
-      startDate,
-      endDate,
+      startDay,
+      endDay,
       totalCost
     );
   }
