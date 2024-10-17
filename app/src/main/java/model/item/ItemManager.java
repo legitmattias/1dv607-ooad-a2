@@ -66,13 +66,29 @@ public class ItemManager {
     return Optional.empty();
   }
 
+  /**
+   * Retrieves all items owned by a member.
+   *
+   * @param member the owner of the items.
+   * @return a list of items owned by the member.
+   */
   public ArrayList<Item> getItemsOfMember(Member member) {
-    // Method implementation
-    return new ArrayList<>();
+    ArrayList<Item> memberItems = new ArrayList<>();
+    for (Item item : items) {
+      if (item.getOwner().equals(member)) {
+        memberItems.add(item);
+      }
+    }
+    return memberItems;
   }
 
+  /**
+   * Deletes an item from the list.
+   *
+   * @param item the item to delete.
+   */
   public void deleteItem(Item item) {
-    // Method implementation
+    items.remove(item);
   }
 
   /**
