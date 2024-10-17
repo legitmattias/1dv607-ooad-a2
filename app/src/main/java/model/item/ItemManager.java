@@ -2,6 +2,7 @@ package model.item;
 
 import java.util.ArrayList;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 import model.member.Member;
 import model.utils.IdGenerator;
@@ -55,16 +56,11 @@ public class ItemManager {
 
   // Method to find an item by id
   public Optional<Item> getItemById(String id) {
-    for (Item item : items) {
-      // If the item's id matches the given id, return it wrapped in Optional
-      // (.isPresent() = true).
-      if (item.getId().equals(id)) {
-        return Optional.of(item);
-      }
-    }
-    // If no match, Optional is empty (.isPresent() = false).
-    return Optional.empty();
-  }
+    return items.stream()
+        .filter(item -> id.equals(item.getId()))
+        .findFirst()
+        .map(item -> new Item(item));
+}
 
   /**
    * Retrieves all items owned by a member.
@@ -73,14 +69,10 @@ public class ItemManager {
    * @return a list of items owned by the member.
    */
   public ArrayList<Item> getItemsOfMember(Member member) {
-    ArrayList<Item> memberItems = new ArrayList<>();
-    for (Item item : items) {
-      if (item.getOwner().equals(member)) {
-        memberItems.add(item);
-      }
-    }
-    return memberItems;
-  }
+    return items.stream()
+        .filter(item -> item.getOwner().equals(member))
+        .collect(Collectors.toCollection(ArrayList::new));
+}
 
   /**
    * Deletes an item from the list.
