@@ -2,8 +2,11 @@ package model.contract;
 
 import java.util.ArrayList;
 import java.util.Optional;
-// import model.time.TimeObserver;
+import java.util.stream.Collectors;
 
+import model.item.Item;
+import model.member.Member;
+import model.time.TimeObserver;
 import model.utils.IdGenerator;
 
 public class ContractManager implements TimeObserver {
@@ -15,6 +18,14 @@ public class ContractManager implements TimeObserver {
     this.contracts = new ArrayList<Contract>();
     this.contractFactory = new ContractFactory(new IdGenerator());
   }
+
+  /**
+   * 
+   * @param source
+   */
+  // public void loadData(DataSource source) {
+  //   // TODO
+  // }
 
   /**
    * Creates a contract and adds it to the array of contracts
@@ -40,17 +51,9 @@ public class ContractManager implements TimeObserver {
       lender,
       startDay,
       endDay,
-      totalCost
+      totalCost,
+      determineContractStatus(startDay, endDay)
     ));
-  }
-
-  /**
-   * Updates the contract with new data
-   *
-   * @param contract
-   */
-  public void updateContract(Contract contract) {
-    // TODO
   }
 
   /**
@@ -60,7 +63,10 @@ public class ContractManager implements TimeObserver {
    * @return The contract with the passed id
    */
   public Optional<Contract> getContractById(String id) {
-    // TODO
+    return contracts.stream()
+      .filter(contract -> id.equals(contract.getId()))
+      .findFirst()
+      .map(contract -> new Contract(contract));
   } 
 
   /**
@@ -70,7 +76,10 @@ public class ContractManager implements TimeObserver {
    * @return The active contract of the item
    */
   public Optional<Contract> getActiveContractOfItem(Item item) {
-    // TODO
+    return contracts.stream()
+      .filter(contract -> 
+        item.equals(contract.getItem()) && contract.getStatus() == ContractStatus.ACTIVE)
+      .findFirst();
   }
 
   /**
@@ -81,6 +90,11 @@ public class ContractManager implements TimeObserver {
    */
   public ArrayList<Contract> getArchivedContractsOfItem(Item item) {
     // TODO
+    return contracts.stream()
+      .filter(contract -> 
+        item.equals(contract.getItem()) && contract.getStatus() == ContractStatus.ARCHIVED
+      )
+      .collect(Collectors.toCollection(ArrayList::new));
   }
 
   /**
@@ -91,13 +105,26 @@ public class ContractManager implements TimeObserver {
    */
   public ArrayList<Contract> getFutureContractsOfItem(Item item) {
     // TODO
+    return contracts.stream()
+      .filter(contract -> 
+        item.equals(contract.getItem()) && contract.getStatus() == ContractStatus.FUTURE
+      )
+      .collect(Collectors.toCollection(ArrayList::new));
   }
 
   /**
    * Updates the status of all contracts
    */
-  private void updateStatusOfContracts() {
+  private void updateStatusOfContracts() {
     // TODO
+    for (Contract contract : contracts) {
+      int startDay = contract.getStartDay();
+      int endDay = contract.getEndDay();
+
+      ContractStatus newStatus = determineContractStatus(startDay, endDay);
+
+      contract.setStatus(newStatus);
+    }
   }
 
   /**
@@ -107,13 +134,23 @@ public class ContractManager implements TimeObserver {
    */
   private ContractStatus determineContractStatus(int startDay, int endDay) {
     // TODO
+    ContractStatus currentStatus;
+    if (this.currentDay < startDay) {
+      currentStatus = ContractStatus.FUTURE;
+    } else if (this.currentDay > endDay) {
+      currentStatus = ContractStatus.ARCHIVED;
+    } else {
+      currentStatus = ContractStatus.ACTIVE;
+    }
+
+    return currentStatus;
   }
 
   /**
    * {@inheritDoc}
    */
   @Override
-  public void onDayAdvance() {
-    //TODO
+  public void onDayAdvance(int day) {
+    updateStatusOfContracts();
   }
 }
