@@ -1,7 +1,9 @@
 package model.item;
 
+import model.member.Member;
+
 public class Item {
-  private final String id;
+  private String id;
   private String name;
   private ItemCategory category;
   private String description;
@@ -12,24 +14,24 @@ public class Item {
   // Regular constructor for creating a new Item
   public Item(String id, String name, ItemCategory category, String description, int creationDay, int costPerDay,
       Member owner) {
-    this.id = id;
-    this.name = name;
-    this.category = category;
-    this.description = description;
-    this.creationDay = creationDay;
-    this.costPerDay = costPerDay;
-    this.owner = owner;
+    setId(id);
+    setName(name);
+    setCategory(category);
+    setDescription(description);
+    setCreationDay(creationDay);
+    setCostPerDay(costPerDay);
+    setOwner(owner);
   }
 
   // Constructor for copying another Item
   public Item(Item other) {
-    this.id = other.id;
-    this.name = other.name;
-    this.category = other.category;
-    this.description = other.description;
-    this.creationDay = other.creationDay;
-    this.costPerDay = other.costPerDay;
-    this.owner = other.owner;
+    setId(other.id);
+    setName(other.name);
+    setCategory(other.category);
+    setDescription(other.description);
+    setCreationDay(other.creationDay);
+    setCostPerDay(other.costPerDay);
+    setOwner(other.owner);
   }
 
   // Getters and setters
