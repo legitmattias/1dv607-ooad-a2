@@ -151,6 +151,7 @@ public class ContractManager implements TimeObserver {
    */
   @Override
   public void onDayAdvance(int day) {
+    this.currentDay = day;
     updateStatusOfContracts();
   }
 }
