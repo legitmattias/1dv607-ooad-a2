@@ -7,12 +7,12 @@ import model.member.Member;
 import model.utils.IdGenerator;
 
 public class ItemManager {
-  private ArrayList<Item> items;
+  private ArrayList<Item> items = new ArrayList<>();
   private ItemFactory itemFactory;
-  private IdGenerator idGenerator;
   private int currentDay;
 
   public ItemManager(int currentDay) {
+    setCurrentDay(currentDay);
     this.itemFactory = new ItemFactory(new IdGenerator());
   }
 
@@ -24,12 +24,33 @@ public class ItemManager {
     this.currentDay = currentDay;
   }
 
-  public void addItem(String name, ItemCategory category, String description, Member owner, int creationDay) {
-    // Method implementation
+  /**
+   * Adds a new item for a member.
+   *
+   * @param name the name of the item.
+   * @param category the category of the item.
+   * @param description the description of the item.
+   * @param costPerDay the cost per day to borrow the item.
+   * @param owner the owner of the item.
+   */
+  public void addItem(String name, ItemCategory category, String description, int costPerDay, Member owner) {
+
+    Item newItem = itemFactory.createItem(name, category, description, getCurrentDay(), costPerDay, owner);
+
+    items.add(newItem);
   }
 
+  /**
+   * Updates an existing item.
+   *
+   * @param updatedItem the {@link Item} object containing updated item details.
+   */
   public void updateItem(Item updatedItem) {
-    // Method implementation
+
+    findItem(updatedItem).ifPresentOrElse(
+      itemToUpdate -> updateItemFields(itemToUpdate, updatedItem),
+      () -> { throw new IllegalArgumentException("Item was not found"); }
+    );
   }
 
   // Method to find an item by id
@@ -52,5 +73,28 @@ public class ItemManager {
 
   public void deleteItem(Item item) {
     // Method implementation
+  }
+
+  /**
+   * Updates the fields of an item.
+   *
+   * @param existingItem the item to update.
+   * @param newItemData the updated item data.
+   */
+  private void updateItemFields(Item existingItem, Item newItemData) {
+    existingItem.setName(newItemData.getName());
+    existingItem.setCategory(newItemData.getCategory());
+    existingItem.setDescription(newItemData.getDescription());
+    existingItem.setCostPerDay(newItemData.getCostPerDay());
+  }
+
+  /**
+   * Helper method to find an item by ID.
+   *
+   * @param updatedItem the updated item containing the ID.
+   * @return the {@link Optional} with the item if found.
+   */
+  private Optional<Item> findItem(Item updatedItem) {
+    return getItemById(updatedItem.getId());
   }
 }
