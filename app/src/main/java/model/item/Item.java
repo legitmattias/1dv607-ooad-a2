@@ -34,6 +34,10 @@ public class Item {
 
   // Getters and setters
 
+  private String setId(String id) {
+    return this.id = id;
+  }
+
   public String getId() {
     return id;
   }
