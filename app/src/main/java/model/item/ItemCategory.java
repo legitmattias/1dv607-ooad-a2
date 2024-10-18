@@ -1,3 +1,5 @@
+package model.item;
+
 /**
  * Represents the various categories that an {@link Item} can belong to in the system.
  *
