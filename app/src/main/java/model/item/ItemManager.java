@@ -108,7 +108,7 @@ public class ItemManager implements TimeObserver {
    * @return a copy of the list of all items.
    */
   public ArrayList<Item> getItems() {
-    return new ArrayList<>(items); // Create a new ArrayList to return a copy
+    return new ArrayList<>(items);
   }
 
   /**
