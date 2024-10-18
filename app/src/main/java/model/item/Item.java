@@ -2,6 +2,21 @@ package model.item;
 
 import model.member.Member;
 
+/**
+ * Represents an item in the system with associated attributes such as ID, name,
+ * category, description, cost per day, and ownership.
+ * 
+ * <p>
+ * This class provides functionality to create an item, retrieve item
+ * attributes, and compare item instances based on their unique identifiers.
+ * </p>
+ *
+ * <p>
+ * Each item is uniquely identified by its ID, and equality checks are performed
+ * based on this ID. The class also implements hash code generation based on the
+ * ID, making it suitable for use in collections such as hash tables.
+ * </p>
+ */
 public class Item {
   private String id;
   private String name;
@@ -11,7 +26,17 @@ public class Item {
   private int costPerDay;
   private Member owner;
 
-  // Regular constructor for creating a new Item
+  /**
+   * Constructs a new {@link Item} with the specified details.
+   *
+   * @param id the unique identifier for the item.
+   * @param name the name of the item.
+   * @param category the category of the item.
+   * @param description a brief description of the item.
+   * @param creationDay the day the item was created.
+   * @param costPerDay the cost per day for borrowing the item.
+   * @param owner the owner of the item.
+   */
   public Item(String id, String name, ItemCategory category, String description, int creationDay, int costPerDay,
       Member owner) {
     setId(id);
@@ -23,15 +48,19 @@ public class Item {
     setOwner(owner);
   }
 
-  // Constructor for copying another Item
+  /**
+   * Constructs a new {@link Item} as a copy of the specified {@link Item} instance.
+   *
+   * @param other the {@link Item} instance to copy from.
+   */
   public Item(Item other) {
-    setId(other.id);
-    setName(other.name);
-    setCategory(other.category);
-    setDescription(other.description);
-    setCreationDay(other.creationDay);
-    setCostPerDay(other.costPerDay);
-    setOwner(other.owner);
+    setId(other.getId());
+    setName(other.getName());
+    setCategory(other.getCategory());
+    setDescription(other.getDescription());
+    setCreationDay(other.getCreationDay());
+    setCostPerDay(other.getCostPerDay());
+    setOwner(other.getOwner());
   }
 
   // Getters and setters
