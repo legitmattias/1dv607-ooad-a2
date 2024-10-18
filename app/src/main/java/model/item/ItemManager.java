@@ -5,6 +5,7 @@ import java.util.Optional;
 import java.util.stream.Collectors;
 
 import model.member.Member;
+import model.time.TimeObserver;
 import model.utils.IdGenerator;
 
 /**
@@ -27,10 +28,11 @@ import model.utils.IdGenerator;
  * creating new items.
  * </p>
  */
-public class ItemManager {
+public class ItemManager implements TimeObserver {
   private ArrayList<Item> items = new ArrayList<>();
   private ItemFactory itemFactory;
   private int currentDay;
+  private final int ITEM_CREATION_CREDIT_BONUS = 100;
 
   /**
    * Constructs an {@link ItemManager} instance with the specified current day.
@@ -51,11 +53,13 @@ public class ItemManager {
    * @param costPerDay  the cost per day to borrow the item.
    * @param owner       the owner of the item.
    */
-  public void addItem(String name, ItemCategory category, String description, int costPerDay, Member owner) {
+  public Member addItem(String name, ItemCategory category, String description, int costPerDay, Member owner) {
 
     Item newItem = itemFactory.createItem(name, category, description, getCurrentDay(), costPerDay, owner);
 
     items.add(newItem);
+    rewardMemberForNewItem(owner);
+    return owner;
   }
 
   /**
@@ -99,6 +103,15 @@ public class ItemManager {
   }
 
   /**
+   * Retrieves all items.
+   *
+   * @return a copy of the list of all items.
+   */
+  public ArrayList<Item> getItems() {
+    return new ArrayList<>(items); // Create a new ArrayList to return a copy
+  }
+
+  /**
    * Deletes an item from the list.
    *
    * @param item the item to delete.
@@ -107,6 +120,13 @@ public class ItemManager {
     items.remove(item);
   }
 
+  /**
+   * {@inheritDoc}
+   */
+  @Override
+  public void onDayAdvance(int currentDay) {
+    this.currentDay = currentDay;
+  }
 
   private void updateItemFields(Item existingItem, Item newItemData) {
     existingItem.setName(newItemData.getName());
@@ -117,6 +137,10 @@ public class ItemManager {
 
   private Optional<Item> findItem(Item updatedItem) {
     return getItemById(updatedItem.getId());
+  }
+
+  private void rewardMemberForNewItem(Member owner) {
+    owner.setCredits(owner.getCredits() + ITEM_CREATION_CREDIT_BONUS);
   }
 
   private int getCurrentDay() {
