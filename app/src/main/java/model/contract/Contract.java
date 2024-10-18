@@ -35,8 +35,6 @@ public class Contract {
     this.endDay = endDay;
     this.totalCost = totalCost;
     this.status = status;
-
-    validateBorrowerCredits(borrower.getCredits()); // Throws exception
   }
 
   /**
@@ -53,19 +51,6 @@ public class Contract {
     this.endDay = other.getEndDay();
     this.totalCost = other.getTotalCost();
     this.status = other.getStatus();
-  }
-
-  // Functional requirement 3.1.2
-  /**
-   * Validates that borrower has enough credits to borrow item
-   *
-   * @param credits - The borrower's current credit balance
-   * @throws Exception - If lender does not have enough credits
-   */
-  private void validateBorrowerCredits(int credits) {
-    if (credits < this.totalCost) {
-      throw new IllegalArgumentException("The borrower does not have enough credits.");
-    }
   }
 
   /**
