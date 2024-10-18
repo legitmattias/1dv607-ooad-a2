@@ -38,7 +38,7 @@ public class ContractManager implements TimeObserver {
    * @param endDay - The last day the contract is active
    * @param totalCost - The total amount of credits for borrowing the item during the given time period
    */
-  public ArrayList<Member> addContract(
+  public ArrayList<Member> add(
     Item item,
     Member borrower,
     Member lender,
@@ -131,6 +131,18 @@ public class ContractManager implements TimeObserver {
   }
 
   /**
+   * Returns all contracts of an item.
+   *
+   * @param item The item involved in the returned contracts
+   * @return An ArrayList containing all contracts of the item.
+   */
+  private ArrayList<Contract> getContractsOfItem(Item item) {
+    return contracts.stream()
+      .filter(contract -> item.equals(contract.getItem()))
+      .collect(Collectors.toCollection(ArrayList::new));
+  }
+
+  /**
    * Returns a contract with an id property matching the argument
    *
    * @param id
@@ -142,18 +154,6 @@ public class ContractManager implements TimeObserver {
       .findFirst()
       .map(contract -> new Contract(contract));
   } 
-
-  /**
-   * Returns all contracts of an item.
-   *
-   * @param item The item involved in the returned contracts
-   * @return An ArrayList containing all contracts of the item.
-   */
-  public ArrayList<Contract> getContractsOfItem(Item item) {
-    return contracts.stream()
-      .filter(contract -> item.equals(contract.getItem()))
-      .collect(Collectors.toCollection(ArrayList::new));
-  }
 
   /**
    * Returns the active contract of the item
