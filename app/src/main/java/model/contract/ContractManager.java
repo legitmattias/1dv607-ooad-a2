@@ -14,9 +14,22 @@ public class ContractManager implements TimeObserver {
   private ContractFactory contractFactory;
   private int currentDay;
 
-  public ContractManager () {
+  public ContractManager (int currentDay) {
     this.contracts = new ArrayList<Contract>();
     this.contractFactory = new ContractFactory(new IdGenerator());
+    setCurrentDay(currentDay);
+  }
+
+  /**
+   * Sets current day to a new value.
+   *
+   * @param currentDay The new current day value.
+   */
+  private void setCurrentDay(int currentDay) {
+    if (currentDay < 0) {
+        throw new IllegalArgumentException("Current day cannot be negative.");
+    }
+    this.currentDay = currentDay;
   }
 
   /**
@@ -231,9 +244,8 @@ public class ContractManager implements TimeObserver {
   /**
    * {@inheritDoc}
    */
-  @Override
   public void onDayAdvance(int day) {
-    this.currentDay = day;
+    setCurrentDay(day);
     updateStatusOfContracts();
   }
 }
