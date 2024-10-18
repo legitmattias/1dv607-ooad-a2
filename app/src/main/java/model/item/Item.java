@@ -1,6 +1,7 @@
 package model.item;
 
 import model.member.Member;
+import java.util.Objects;
 
 /**
  * Represents an item in the system with associated attributes such as ID, name,
@@ -61,6 +62,37 @@ public class Item {
     setCreationDay(other.getCreationDay());
     setCostPerDay(other.getCostPerDay());
     setOwner(other.getOwner());
+  }
+
+  /**
+   * {@inheritDoc}
+   * 
+   * <p>This method compares this {@link Item} object to the specified object for equality.
+   * It checks whether the specified object is an instance of the {@link Item} class and compares their unique identifiers to determine if they are equal.</p>
+   */
+  @Override
+  public boolean equals(Object object) {
+    if (this == object) {
+      return true;
+    }
+
+    if (object == null || getClass() != object.getClass()) {
+      return false;
+    }
+
+    Item item = (Item) object;
+    return getId().equals(item.getId());
+  }
+
+  /**
+   * {@inheritDoc}
+   *
+   * <p>This method returns a hash code value for this {@link Item} object.
+   * The hash code is computed based on the unique identifier of the {@link Item}. </p>
+   */
+  @Override
+  public int hashCode() {
+    return Objects.hash(getId());
   }
 
   // Getters and setters
