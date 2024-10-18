@@ -45,6 +45,11 @@ public class ContractManager implements TimeObserver {
     int endDay,
     int totalCost
   ) {
+
+    // Functional requirement 3.1.2
+    validateBorrowerCredits(borrower.getCredits(), totalCost);
+    validateDayArguments(startDay, endDay);
+
     contracts.add(contractFactory.createContract(
       item,
       borrower,
@@ -54,6 +59,47 @@ public class ContractManager implements TimeObserver {
       totalCost,
       determineContractStatus(startDay, endDay)
     ));
+
+    transferCredits(borrower, lender, totalCost);
+  }
+
+  /**
+   * Validates that the borrower has enough credits to borrow item.
+   *
+   * @param credits
+   * @param totalCost
+   */
+  private void validateBorrowerCredits(int credits, int totalCost) {
+    if (credits < totalCost) {
+      throw new IllegalArgumentException("The borrower does not have enough credits.");
+    }
+  }
+
+  /**
+   * Validates that the end day is the same day or after the start day.
+   *
+   * @param startDay
+   * @param endDay
+   */
+  private void validateDayArguments(int startDay, int endDay) {
+    if (startDay > endDay) {
+      throw new IllegalArgumentException("The start day can not be after the end day.");
+    }
+  }
+
+  /**
+   * Transfers the total amount of credits from the borrower to the lender.
+   *
+   * @param borrower
+   * @param lender
+   * @param totalCost
+   */
+  private void transferCredits(Member borrower, Member lender, int totalCost) {
+    int borrowerCurrentCredits = borrower.getCredits();
+    int lenderCurrentCredits = lender.getCredits();
+
+    borrower.setCredits(borrowerCurrentCredits - totalCost);
+    lender.setCredits(lenderCurrentCredits + totalCost);
   }
 
   /**
