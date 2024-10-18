@@ -69,7 +69,7 @@ public class MemberManager {
     return members.stream()
       .filter(member -> id.equals(member.getId()))
       .findFirst()
-      .map(member -> new Member(member));
+      .map(Member::new);
   }
 
   /**
