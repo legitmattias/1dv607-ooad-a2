@@ -89,7 +89,6 @@ public class ContractManager implements TimeObserver {
    * @return The archived contracts of the item
    */
   public ArrayList<Contract> getArchivedContractsOfItem(Item item) {
-    // TODO
     return contracts.stream()
       .filter(contract -> 
         item.equals(contract.getItem()) && contract.getStatus() == ContractStatus.ARCHIVED
@@ -104,7 +103,6 @@ public class ContractManager implements TimeObserver {
    * @return The future contracts of the item
    */
   public ArrayList<Contract> getFutureContractsOfItem(Item item) {
-    // TODO
     return contracts.stream()
       .filter(contract -> 
         item.equals(contract.getItem()) && contract.getStatus() == ContractStatus.FUTURE
@@ -116,7 +114,6 @@ public class ContractManager implements TimeObserver {
    * Updates the status of all contracts
    */
   private void updateStatusOfContracts() {
-    // TODO
     for (Contract contract : contracts) {
       int startDay = contract.getStartDay();
       int endDay = contract.getEndDay();
@@ -133,7 +130,6 @@ public class ContractManager implements TimeObserver {
    * @return The status of the contract
    */
   private ContractStatus determineContractStatus(int startDay, int endDay) {
-    // TODO
     ContractStatus currentStatus;
     if (this.currentDay < startDay) {
       currentStatus = ContractStatus.FUTURE;
