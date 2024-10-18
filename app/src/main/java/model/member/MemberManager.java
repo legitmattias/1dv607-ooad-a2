@@ -23,7 +23,7 @@ import model.utils.IdGenerator;
  * creating new members.
  * </p>
  */
-public class MemberManager {
+public class MemberManager implements TimeObserver {
   private ArrayList<Member> members;
   private MemberFactory memberFactory;
   private int currentDay;
