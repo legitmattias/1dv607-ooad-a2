@@ -28,7 +28,8 @@ public class ContractManager implements TimeObserver {
   // }
 
   /**
-   * Creates a contract and adds it to the array of contracts
+   * Creates a contract and adds it to the array of contracts.
+   * After adding, return the members with updated credits.
    *
    * @param item - The item the contract should cover
    * @param borrower - The member that borrows the item
@@ -37,7 +38,7 @@ public class ContractManager implements TimeObserver {
    * @param endDay - The last day the contract is active
    * @param totalCost - The total amount of credits for borrowing the item during the given time period
    */
-  public void addContract(
+  public ArrayList<Member> addContract(
     Item item,
     Member borrower,
     Member lender,
@@ -61,6 +62,11 @@ public class ContractManager implements TimeObserver {
     ));
 
     transferCredits(borrower, lender, totalCost);
+
+    ArrayList<Member> updatedMembers = new ArrayList<Member>();
+    updatedMembers.add(lender);
+    updatedMembers.add(borrower);
+    return updatedMembers;
   }
 
   /**
