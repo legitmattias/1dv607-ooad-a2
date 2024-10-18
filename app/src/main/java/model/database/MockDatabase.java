@@ -2,11 +2,11 @@ package model.database;
 
 import java.util.ArrayList;
 
+import model.item.Items;
 import model.member.Member;
 import model.contract.Contract;
-import model.item.Items;
 
-public class MockDatabase {
+public class MockDatabase implements ItemDataSource, MemberDataSource, ContractDataSource {
   private ArrayList<Item> items;
   private ArrayList<Member> members;
   private ArrayList<Contract> contract;
