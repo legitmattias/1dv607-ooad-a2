@@ -46,9 +46,9 @@ public class ContractManager implements TimeObserver {
     int totalCost
   ) {
 
-    // Functional requirement 3.1.2
     validateBorrowerCredits(borrower.getCredits(), totalCost);
     validateDayArguments(startDay, endDay);
+    validateItemAvailability(item, startDay, endDay);
 
     contracts.add(contractFactory.createContract(
       item,
@@ -85,6 +85,28 @@ public class ContractManager implements TimeObserver {
     if (startDay > endDay) {
       throw new IllegalArgumentException("The start day can not be after the end day.");
     }
+
+    if (startDay < currentDay || endDay < currentDay) {
+      throw new IllegalArgumentException("Start day or end day can not be before the current day.");
+    }
+  }
+
+  /**
+   * 
+   * @param item
+   * @param startDay
+   * @param endDay
+   */
+  private void validateItemAvailability(Item item, int startDay, int endDay) {
+    // Includes all contracts, even the archived contracts
+    getContractsOfItem(item).stream()
+    .forEach(contract -> {
+      if (startDay > contract.getStartDay() || startDay < contract.getEndDay()) {
+        throw new IllegalArgumentException("The item is occupied during this time period.");
+      } else if (endDay > contract.getStartDay() || endDay < contract.getEndDay()) {
+        throw new IllegalArgumentException("The item is occupied during this time period.");
+      }
+    });
   }
 
   /**
@@ -114,6 +136,18 @@ public class ContractManager implements TimeObserver {
       .findFirst()
       .map(contract -> new Contract(contract));
   } 
+
+  /**
+   * Returns all contracts of an item.
+   *
+   * @param item The item involved in the returned contracts
+   * @return An ArrayList containing all contracts of the item.
+   */
+  public ArrayList<Contract> getContractsOfItem(Item item) {
+    return contracts.stream()
+      .filter(contract -> item.equals(contract.getItem()))
+      .collect(Collectors.toCollection(ArrayList::new));
+  }
 
   /**
    * Returns the active contract of the item
