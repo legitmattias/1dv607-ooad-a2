@@ -1,7 +1,25 @@
 package model.item;
 
+import model.member.Member;
+import java.util.Objects;
+
+/**
+ * Represents an item in the system with associated attributes such as ID, name,
+ * category, description, cost per day, and ownership.
+ * 
+ * <p>
+ * This class provides functionality to create an item, retrieve item
+ * attributes, and compare item instances based on their unique identifiers.
+ * </p>
+ *
+ * <p>
+ * Each item is uniquely identified by its ID, and equality checks are performed
+ * based on this ID. The class also implements hash code generation based on the
+ * ID, making it suitable for use in collections such as hash tables.
+ * </p>
+ */
 public class Item {
-  private final String id;
+  private String id;
   private String name;
   private ItemCategory category;
   private String description;
@@ -9,27 +27,72 @@ public class Item {
   private int costPerDay;
   private Member owner;
 
-  // Regular constructor for creating a new Item
+  /**
+   * Constructs a new {@link Item} with the specified details.
+   *
+   * @param id the unique identifier for the item.
+   * @param name the name of the item.
+   * @param category the category of the item.
+   * @param description a brief description of the item.
+   * @param creationDay the day the item was created.
+   * @param costPerDay the cost per day for borrowing the item.
+   * @param owner the owner of the item.
+   */
   public Item(String id, String name, ItemCategory category, String description, int creationDay, int costPerDay,
       Member owner) {
-    this.id = id;
-    this.name = name;
-    this.category = category;
-    this.description = description;
-    this.creationDay = creationDay;
-    this.costPerDay = costPerDay;
-    this.owner = owner;
+    setId(id);
+    setName(name);
+    setCategory(category);
+    setDescription(description);
+    setCreationDay(creationDay);
+    setCostPerDay(costPerDay);
+    setOwner(owner);
   }
 
-  // Constructor for copying another Item
+  /**
+   * Constructs a new {@link Item} as a copy of the specified {@link Item} instance.
+   *
+   * @param other the {@link Item} instance to copy from.
+   */
   public Item(Item other) {
-    this.id = other.id;
-    this.name = other.name;
-    this.category = other.category;
-    this.description = other.description;
-    this.creationDay = other.creationDay;
-    this.costPerDay = other.costPerDay;
-    this.owner = other.owner;
+    setId(other.getId());
+    setName(other.getName());
+    setCategory(other.getCategory());
+    setDescription(other.getDescription());
+    setCreationDay(other.getCreationDay());
+    setCostPerDay(other.getCostPerDay());
+    setOwner(other.getOwner());
+  }
+
+  /**
+   * {@inheritDoc}
+   * 
+   * <p>This method compares this {@link Item} object to the specified object for equality.
+   * It checks whether the specified object is an instance of the {@link Item} class and compares their unique identifiers to determine if they are equal.</p>
+   */
+  @Override
+  public boolean equals(Object object) {
+    if (this == object) {
+      return true;
+    }
+
+    if (object == null || getClass() != object.getClass()) {
+      return false;
+    }
+
+    Item item = (Item) object;
+    return getId().equals(item.getId());
+  }
+
+  /**
+   * {@inheritDoc}
+   *
+   * <p>This method returns a hash code value for this {@link Item} object.
+   * The hash code is computed based on the unique identifier of the {@link Item}. </p>
+   */
+  @Override
+  public int hashCode() {
+    return Objects.hash(getId());
   }
 
   // Getters and setters
