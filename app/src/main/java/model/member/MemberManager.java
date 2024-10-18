@@ -24,8 +24,8 @@ import model.utils.IdGenerator;
  * </p>
  */
 public class MemberManager {
-  private ArrayList<Member> members = new ArrayList<Member>();
-  private MemberFactory memberFactory = new MemberFactory(new IdGenerator());
+  private ArrayList<Member> members;
+  private MemberFactory memberFactory;
   private int currentDay;
 
   /**
@@ -34,6 +34,8 @@ public class MemberManager {
    * @param currentDay the current day to be set for member creation.
    */
   public MemberManager (int currentDay) {
+    memberFactory = new MemberFactory(new IdGenerator());
+    members = new ArrayList<Member>();
     setCurrentDay(currentDay);
   }
 
