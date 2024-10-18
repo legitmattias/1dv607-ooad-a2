@@ -148,6 +148,10 @@ public class ItemManager implements TimeObserver {
   }
 
   private void setCurrentDay(int currentDay) {
+    if (currentDay < 0) {
+      throw new IllegalArgumentException("Current day cannot be negative.");
+    }
+
     this.currentDay = currentDay;
   }
 }
