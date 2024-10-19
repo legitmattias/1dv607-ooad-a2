@@ -40,7 +40,7 @@ public class MemberDTO {
         this.creationDay = creationDay;
     }
 
-    // Getters and setters for all fields
+    // Getters and setters for all fields.
     public String getId() {
         return id;
     }
@@ -89,12 +89,13 @@ public class MemberDTO {
         this.creationDay = creationDay;
     }
 
-    /**
-     * Returns a string representation of the object for debugging purposes.
-     * This method should not be used for formatting or displaying data in the view.
-     * 
-     * @return a string representation of the MemberDTO.
-     */
+  /**
+   * {@inheritDoc}
+   * <p>
+   * This method returns a string representation of the member full info for
+   * debugging purposes.
+   * </p>
+   */
     @Override
     public String toString() {
         return "MemberDTO{" +

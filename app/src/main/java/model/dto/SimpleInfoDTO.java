@@ -67,10 +67,13 @@ public class SimpleInfoDTO {
         this.numberOfItems = numberOfItems;
     }
 
-    /**
-     * Returns a string representation of the object for debugging purposes.
-     * This method should not be used for formatting or displaying data in the view.
-     */
+  /**
+   * {@inheritDoc}
+   * <p>
+   * This method returns a string representation of the simple member info for
+   * debugging purposes.
+   * </p>
+   */
     @Override
     public String toString() {
         return "SimpleInfoDTO{" +
