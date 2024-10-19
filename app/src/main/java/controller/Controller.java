@@ -1,8 +1,11 @@
-package controller.model;
+package controller;
 
 import model.contract.ContractManager;
+import model.contract.Contract;
 import model.item.ItemManager;
+import model.item.Item;
 import model.member.MemberManager;
+import model.member.Member;
 import model.time.Time;
 import model.exceptions.*;
 
