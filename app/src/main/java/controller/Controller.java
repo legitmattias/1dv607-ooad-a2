@@ -7,6 +7,7 @@ import model.item.Item;
 import model.member.MemberManager;
 import model.member.Member;
 import model.time.Time;
+import model.dto.*;
 import model.exceptions.*;
 
 public class Controller {
@@ -58,7 +59,17 @@ public class Controller {
     }
   }
 
-  public void handleSimpleMemberInfo() {
+  public void handleSimpleMemberInfo(String id) {
+    try {
+      SimpleMemberDTO simpleMemberDTO = getSimpleMemberInfo(id);
+
+      modelView.presentSimpleMemberInfo(simpleMemberDTO);
+
+    } catch (MemberNotFoundException e) {
+      modelView.displayErrorMessage("Member not found: " + e.getMessage());
+    } catch (Exception e) {
+      modelView.displayErrorMessage("An unexpected error occurred: " + e.getMessage());
+    }
   }
 
   public void handleVerboseMemberInfo() {
@@ -80,13 +91,24 @@ public class Controller {
   }
 
   private Member getFullMemberInfo(String id) {
-    // Call the MemberManager to get the member by ID, returning a copy of the member object.
+    // Get a copy of the member object.
     return memberManager.getMemberById(id)
         .orElseThrow(() -> new MemberNotFoundException("Member with ID " + id + " not found"));
-}
+  }
 
+  private SimpleInfoDTO getSimpleMemberInfo(String id) {
+    // Get a copy of the member object.
+    Member member = memberManager.getMemberById(id)
+        .orElseThrow(() -> new MemberNotFoundException("Member with ID " + id + " not found"));
 
-  private void getSimpleMemberInfo() {
+    int numberOfItems = itemManager.getItemsOfMember(member).size();
+
+    // Create a SimpleMemberDTO using the member's data
+    return new SimpleInfoDTO(
+        member.getId(),
+        member.getName(),
+        member.getEmail(),
+        numberOfItems);
   }
 
   private void getVerboseMemberInfo() {
