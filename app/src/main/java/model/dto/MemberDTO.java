@@ -90,10 +90,8 @@ public class MemberDTO {
     }
 
     /**
-     * Converts the MemberDTO to a string representation for easy viewing.
-     * 
-     * This method is used for debugging purposes and should not be used for 
-     * formatting or displaying data in the view.
+     * Returns a string representation of the object for debugging purposes.
+     * This method should not be used for formatting or displaying data in the view.
      * 
      * @return a string representation of the MemberDTO.
      */
