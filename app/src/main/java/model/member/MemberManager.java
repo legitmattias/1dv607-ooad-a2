@@ -39,11 +39,19 @@ public class MemberManager implements TimeObserver {
     setCurrentDay(currentDay);
   }
 
+  public void onDayAdvance(int day) {
+    setCurrentDay(day);
+  }
+
   private int getCurrentDay () {
     return currentDay;
   }
 
   private void setCurrentDay (int currentDay) {
+    if (currentDay < 0) {
+      throw new IllegalArgumentException("Current day cannot be negative");
+    }
+
     this.currentDay = currentDay;
   }
 
