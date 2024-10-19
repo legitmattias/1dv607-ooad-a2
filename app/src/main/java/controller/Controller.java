@@ -1,6 +1,9 @@
 package controller;
 
 import model.contract.ContractManager;
+
+import java.util.ArrayList;
+
 import model.contract.Contract;
 import model.item.ItemManager;
 import model.item.Item;
@@ -72,7 +75,18 @@ public class Controller {
     }
   }
 
-  public void handleVerboseMemberInfo() {
+  public void handleVerboseMemberInfo(String memberId) {
+    try {
+      VerboseInfoDTO verboseInfo = getVerboseMemberInfo(memberId);
+
+      modelView.presentVerboseMemberInfo(verboseInfo);
+
+    } catch (MemberNotFoundException e) {
+      modelView.displayErrorMessage("Member not found: " + e.getMessage());
+
+    } catch (Exception e) {
+      modelView.displayErrorMessage("An unexpected error occurred: " + e.getMessage());
+    }
   }
 
   public void handleAdvanceDay() {
@@ -111,7 +125,48 @@ public class Controller {
         numberOfItems);
   }
 
-  private void getVerboseMemberInfo() {
+  private VerboseInfoDTO getVerboseMemberInfo(String memberId) throws MemberNotFoundException {
+    // Retrieve the member by ID.
+    Member member = memberManager.getMemberById(memberId)
+        .orElseThrow(() -> new MemberNotFoundException("Member with ID " + memberId + " was not found"));
+
+    // Create the VerboseInfoDTO and populate with member details.
+    VerboseInfoDTO verboseInfo = new VerboseInfoDTO(
+        member.getId(),
+        member.getName(),
+        member.getEmail(),
+        member.getPhonenumber(),
+        member.getCredits(),
+        member.getCreationDay());
+
+    // Retrieve the list of items owned by the member.
+    ArrayList<Item> ownedItems = itemManager.getItemsOfMember(member);
+
+    // Create ItemDTOs and populate them in the VerboseInfoDTO
+    for (Item item : ownedItems) {
+      // Create an ItemDTO without the MemberDTO (simplified)
+      ItemDTO itemDTO = new ItemDTO(
+          item.getId(),
+          item.getName(),
+          item.getCategory(),
+          item.getDescription(),
+          item.getCreationDay(),
+          item.getCostPerDay());
+
+      // Retrieve active contract for the item.
+      contractManager.getActiveContractOfItem(item).ifPresent(contract -> {
+        ContractDTO contractDTO = new ContractDTO(
+            contract.getBorrower().getName(),
+            contract.getStartDay(),
+            contract.getEndDay());
+        itemDTO.setActiveContract(contractDTO);
+      });
+
+      // Add the ItemDTO to the VerboseInfoDTO..
+      verboseInfo.getItems().add(itemDTO);
+    }
+
+    return verboseInfo;
   }
 
   private void listMembers() {
