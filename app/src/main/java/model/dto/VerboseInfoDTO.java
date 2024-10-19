@@ -1,85 +1,87 @@
 package model.dto;
 
-import java.util.List;
+import java.util.ArrayList;
 
-/**
- * Data Transfer Object (DTO) for verbose member information.
- * 
- * <p>
- * This DTO is used to transfer detailed information about a member, including
- * their owned items and any active contracts associated with those items.
- * </p>
- */
 public class VerboseInfoDTO {
-    private String id;
-    private String name;
-    private String email;
-    private List<ItemDTO> ownedItems;
+  private String id;
+  private String name;
+  private String email;
+  private String phonenumber;
+  private int credits;
+  private int creationDay;
+  private ArrayList<ItemDTO> items;
 
-    /**
-     * Default constructor for creating a blank VerboseInfoDTO.
-     */
-    public VerboseInfoDTO() {}
+  /**
+   * Constructor to create a new {@link VerboseInfoDTO} instance.
+   *
+   * @param id          the unique identifier for the member.
+   * @param name        the name of the member.
+   * @param email       the email of the member.
+   * @param phonenumber the phone number of the member.
+   * @param credits     the current credits of the member.
+   * @param creationDay the day the member was created.
+   */
+  public VerboseInfoDTO(String id, String name, String email, String phonenumber, int credits, int creationDay) {
+    this.id = id;
+    this.name = name;
+    this.email = email;
+    this.phonenumber = phonenumber;
+    this.credits = credits;
+    this.creationDay = creationDay;
+    this.items = new ArrayList<>();
+  }
 
-    /**
-     * Constructor for creating a VerboseInfoDTO with all fields.
-     * 
-     * @param id         the member's unique ID.
-     * @param name       the member's name.
-     * @param email      the member's email.
-     * @param ownedItems the list of items owned by the member.
-     */
-    public VerboseInfoDTO(String id, String name, String email, List<ItemDTO> ownedItems) {
-        this.id = id;
-        this.name = name;
-        this.email = email;
-        this.ownedItems = ownedItems;
-    }
+  // Getters
+  public String getId() {
+    return id;
+  }
 
-    // Getters and Setters
-    public String getId() {
-        return id;
-    }
+  public String getName() {
+    return name;
+  }
 
-    public void setId(String id) {
-        this.id = id;
-    }
+  public String getEmail() {
+    return email;
+  }
 
-    public String getName() {
-        return name;
-    }
+  public String getPhonenumber() {
+    return phonenumber;
+  }
 
-    public void setName(String name) {
-        this.name = name;
-    }
+  public int getCredits() {
+    return credits;
+  }
 
-    public String getEmail() {
-        return email;
-    }
+  public int getCreationDay() {
+    return creationDay;
+  }
 
-    public void setEmail(String email) {
-        this.email = email;
-    }
+  public ArrayList<ItemDTO> getItems() {
+    return items;
+  }
 
-    public List<ItemDTO> getOwnedItems() {
-        return ownedItems;
-    }
+  // Add an item to the member's list.
+  public void addItem(ItemDTO itemDTO) {
+    items.add(itemDTO);
+  }
 
-    public void setOwnedItems(List<ItemDTO> ownedItems) {
-        this.ownedItems = ownedItems;
-    }
-
-    /**
-     * Returns a string representation of the object for debugging purposes.
-     * This method should not be used for formatting or displaying data in the view.
-     */
-    @Override
-    public String toString() {
-        return "VerboseInfoDTO{" +
-                "id='" + id + '\'' +
-                ", name='" + name + '\'' +
-                ", email='" + email + '\'' +
-                ", ownedItems=" + ownedItems +
-                '}';
-    }
+  /**
+   * {@inheritDoc}
+   * <p>
+   * This method returns a string representation of the verbose member info for
+   * debugging purposes.
+   * </p>
+   */
+  @Override
+  public String toString() {
+    return "VerboseInfoDTO{" +
+        "id='" + id + '\'' +
+        ", name='" + name + '\'' +
+        ", email='" + email + '\'' +
+        ", phonenumber='" + phonenumber + '\'' +
+        ", credits=" + credits +
+        ", creationDay=" + creationDay +
+        ", items=" + items +
+        '}';
+  }
 }
