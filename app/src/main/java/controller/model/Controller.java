@@ -1,4 +1,4 @@
-package controller;
+package controller.model;
 
 import model.contract.ContractManager;
 import model.item.ItemManager;
