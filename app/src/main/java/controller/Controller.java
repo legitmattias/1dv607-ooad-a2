@@ -13,7 +13,7 @@ public class Controller {
   MockDatabase database;
   ModelView modelView;
 
-  public Controller () {
+  public Controller() {
     time = new Time();
     database = new MockDatabase();
     contractManager = new ContractManager(database, time.getDay());
@@ -21,37 +21,76 @@ public class Controller {
     memberManager = new MemberManager(database, time.getDay());
   }
 
-  public void initialize () {}
+  public void initialize() {
+  }
 
-  public void handleCreateMember () {}
+  public void handleCreateMember() {
+  }
 
-  public void handleCreateItem () {}
+  public void handleCreateItem() {
+  }
 
-  public void handleCreateContract () {}
+  public void handleCreateContract() {
+  }
 
-  public void handleFullMemberInfo () {}
+  public void handleFullMemberInfo(String id) {
+    try {
+      // Call private method to get the full Member info
+      Member member = getFullMemberInfo(id);
 
-  public void handleSimpleMemberInfo () {}
+      // Create a MemberDTO object to pass to the view
+      MemberDTO memberDTO = new MemberDTO(member.getId(), member.getName(), member.getEmail(),
+          member.getPhonenumber(), member.getCredits(), member.getCreationDay());
 
-  public void handleVerboseMemberInfo () {}
+      // Pass the MemberDTO object to the modelView for presentation
+      modelView.presentFullMemberInfo(memberDTO);
 
-  public void handleAdvanceDay () {}
+    } catch (MemberNotFoundException e) {
+      // Handle exception if member is not found
+      modelView.displayErrorMessage("Member not found: " + e.getMessage());
+    } catch (Exception e) {
+      // Handle any unexpected exceptions
+      modelView.displayErrorMessage("An unexpected error occurred: " + e.getMessage());
+    }
+  }
 
-  public void handleDeleteMember () {}
+  public void handleSimpleMemberInfo() {
+  }
 
-  private void createItem () {}
+  public void handleVerboseMemberInfo() {
+  }
 
-  private void createContract () {}
+  public void handleAdvanceDay() {
+  }
 
-  private void createMember () {}
+  public void handleDeleteMember() {
+  }
 
-  private void getFullMemberInfo () {}
+  private void createItem() {
+  }
 
-  private void getSimpleMemberInfo () {}
+  private void createContract() {
+  }
 
-  private void getVerboseMemberInfo () {}
+  private void createMember() {
+  }
 
-  private void listMembers () {}
+  private Member getFullMemberInfo(String id) {
+    // Call the MemberManager to get the member by ID, returning a copy of the member object.
+    return memberManager.getMemberById(id)
+        .orElseThrow(() -> new MemberNotFoundException("Member with ID " + id + " not found"));
+}
 
-  private void listItems () {}
+
+  private void getSimpleMemberInfo() {
+  }
+
+  private void getVerboseMemberInfo() {
+  }
+
+  private void listMembers() {
+  }
+
+  private void listItems() {
+  }
 }
