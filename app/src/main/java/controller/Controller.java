@@ -41,6 +41,11 @@ public class Controller {
   public void handleCreateContract() {
   }
 
+  /**
+   * Handles the request to retrieve full information about a member by their ID.
+   * 
+   * @param id the ID of the member to retrieve full information for.
+   */
   public void handleFullMemberInfo(String id) {
     try {
       // Call private method to get the full Member info.
@@ -62,6 +67,12 @@ public class Controller {
     }
   }
 
+  /**
+   * Handles the request to retrieve simple information about a member by their
+   * ID.
+   * 
+   * @param id the ID of the member to retrieve simple information for.
+   */
   public void handleSimpleMemberInfo(String id) {
     try {
       SimpleMemberDTO simpleMemberDTO = getSimpleMemberInfo(id);
@@ -75,6 +86,12 @@ public class Controller {
     }
   }
 
+  /**
+   * Handles the request to retrieve verbose information about a member, including
+   * owned items and active contracts.
+   * 
+   * @param memberId the ID of the member to retrieve verbose information for.
+   */
   public void handleVerboseMemberInfo(String memberId) {
     try {
       VerboseInfoDTO verboseInfo = getVerboseMemberInfo(memberId);
@@ -142,9 +159,9 @@ public class Controller {
     // Retrieve the list of items owned by the member.
     ArrayList<Item> ownedItems = itemManager.getItemsOfMember(member);
 
-    // Create ItemDTOs and populate them in the VerboseInfoDTO
+    // Create ItemDTOs and populate them in the VerboseInfoDTO.
     for (Item item : ownedItems) {
-      // Create an ItemDTO without the MemberDTO (simplified)
+      // Create an ItemDTO.
       ItemDTO itemDTO = new ItemDTO(
           item.getId(),
           item.getName(),
@@ -162,7 +179,7 @@ public class Controller {
         itemDTO.setActiveContract(contractDTO);
       });
 
-      // Add the ItemDTO to the VerboseInfoDTO..
+      // Add the ItemDTO to the VerboseInfoDTO.
       verboseInfo.getItems().add(itemDTO);
     }
 
