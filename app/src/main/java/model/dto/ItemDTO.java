@@ -1,83 +1,87 @@
 package model.dto;
 
-/**
- * Data Transfer Object (DTO) for items.
- * 
- * <p>
- * This DTO is used to transfer relevant information about an item, such as its
- * name, description, and cost per day.
- * </p>
- */
+import model.item.ItemCategory;
+import model.dto.ContractDTO;
+
 public class ItemDTO {
-    private String id;
-    private String name;
-    private String description;
-    private int costPerDay;
+  private String id;
+  private String name;
+  private ItemCategory category;
+  private String description;
+  private int creationDay;
+  private int costPerDay;
+  private ContractDTO activeContract;
 
-    /**
-     * Default constructor for creating a blank ItemDTO.
-     */
-    public ItemDTO() {}
+  /**
+   * Constructor to create a new {@link ItemDTO} instance.
+   *
+   * @param id          the unique identifier for the item.
+   * @param name        the name of the item.
+   * @param category    the {@link ItemCategory} of the item.
+   * @param description the description of the item.
+   * @param creationDay the day the item was created.
+   * @param costPerDay  the cost per day to borrow the item.
+   */
+  public ItemDTO(String id, String name, ItemCategory category, String description, int creationDay, int costPerDay) {
+    this.id = id;
+    this.name = name;
+    this.category = category;
+    this.description = description;
+    this.creationDay = creationDay;
+    this.costPerDay = costPerDay;
+  }
 
-    /**
-     * Constructor for creating an ItemDTO with all fields.
-     * 
-     * @param id          the item's unique ID.
-     * @param name        the name of the item.
-     * @param description a short description of the item.
-     * @param costPerDay  the cost per day to borrow the item.
-     */
-    public ItemDTO(String id, String name, String description, int costPerDay) {
-        this.id = id;
-        this.name = name;
-        this.description = description;
-        this.costPerDay = costPerDay;
-    }
+  // Getters
+  public String getId() {
+    return id;
+  }
 
-    // Getters and Setters
-    public String getId() {
-        return id;
-    }
+  public String getName() {
+    return name;
+  }
 
-    public void setId(String id) {
-        this.id = id;
-    }
+  public ItemCategory getCategory() {
+    return category;
+  }
 
-    public String getName() {
-        return name;
-    }
+  public String getDescription() {
+    return description;
+  }
 
-    public void setName(String name) {
-        this.name = name;
-    }
+  public int getCreationDay() {
+    return creationDay;
+  }
 
-    public String getDescription() {
-        return description;
-    }
+  public int getCostPerDay() {
+    return costPerDay;
+  }
 
-    public void setDescription(String description) {
-        this.description = description;
-    }
+  public ContractDTO getActiveContract() {
+    return activeContract;
+  }
 
-    public int getCostPerDay() {
-        return costPerDay;
-    }
+  // Setter for active contract
+  public void setActiveContract(ContractDTO activeContract) {
+    this.activeContract = activeContract;
+  }
 
-    public void setCostPerDay(int costPerDay) {
-        this.costPerDay = costPerDay;
-    }
-
-    /**
-     * Returns a string representation of the object for debugging purposes.
-     * This method should not be used for formatting or displaying data in the view.
-     */
-    @Override
-    public String toString() {
-        return "ItemDTO{" +
-                "id='" + id + '\'' +
-                ", name='" + name + '\'' +
-                ", description='" + description + '\'' +
-                ", costPerDay=" + costPerDay +
-                '}';
-    }
+  /**
+   * {@inheritDoc}
+   * <p>
+   * This method returns a string representation of the item for debugging
+   * purposes, not intended for view display.
+   * </p>
+   */
+  @Override
+  public String toString() {
+    return "ItemDTO{" +
+        "id='" + id + '\'' +
+        ", name='" + name + '\'' +
+        ", category=" + category +
+        ", description='" + description + '\'' +
+        ", creationDay=" + creationDay +
+        ", costPerDay=" + costPerDay +
+        ", activeContract=" + activeContract +
+        '}';
+  }
 }
