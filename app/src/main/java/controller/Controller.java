@@ -4,6 +4,7 @@ import model.contract.ContractManager;
 import model.item.ItemManager;
 import model.member.MemberManager;
 import model.time.Time;
+import model.exceptions.*;
 
 public class Controller {
   Time time;
@@ -35,21 +36,21 @@ public class Controller {
 
   public void handleFullMemberInfo(String id) {
     try {
-      // Call private method to get the full Member info
+      // Call private method to get the full Member info.
       Member member = getFullMemberInfo(id);
 
-      // Create a MemberDTO object to pass to the view
+      // Create a MemberDTO object to pass to the view.
       MemberDTO memberDTO = new MemberDTO(member.getId(), member.getName(), member.getEmail(),
           member.getPhonenumber(), member.getCredits(), member.getCreationDay());
 
-      // Pass the MemberDTO object to the modelView for presentation
+      // Pass the MemberDTO object to the modelView for presentation.
       modelView.presentFullMemberInfo(memberDTO);
 
     } catch (MemberNotFoundException e) {
-      // Handle exception if member is not found
+      // Handle exception if member is not found.
       modelView.displayErrorMessage("Member not found: " + e.getMessage());
     } catch (Exception e) {
-      // Handle any unexpected exceptions
+      // Handle any unexpected exceptions.
       modelView.displayErrorMessage("An unexpected error occurred: " + e.getMessage());
     }
   }
