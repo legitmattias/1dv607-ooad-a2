@@ -51,7 +51,6 @@ public class ContractManager implements TimeObserver {
    * @param lender - The member that lends the item
    * @param startDay - The day which the contract starts being active
    * @param endDay - The last day the contract is active
-   * @param totalCost - The total amount of credits for borrowing the item during the given time period
    */
   public ArrayList<Member> add(
     Item item,
