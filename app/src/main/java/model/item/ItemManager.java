@@ -7,6 +7,7 @@ import java.util.stream.Collectors;
 import model.member.Member;
 import model.time.TimeObserver;
 import model.utils.IdGenerator;
+import model.database.ItemDataSource;
 
 /**
  * Manages a collection of {@link Item} objects, providing methods to add,
@@ -42,6 +43,11 @@ public class ItemManager implements TimeObserver {
   public ItemManager(int currentDay) {
     setCurrentDay(currentDay);
     this.itemFactory = new ItemFactory(new IdGenerator());
+  }
+
+
+  private void loadData(ItemDataSource database) {
+    items = database.loadItems();
   }
 
   /**
@@ -108,7 +114,7 @@ public class ItemManager implements TimeObserver {
    * @return a copy of the list of all items.
    */
   public ArrayList<Item> getItems() {
-    return new ArrayList<>(items); // Create a new ArrayList to return a copy
+    return new ArrayList<>(items);
   }
 
   /**
