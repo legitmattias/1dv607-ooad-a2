@@ -1,8 +1,7 @@
 package model.contract;
 
-
-// import model.member.Member;
-// import model.item.Item;
+import model.item.Item;
+import model.member.Member;
 
 public class Contract {
   private String id;
@@ -25,7 +24,7 @@ public class Contract {
    * @param endDay - The last day the contract is active
    * @param totalCost - Total cost of the rental
    * @param status - Archived, Active, or Future
-   * @throws Error - If the borrower does not have enough credits
+   * @throws Exception - If the borrower does not have enough credits
    */
   public Contract (String id, Item item, Member borrower, Member lender, int startDay, int endDay, int totalCost, ContractStatus status) {
     this.id = id;
@@ -36,8 +35,6 @@ public class Contract {
     this.endDay = endDay;
     this.totalCost = totalCost;
     this.status = status;
-
-    validateBorrowerCredits(totalCost); // Throws error
   }
 
   /**
@@ -56,19 +53,6 @@ public class Contract {
     this.status = other.getStatus();
   }
 
-  // Functional requirement 3.1.2
-  /**
-   * Validates that borrower has enough credits to borrow item
-   *
-   * @param credits - The borrower's current credit balance
-   * @throws Error - If lender does not have enough credits
-   */
-  private void validateBorrowerCredits(int credits) {
-    if (credits < this.totalCost) {
-      throw new Error("The borrower does not have enough credits.");
-    }
-  }
-
   /**
    * Returns the id of the contract.
    * 
@@ -80,14 +64,17 @@ public class Contract {
 
   public Item getItem() {
     // TODO
+    return this.item;
   }
 
   public Member getBorrower() {
     // TODO
+    return this.borrower;
   }
   
   public Member getLender() {
     // TODO
+    return this.lender;
   }
 
   public int getStartDay() {
@@ -104,5 +91,9 @@ public class Contract {
 
   public ContractStatus getStatus() {
     return this.status;
+  }
+
+  public void setStatus(ContractStatus newStatus) {
+    this.status = newStatus;
   }
 }

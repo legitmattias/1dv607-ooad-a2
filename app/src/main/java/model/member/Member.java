@@ -17,7 +17,7 @@ public class Member {
   private String id;
   private String name;
   private String email;
-  private String phonenumber;
+  private String phoneNumber;
   private int credits;
   private int creationDay;
 
@@ -30,11 +30,11 @@ public class Member {
    * @param phonenumber the phone number of the member.
    * @param creationDay the day the member was created, represented as an integer.
    */
-  public Member (String id, String name, String email, String phonenumber, int creationDay) {
+  public Member(String id, String name, String email, String phoneNumber, int creationDay) {
     setId(id);
     setName(name);
     setEmail(email);
-    setPhonenumber(phonenumber);
+    setPhoneNumber(phoneNumber);
     setCreationDay(creationDay);
   }
 
@@ -43,11 +43,11 @@ public class Member {
    *
    * @param other the {@link Member} instance to copy from.
    */
-  public Member (Member other) {
+  public Member(Member other) {
     setId(other.getId());
     setName(other.getName());
     setEmail(other.getEmail());
-    setPhonenumber(other.getPhonenumber());
+    setPhoneNumber(other.getPhoneNumber());
     setCreationDay(other.getCreationDay());
   }
 
@@ -59,7 +59,7 @@ public class Member {
    * and compares their unique identifiers to determine if they are equal.</p>
    */
   @Override
-  public boolean equals (Object object) {
+  public boolean equals(Object object) {
     if (this == object) {
       return true;
     }
@@ -79,55 +79,103 @@ public class Member {
    * The hash code is computed based on the unique identifier of the {@link Member}. </p>
    */
   @Override
-  public int hashCode () {
+  public int hashCode() {
     return Objects.hash(getId());
   }
 
-  public String getId () {
+  public String getId() {
     return id;
   }
 
-  private void setId (String id) {
-    this.id = id;
+  private void setId(String id) {
+    // Regex to ensure the ID is exactly 6 alphanumeric characters
+    if (id != null && id.matches("^[A-Z0-9]{6}$")) {
+      this.id = id;
+    } else {
+        throw new IllegalArgumentException("ID must be exactly 6 alphanumeric characters.");
+    }
   }
 
-  public String getName () {
+  public String getName() {
     return name;
   }
 
-  public void setName (String name) {
+  public void setName(String name) {
+    if (name == null) {
+      throw new IllegalArgumentException("Name cannot be null.");
+    }
+
+    String trimmedName = name.trim();
+
+    if (trimmedName.isBlank() || trimmedName.length() < 2) {
+      throw new IllegalArgumentException("Name must be at least 2 characters long and not just whitespace.");
+    }
+
     this.name = name;
   }
 
-  public String getEmail () {
+  public String getEmail() {
     return email;
   }
 
-  public void setEmail (String email) {
+  public void setEmail(String email) {
+    if (email == null) {
+      throw new IllegalArgumentException("Email cannot be null");
+    }
+
+    // Regex for validating email format.
+    String emailRegex = "^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$";
+
+    if (!email.matches(emailRegex)) {
+        throw new IllegalArgumentException("Invalid email format.");
+    }
+
     this.email = email;
+    }
+
+  public String getPhoneNumber() {
+    return phoneNumber;
   }
 
-  public String getPhonenumber () {
-    return phonenumber;
+  public void setPhoneNumber(String phoneNumber) {
+    if (phoneNumber == null) {
+      throw new IllegalArgumentException("Phone number cannot be null");
+    }
+
+    // Remove spaces and dashes for validation and storage
+    String cleanedPhoneNumber = phoneNumber.replaceAll("[\\s-]", "");
+
+    // Regular expression to match a Swedish phone number format
+    String phoneRegex = "^(0\\d{6,10}|\\+46\\d{6,10})$";
+
+    if (!cleanedPhoneNumber.matches(phoneRegex)) {
+        throw new IllegalArgumentException("Invalid phone number format. Must be a valid Swedish phone number.");
+    }
+
+    this.phoneNumber = cleanedPhoneNumber; // Store the cleaned number (without spaces or dashes)
   }
 
-  public void setPhonenumber (String phonenumber) {
-    this.phonenumber = phonenumber;
-  }
-
-  public int getCredits () {
+  public int getCredits() {
     return credits;
   }
 
-  public void setCredits (int credits) {
+  public void setCredits(int credits) {
+    if (credits < 0) {
+      throw new IllegalArgumentException("Credits must be a positive integer greater than zero.");
+    }
+
     this.credits = credits;
   }
 
-  public int getCreationDay () {
+  public int getCreationDay() {
     return creationDay;
   }
 
-  private void setCreationDay (int creationDay) {
+  private void setCreationDay(int creationDay) {
+    if (creationDay < 0) {
+      throw new IllegalArgumentException("Creation day must be a positive integer greater than zero.");
+    }
+
     this.creationDay = creationDay;
   }
 }
