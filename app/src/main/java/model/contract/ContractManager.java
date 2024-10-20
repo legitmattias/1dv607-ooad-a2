@@ -56,9 +56,10 @@ public class ContractManager implements TimeObserver {
     Member borrower,
     Member lender,
     int startDay,
-    int endDay,
-    int totalCost
+    int endDay
   ) {
+
+    int totalCost = calculateTotalCost(startDay, endDay, item.getCostPerDay());
 
     validateBorrowerCredits(borrower.getCredits(), totalCost);
     validateDayArguments(startDay, endDay);
@@ -80,6 +81,11 @@ public class ContractManager implements TimeObserver {
     updatedMembers.add(lender);
     updatedMembers.add(borrower);
     return updatedMembers;
+  }
+
+  private int calculateTotalCost(int startDay, int endDay, int costPerDay) {
+    int totalDays = endDay - startDay + 1; // Add one to include the first day
+    return totalDays * costPerDay;
   }
 
   /**
