@@ -1,7 +1,7 @@
 package model.contract;
 
-// import model.item;
-// import model.member;
+import model.item.Item;
+import model.member.Member;
 import model.utils.IdGenerator;
 
 public class ContractFactory {
@@ -29,7 +29,8 @@ public class ContractFactory {
     Member lender,
     int startDay,
     int endDay,
-    int totalCost
+    int totalCost,
+    ContractStatus status
   ) {
     return new Contract(
       this.idGenerator.generateId(),
@@ -38,7 +39,8 @@ public class ContractFactory {
       lender,
       startDay,
       endDay,
-      totalCost
+      totalCost,
+      status
     );
   }
 }
