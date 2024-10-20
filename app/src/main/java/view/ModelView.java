@@ -39,7 +39,7 @@ public class ModelView {
     System.out.println(info.getId());
     System.out.println(info.getName());
     System.out.println(info.getEmail());
-    System.out.println(info.getPhoneNumber());
+    System.out.println(info.getPhonenumber());
     System.out.println(info.getCredits());
     System.out.println(info.getCreationDay());
   }
@@ -71,10 +71,10 @@ public class ModelView {
     int counter = 1;
     for (VerboseInfoDTO info : verboseInfoList) {
       System.out.println(counter);
-      System.out.println("    Name:" + info.getName());
-      System.out.println("    Email:" + info.getEmail());
-      System.out.println("    Current credits:" + info.getCurrentCredits());
-      System.out.println("    Items:");
+      System.out.println("  Name: " + info.getName());
+      System.out.println("  Email: " + info.getEmail());
+      System.out.println("  Current credits: " + info.getCredits());
+      System.out.println("  Items:");
       listItemsInVerbose(info.getItems());
       System.out.println("____________________________");
     }
@@ -82,12 +82,14 @@ public class ModelView {
 
   private void listItemsInVerbose(ArrayList<ItemDTO> items) {
     for (ItemDTO item : items) {
-      System.out.println("      " + item.getName());
-      System.out.println("      " + item.getCategory());
+      System.out.println("    Item name: " + item.getName());
+      System.out.println("    Item category: " + item.getCategory());
+      System.out.println("    Description: " + item.getDescription());
       // TODO
 
-      // MYCKET TVEKSAMT????
-      System.out.println("      " + item.getActiveContract().getBorrower().getName());
+      System.out.println("      Current contract:");
+      System.out.println("        Borrower name: " + item.getActiveContract().getBorrowerName());
+      System.out.println("      Start day: " + item.getActiveContract().getStartDay());
     }
   }
 
