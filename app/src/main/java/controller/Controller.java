@@ -68,40 +68,28 @@ public class Controller {
     }
   }
 
-  /**
-   * Handles the request to retrieve and display simple information about all
-   * members.
-   */
-  public void handleSimpleMemberInfo() {
-    try {
-      // Retrieve all members from the manager.
-      ArrayList<Member> allMembers = memberManager.getMembers();
-
-      // Convert members to SimpleInfoDTOs.
-      ArrayList<SimpleInfoDTO> allMembersAsDTOs = allMembers.stream()
-          .map(member -> new SimpleInfoDTO(
-              member.getId(),
-              member.getName(),
-              member.getEmail(),
-              member.getCredits(),
-              itemManager.getItemsOfMember(member).size()))
-          .collect(Collectors.toCollection(ArrayList::new));
+/**
+ * Handles the request to retrieve and display simple information about all members.
+ */
+public void handleSimpleMemberInfo() {
+  try {
+      // Fetch the list of SimpleInfoDTOs by calling the private method.
+      ArrayList<SimpleInfoDTO> simpleInfoDTOs = getSimpleMemberInfo();
 
       // Pass the DTOs to the view for presentation.
-      modelView.presentSimpleMemberInfo(allMembersAsDTOs);
+      modelView.presentSimpleMemberInfo(simpleInfoDTOs);
 
-    } catch (Exception e) {
+  } catch (Exception e) {
       modelView.displayErrorMessage("An unexpected error occurred: " + e.getMessage());
-    }
   }
+}
+
 
   /**
    * Handles the request to retrieve verbose information about a member, including
    * owned items and active contracts.
-   * 
-   * @param memberId the ID of the member to retrieve verbose information for.
    */
-  public void handleVerboseMemberInfo(String memberId) {
+  public void handleVerboseMemberInfo() {
     try {
       VerboseInfoDTO verboseInfo = getVerboseMemberInfo(memberId);
 
@@ -136,20 +124,27 @@ public class Controller {
         .orElseThrow(() -> new MemberNotFoundException("Member with ID " + id + " not found"));
   }
 
-  private SimpleInfoDTO getSimpleMemberInfo(String id) {
-    // Get a copy of the member object.
-    Member member = memberManager.getMemberById(id)
-        .orElseThrow(() -> new MemberNotFoundException("Member with ID " + id + " not found"));
+/**
+ * Retrieves the simple information of all members and returns an ArrayList of SimpleInfoDTOs.
+ *
+ * @return an ArrayList of SimpleInfoDTO objects containing the basic member information.
+ */
+private ArrayList<SimpleInfoDTO> getSimpleMemberInfo() {
+  // Retrieve all members from the manager.
+  ArrayList<Member> allMembers = memberManager.getMembers();
 
-    int numberOfItems = itemManager.getItemsOfMember(member).size();
+  // Convert members to SimpleInfoDTOs.
+  return allMembers.stream()
+      .map(member -> new SimpleInfoDTO(
+          member.getId(),
+          member.getName(),
+          member.getEmail(),
+          member.getCredits(),
+          itemManager.getItemsOfMember(member).size() // Number of items owned by member.
+      ))
+      .collect(Collectors.toCollection(ArrayList::new));
+}
 
-    // Create a SimpleMemberDTO using the member's data
-    return new SimpleInfoDTO(
-        member.getId(),
-        member.getName(),
-        member.getEmail(),
-        numberOfItems);
-  }
 
   private VerboseInfoDTO getVerboseMemberInfo(String memberId) throws MemberNotFoundException {
     // Retrieve the member by ID.
