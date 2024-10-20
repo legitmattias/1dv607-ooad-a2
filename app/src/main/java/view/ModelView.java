@@ -2,19 +2,13 @@ package view;
 
 import java.util.ArrayList;
 import java.util.Scanner;
+// import DTOs
+
 
 /**
  * Represents a ModelView
  */
 public class ModelView {
-  private Scanner scanner;
-
-  /**
-   * Creates an instance of the ModelView class
-   */
-  public ModelView() {
-    this.scanner = new Scanner(System.in);
-  }
 
   /**
    * Prints out a question to the user and returns the answer as a string.
@@ -22,7 +16,7 @@ public class ModelView {
    * @param question A string containing a question to the user.
    * @return A string containing the answer from the user.
    */
-  public String promptForInfo(String question) {
+  public String promptForInfo(String question, Scanner scanner) {
     String answer;
     System.out.println(question);
     answer = scanner.nextLine();
@@ -36,12 +30,12 @@ public class ModelView {
    * @param info
    */
   public void presentFullMemberInfo(MemberDTO info) {
-    System.out.println(info.getId());
-    System.out.println(info.getName());
-    System.out.println(info.getEmail());
-    System.out.println(info.getPhonenumber());
-    System.out.println(info.getCredits());
-    System.out.println(info.getCreationDay());
+    System.out.println("ID: " + info.getId());
+    System.out.println("Name: " + info.getName());
+    System.out.println("Email" + info.getEmail());
+    System.out.println("Phone number: " + info.getPhonenumber());
+    System.out.println("Credits: " + info.getCredits());
+    System.out.println("Creation day: " + info.getCreationDay());
   }
 
   /**
@@ -77,6 +71,8 @@ public class ModelView {
       System.out.println("  Items:");
       listItemsInVerbose(info.getItems());
       System.out.println("____________________________");
+
+      counter++;
     }
   }
 
@@ -90,6 +86,7 @@ public class ModelView {
       System.out.println("      Current contract:");
       System.out.println("        Borrower name: " + item.getActiveContract().getBorrowerName());
       System.out.println("        Start day: " + item.getActiveContract().getStartDay());
+      System.out.println("        End day: " + item.getActiveContract().getEndDay());
     }
   }
 
@@ -99,7 +96,12 @@ public class ModelView {
    * @param members A list of members
    */
   public void presentMembers(ArrayList<MemberDTO> members) {
-
+    for (MemberDTO member : members) {
+      System.out.println(member.indexOf(member));
+      System.out.println("Name: " + member.getName());
+      System.out.println("Email: " + member.getEmail());
+      System.out.println("____________________________");
+    }
   }
 
   /**
@@ -108,11 +110,17 @@ public class ModelView {
    * @param items The items that will be formatted and presented.
    */
   public void presentItems(ArrayList<ItemDTO> items) {
-
+    for (ItemDTO item : items) {
+      System.out.println("Id: " + item.getId());
+      System.out.println("Name: " + item.getName());
+      System.out.println("Category: " + item.getCategory());
+      System.out.println("Description: " + item.getDescription());
+      System.out.println("Creation day: " + item.getCreationDay());
+      System.out.println("Cost per day: " + item.getCostPerDay());
+      System.out.println("____________________________");
+    }
   }
 
-  // TODO
-  // Should this return string and controller parses the string to int?
   /**
    * Asks the user if they are sure to delete the member, yes or no.
    * 1 = Delete member
@@ -120,7 +128,7 @@ public class ModelView {
    * 
    * @return An int as an answer to the question
    */
-  public int confirmMemberDeletion() {
+  public int confirmMemberDeletion(Scanner scanner) {
     System.out.println("Are you sure you want to delete current member?");
     System.out.println("1. Yes");
     System.out.println("2. No, cancel deletion.");
@@ -133,14 +141,16 @@ public class ModelView {
    * @param members
    * @return An integer representing the index of the member to be deleted.
    */
-  public int promptForMemberDeletion(ArrayList<MemberDTO> members) {
+  public int promptForMemberDeletion(ArrayList<MemberDTO> members, Scanner scanner) {
     System.out.println("What member would you like to delete?");
     int counter = 1;
 
     for (MemberDTO member : members) {
-      System.out.println(counter);
-      System.out.println("    ");
+      System.out.println(counter + ":");
+      System.out.println("    " + member.getName());
+      System.out.println("    " + member.getEmail());
     }
+
     return scanner.nextInt();
   }
 
@@ -158,7 +168,7 @@ public class ModelView {
    *
    * @return An integer that equals the amount of days to increment with.
    */
-  public int promptForAdvanceDay() {
+  public int promptForAdvanceDay(Scanner scanner) {
     System.out.println("How many days do you want to advance?");
     return scanner.nextInt();
   }
@@ -170,17 +180,18 @@ public class ModelView {
    * @param items A list of ItemDTO's
    * @return An integer representing the index of the item to borrow.
    */
-  public int promptForItemToBorrow(ArrayList<ItemDTO> items) {
+  public int promptForItemToBorrow(ArrayList<ItemDTO> items, Scanner scanner) {
     System.out.println("What item would you like to borrow?");
     int counter = 1;
     for (ItemDTO item : items) {
-      System.out.println(counter);
+      System.out.println(counter + ": ");
       System.out.println("    " + item.getName());
       System.out.println("    " + item.getDescription());
       System.out.println("    " + item.getCostPerDay());
       System.out.println("____________________________");
       counter++;
     }
+
     return scanner.nextInt();
   }
 }
