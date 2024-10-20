@@ -3,8 +3,8 @@ package model.member;
 import java.util.ArrayList;
 import java.util.Optional;
 import java.util.stream.Collectors;
-
 import model.utils.IdGenerator;
+import model.database.MemberDataSource;
 
 /**
  * Manages a collection of {@link Member} objects, providing methods to add, update,
@@ -23,7 +23,7 @@ import model.utils.IdGenerator;
  * creating new members.
  * </p>
  */
-public class MemberManager implements TimeObserver {
+public class MemberManager {
   private ArrayList<Member> members;
   private MemberFactory memberFactory;
   private int currentDay;
@@ -33,10 +33,11 @@ public class MemberManager implements TimeObserver {
    *
    * @param currentDay the current day to be set for member creation.
    */
-  public MemberManager(int currentDay) {
+  public MemberManager(int currentDay, MemberDataSource database) {
     memberFactory = new MemberFactory(new IdGenerator());
-    members = new ArrayList<Member>();
     setCurrentDay(currentDay);
+
+    loadData(database);
   }
 
   public void onDayAdvance(int day) {
@@ -154,5 +155,9 @@ public class MemberManager implements TimeObserver {
   private boolean isPhonenumberTaken(String phonenumber) {
     return members.stream()
       .anyMatch(member -> phonenumber.equals(member.getPhoneNumber()));
+  }
+
+  private void loadData(MemberDataSource database) {
+    members = database.loadMembers();
   }
 }
