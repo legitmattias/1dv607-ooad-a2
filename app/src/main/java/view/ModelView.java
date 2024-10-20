@@ -114,23 +114,6 @@ public class ModelView {
   }
 
   /**
-   * Presents a list of items to the user
-   *
-   * @param items The items that will be formatted and presented.
-   */
-  public void presentItems(ArrayList<ItemDTO> items) {
-    for (ItemDTO item : items) {
-      System.out.println("Id: " + item.getId());
-      System.out.println("Name: " + item.getName());
-      System.out.println("Category: " + item.getCategory());
-      System.out.println("Description: " + item.getDescription());
-      System.out.println("Creation day: " + item.getCreationDay());
-      System.out.println("Cost per day: " + item.getCostPerDay());
-      System.out.println("____________________________");
-    }
-  }
-
-  /**
    * Asks the user if they are sure to delete the member, yes or no.
    * 
    * @return True if deletion is confirmed.
