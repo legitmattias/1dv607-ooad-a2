@@ -1,15 +1,18 @@
 package controller;
 
 import model.contract.ContractManager;
+import model.database.MockDatabase;
 
 import java.util.ArrayList;
 
+import model.contract.ContractManager;
 import model.contract.Contract;
 import model.item.ItemManager;
 import model.item.Item;
 import model.member.MemberManager;
 import model.member.Member;
 import model.time.Time;
+import view.ModelView;
 import model.dto.*;
 import model.exceptions.*;
 
@@ -21,9 +24,8 @@ public class Controller {
   MockDatabase database;
   ModelView modelView;
 
-  public Controller() {
+  public Controller(MockDatabase database) {
     time = new Time();
-    database = new MockDatabase();
     contractManager = new ContractManager(database, time.getDay());
     itemManager = new ItemManager(database, time.getDay());
     memberManager = new MemberManager(database, time.getDay());
