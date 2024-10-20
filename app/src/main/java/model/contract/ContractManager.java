@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
+import model.database.ContractDataSource;
 import model.item.Item;
 import model.member.Member;
 import model.time.TimeObserver;
@@ -14,10 +15,11 @@ public class ContractManager implements TimeObserver {
   private ContractFactory contractFactory;
   private int currentDay;
 
-  public ContractManager (int currentDay) {
+  public ContractManager (int currentDay, ContractDataSource database) {
     this.contracts = new ArrayList<Contract>();
     this.contractFactory = new ContractFactory(new IdGenerator());
     setCurrentDay(currentDay);
+    loadData(database);
   }
 
   /**
@@ -33,12 +35,14 @@ public class ContractManager implements TimeObserver {
   }
 
   /**
-   * 
-   * @param source
+   * Loads contracts from the data source and adds them to the contracts array.
+   *
+   * @param source The data source to load contracts from.
    */
-  // public void loadData(DataSource source) {
-  //   // TODO
-  // }
+  private void loadData(ContractDataSource source) {
+    source.loadContracts().stream()
+      .forEach(contract -> this.contracts.add(contract));
+  }
 
   /**
    * Creates a contract and adds it to the array of contracts.
