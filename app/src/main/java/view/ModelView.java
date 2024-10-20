@@ -87,7 +87,7 @@ public class ModelView {
       System.out.println("    Description: " + item.getDescription());
       // TODO
 
-      System.out.println("      Current contract:");
+      System.out.println("    Current contract:");
       System.out.println("        Borrower name: " + item.getActiveContract().getBorrowerName());
       System.out.println("        Start day: " + item.getActiveContract().getStartDay());
       System.out.println("        End day: " + item.getActiveContract().getEndDay());
@@ -150,8 +150,8 @@ public class ModelView {
 
     for (MemberDTO member : members) {
       System.out.println(counter + ":");
-      System.out.println("    " + member.getName());
-      System.out.println("    " + member.getEmail());
+      System.out.println("    Name: " + member.getName());
+      System.out.println("    Email: " + member.getEmail());
     }
 
     return scanner.nextInt();
@@ -188,9 +188,9 @@ public class ModelView {
     int counter = 1;
     for (ItemDTO item : items) {
       System.out.println(counter + ": ");
-      System.out.println("    " + item.getName());
-      System.out.println("    " + item.getDescription());
-      System.out.println("    " + item.getCostPerDay());
+      System.out.println("    Name: " + item.getName());
+      System.out.println("    Description: " + item.getDescription());
+      System.out.println("    Cost per day: " + item.getCostPerDay());
       System.out.println("____________________________");
       counter++;
     }
