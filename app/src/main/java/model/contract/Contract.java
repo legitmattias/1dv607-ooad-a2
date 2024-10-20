@@ -63,17 +63,14 @@ public class Contract {
   }
 
   public Item getItem() {
-    // TODO
     return this.item;
   }
 
   public Member getBorrower() {
-    // TODO
     return this.borrower;
   }
   
   public Member getLender() {
-    // TODO
     return this.lender;
   }
 

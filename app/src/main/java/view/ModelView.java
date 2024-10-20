@@ -85,7 +85,6 @@ public class ModelView {
       System.out.println("    Item name: " + item.getName());
       System.out.println("    Item category: " + item.getCategory());
       System.out.println("    Description: " + item.getDescription());
-      // TODO
 
       System.out.println("    Current contract:");
       System.out.println("        Borrower name: " + item.getActiveContract().getBorrowerName());
