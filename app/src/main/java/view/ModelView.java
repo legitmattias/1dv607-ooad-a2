@@ -132,16 +132,15 @@ public class ModelView {
 
   /**
    * Asks the user if they are sure to delete the member, yes or no.
-   * 1 = Delete member
-   * 2 = Cancel deletion
    * 
-   * @return An int as an answer to the question
+   * @return True if deletion is confirmed.
    */
-  public int confirmMemberDeletion(Scanner scanner) {
+  public boolean confirmMemberDeletion(Scanner scanner) {
     System.out.println("Are you sure you want to delete current member?");
     System.out.println("1. Yes");
     System.out.println("2. No, cancel deletion.");
-    return scanner.nextInt();
+    int input = scanner.nextInt();
+    return input == 1;
   }
 
   /**
