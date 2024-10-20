@@ -1,7 +1,6 @@
 package model.dto;
 
 import model.item.ItemCategory;
-import model.dto.ContractDTO;
 
 public class ItemDTO {
   private String id;
