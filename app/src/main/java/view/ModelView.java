@@ -96,16 +96,21 @@ public class ModelView {
   }
 
   /**
-   * Formats and outputs a list of members.
+   * Prints out all members and returns an index.
    *
    * @param members A list of members
+   * @returns An integer representing the chosen member
    */
-  public void presentMembers(ArrayList<MemberDTO> members) {
+  public int promptForMemberSelection(ArrayList<MemberDTO> members, Scanner scanner) {
+    int counter = 1;
     for (MemberDTO member : members) {
-      System.out.println("Name: " + member.getName());
-      System.out.println("Email: " + member.getEmail());
+      System.out.println(counter + ":");
+      System.out.println("  Name: " + member.getName());
+      System.out.println("  Email: " + member.getEmail());
       System.out.println("____________________________");
     }
+
+    return scanner.nextInt();
   }
 
   /**
