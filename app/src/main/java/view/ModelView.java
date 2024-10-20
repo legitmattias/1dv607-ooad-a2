@@ -89,7 +89,7 @@ public class ModelView {
 
       System.out.println("      Current contract:");
       System.out.println("        Borrower name: " + item.getActiveContract().getBorrowerName());
-      System.out.println("      Start day: " + item.getActiveContract().getStartDay());
+      System.out.println("        Start day: " + item.getActiveContract().getStartDay());
     }
   }
 
@@ -135,8 +135,10 @@ public class ModelView {
    */
   public int promptForMemberDeletion(ArrayList<MemberDTO> members) {
     System.out.println("What member would you like to delete?");
+    int counter = 1;
+
     for (MemberDTO member : members) {
-      System.out.println();
+      System.out.println(counter);
       System.out.println("    ");
     }
     return scanner.nextInt();
