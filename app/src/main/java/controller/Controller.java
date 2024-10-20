@@ -4,7 +4,6 @@ import java.util.ArrayList;
 import java.util.stream.Collectors;
 
 import model.contract.ContractManager;
-import model.contract.Contract;
 import model.item.ItemManager;
 import model.item.Item;
 import model.member.MemberManager;
@@ -54,7 +53,7 @@ public class Controller {
 
       // Create a MemberDTO object to pass to the view.
       MemberDTO memberDTO = new MemberDTO(member.getId(), member.getName(), member.getEmail(),
-          member.getPhonenumber(), member.getCredits(), member.getCreationDay());
+          member.getPhoneNumber(), member.getCredits(), member.getCreationDay());
 
       // Pass the MemberDTO object to the modelView for presentation.
       modelView.presentFullMemberInfo(memberDTO);
@@ -68,35 +67,35 @@ public class Controller {
     }
   }
 
-/**
- * Handles the request to retrieve and display simple information about all members.
- */
-public void handleSimpleMemberInfo() {
-  try {
+  /**
+   * Handles the request to retrieve and display simple information about all
+   * members.
+   */
+  public void handleSimpleMemberInfo() {
+    try {
       // Fetch the list of SimpleInfoDTOs by calling the private method.
       ArrayList<SimpleInfoDTO> simpleInfoDTOs = getSimpleMemberInfo();
 
       // Pass the DTOs to the view for presentation.
       modelView.presentSimpleMemberInfo(simpleInfoDTOs);
 
-  } catch (Exception e) {
+    } catch (Exception e) {
       modelView.displayErrorMessage("An unexpected error occurred: " + e.getMessage());
+    }
   }
-}
-
 
   /**
-   * Handles the request to retrieve verbose information about a member, including
-   * owned items and active contracts.
+   * Handles the request to retrieve and display verbose information about all
+   * members,
+   * including owned items and active contracts.
    */
   public void handleVerboseMemberInfo() {
     try {
-      VerboseInfoDTO verboseInfo = getVerboseMemberInfo(memberId);
+      // Fetch the list of VerboseInfoDTOs by calling the private method.
+      ArrayList<VerboseInfoDTO> verboseInfoDTOs = getVerboseMemberInfo();
 
-      modelView.presentVerboseMemberInfo(verboseInfo);
-
-    } catch (MemberNotFoundException e) {
-      modelView.displayErrorMessage("Member not found: " + e.getMessage());
+      // Pass the DTOs to the view for presentation.
+      modelView.presentVerboseMemberInfo(verboseInfoDTOs);
 
     } catch (Exception e) {
       modelView.displayErrorMessage("An unexpected error occurred: " + e.getMessage());
@@ -124,70 +123,82 @@ public void handleSimpleMemberInfo() {
         .orElseThrow(() -> new MemberNotFoundException("Member with ID " + id + " not found"));
   }
 
-/**
- * Retrieves the simple information of all members and returns an ArrayList of SimpleInfoDTOs.
- *
- * @return an ArrayList of SimpleInfoDTO objects containing the basic member information.
- */
-private ArrayList<SimpleInfoDTO> getSimpleMemberInfo() {
-  // Retrieve all members from the manager.
-  ArrayList<Member> allMembers = memberManager.getMembers();
+  /**
+   * Retrieves the simple information of all members and returns an ArrayList of
+   * SimpleInfoDTOs.
+   *
+   * @return an ArrayList of SimpleInfoDTO objects containing the basic member
+   *         information.
+   */
+  private ArrayList<SimpleInfoDTO> getSimpleMemberInfo() {
+    // Retrieve all members from the manager.
+    ArrayList<Member> allMembers = memberManager.getMembers();
 
-  // Convert members to SimpleInfoDTOs.
-  return allMembers.stream()
-      .map(member -> new SimpleInfoDTO(
-          member.getId(),
-          member.getName(),
-          member.getEmail(),
-          member.getCredits(),
-          itemManager.getItemsOfMember(member).size() // Number of items owned by member.
-      ))
-      .collect(Collectors.toCollection(ArrayList::new));
-}
+    // Convert members to SimpleInfoDTOs.
+    return allMembers.stream()
+        .map(member -> new SimpleInfoDTO(
+            member.getId(),
+            member.getName(),
+            member.getEmail(),
+            member.getCredits(),
+            itemManager.getItemsOfMember(member).size() // Number of items owned by member.
+        ))
+        .collect(Collectors.toCollection(ArrayList::new));
+  }
 
+  /**
+   * Retrieves the verbose information of all members, including owned items and
+   * active contracts.
+   * Returns an ArrayList of VerboseInfoDTO objects.
+   *
+   * @return an ArrayList of VerboseInfoDTO objects containing detailed member
+   *         information.
+   */
+  private ArrayList<VerboseInfoDTO> getVerboseMemberInfo() {
+    // Retrieve all members from the manager.
+    ArrayList<Member> allMembers = memberManager.getMembers();
 
-  private VerboseInfoDTO getVerboseMemberInfo(String memberId) throws MemberNotFoundException {
-    // Retrieve the member by ID.
-    Member member = memberManager.getMemberById(memberId)
-        .orElseThrow(() -> new MemberNotFoundException("Member with ID " + memberId + " was not found"));
+    // Convert members to VerboseInfoDTOs.
+    return allMembers.stream()
+        .map(member -> {
+          // Create the VerboseInfoDTO for the member.
+          VerboseInfoDTO verboseInfoDTO = new VerboseInfoDTO(
+              member.getId(),
+              member.getName(),
+              member.getEmail(),
+              member.getPhoneNumber(),
+              member.getCredits(),
+              member.getCreationDay());
 
-    // Create the VerboseInfoDTO and populate with member details.
-    VerboseInfoDTO verboseInfo = new VerboseInfoDTO(
-        member.getId(),
-        member.getName(),
-        member.getEmail(),
-        member.getPhonenumber(),
-        member.getCredits(),
-        member.getCreationDay());
+          // Retrieve the member's owned items.
+          ArrayList<Item> ownedItems = itemManager.getItemsOfMember(member);
 
-    // Retrieve the list of items owned by the member.
-    ArrayList<Item> ownedItems = itemManager.getItemsOfMember(member);
+          // For each owned item, create an ItemDTO and check for an active contract.
+          for (Item item : ownedItems) {
+            ItemDTO itemDTO = new ItemDTO(
+                item.getId(),
+                item.getName(),
+                item.getCategory(),
+                item.getDescription(),
+                item.getCreationDay(),
+                item.getCostPerDay());
 
-    // Create ItemDTOs and populate them in the VerboseInfoDTO.
-    for (Item item : ownedItems) {
-      // Create an ItemDTO.
-      ItemDTO itemDTO = new ItemDTO(
-          item.getId(),
-          item.getName(),
-          item.getCategory(),
-          item.getDescription(),
-          item.getCreationDay(),
-          item.getCostPerDay());
+            // Retrieve the active contract, if any, and set it on the ItemDTO.
+            contractManager.getActiveContractOfItem(item).ifPresent(contract -> {
+              ContractDTO contractDTO = new ContractDTO(
+                  contract.getBorrower().getName(),
+                  contract.getStartDay(),
+                  contract.getEndDay());
+              itemDTO.setActiveContract(contractDTO);
+            });
 
-      // Retrieve active contract for the item.
-      contractManager.getActiveContractOfItem(item).ifPresent(contract -> {
-        ContractDTO contractDTO = new ContractDTO(
-            contract.getBorrower().getName(),
-            contract.getStartDay(),
-            contract.getEndDay());
-        itemDTO.setActiveContract(contractDTO);
-      });
+            // Add the item to the VerboseInfoDTO.
+            verboseInfoDTO.getItems().add(itemDTO);
+          }
 
-      // Add the ItemDTO to the VerboseInfoDTO.
-      verboseInfo.getItems().add(itemDTO);
-    }
-
-    return verboseInfo;
+          return verboseInfoDTO;
+        })
+        .collect(Collectors.toCollection(ArrayList::new));
   }
 
   private void listMembers() {
