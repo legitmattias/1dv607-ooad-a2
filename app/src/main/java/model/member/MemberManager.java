@@ -23,9 +23,9 @@ import model.utils.IdGenerator;
  * creating new members.
  * </p>
  */
-public class MemberManager {
-  private ArrayList<Member> members = new ArrayList<Member>();
-  private MemberFactory memberFactory = new MemberFactory(new IdGenerator());
+public class MemberManager implements TimeObserver {
+  private ArrayList<Member> members;
+  private MemberFactory memberFactory;
   private int currentDay;
 
   /**
@@ -33,15 +33,25 @@ public class MemberManager {
    *
    * @param currentDay the current day to be set for member creation.
    */
-  public MemberManager (int currentDay) {
+  public MemberManager(int currentDay) {
+    memberFactory = new MemberFactory(new IdGenerator());
+    members = new ArrayList<Member>();
     setCurrentDay(currentDay);
   }
 
-  private int getCurrentDay () {
+  public void onDayAdvance(int day) {
+    setCurrentDay(day);
+  }
+
+  private int getCurrentDay() {
     return currentDay;
   }
 
-  private void setCurrentDay (int currentDay) {
+  private void setCurrentDay(int currentDay) {
+    if (currentDay < 0) {
+      throw new IllegalArgumentException("Current day cannot be negative");
+    }
+
     this.currentDay = currentDay;
   }
 
@@ -50,7 +60,7 @@ public class MemberManager {
    * 
    * @return an {@link ArrayList} containing deep copies of the current members.
    */
-  public ArrayList<Member> getMembers () {
+  public ArrayList<Member> getMembers() {
     return members.stream()
       .map(Member::new)
       .collect(Collectors.toCollection(ArrayList::new));
@@ -63,11 +73,11 @@ public class MemberManager {
    * @return an {@link Optional} containing a deep copy of the member if found,
    *         or an empty {@link Optional} if no member with the given ID exists.
    */
-  public Optional<Member> getMemberById (String id) {
+  public Optional<Member> getMemberById(String id) {
     return members.stream()
       .filter(member -> id.equals(member.getId()))
       .findFirst()
-      .map(member -> new Member(member));
+      .map(Member::new);
   }
 
   /**
@@ -77,7 +87,7 @@ public class MemberManager {
    * @param email the email address of the new member.
    * @param phonenumber the phone number of the new member.
    */
-  public void addMember (String name, String email, String phonenumber) {
+  public void addMember(String name, String email, String phonenumber) {
     validateMemberUniqueness(email, phonenumber);
 
     Member newMember = memberFactory.createMember(name, email, phonenumber, getCurrentDay());
@@ -90,8 +100,8 @@ public class MemberManager {
    *
    * @param newMemberData the {@link Member} object containing updated member details.
    */
-  public void updateMember (Member newMemberData) {
-    validateMemberUniqueness(newMemberData.getEmail(), newMemberData.getPhonenumber());
+  public void updateMember(Member newMemberData) {
+    validateMemberUniqueness(newMemberData.getEmail(), newMemberData.getPhoneNumber());
 
     findMember(newMemberData).ifPresentOrElse(
       memberToUpdate -> updateMemberFields(memberToUpdate, newMemberData),
@@ -103,24 +113,24 @@ public class MemberManager {
    *
    * @param member the {@link Member} object to be removed.
    */
-  public void deleteMember (Member member) {
+  public void deleteMember(Member member) {
     members.remove(member);
   }
 
-  private Optional<Member> findMember (Member member) {
+  private Optional<Member> findMember(Member member) {
     return members.stream()
       .filter(currentMember -> currentMember.equals(member))
       .findFirst();
   }
 
-  private void updateMemberFields (Member memberToUpdate, Member newMemberData) {
+  private void updateMemberFields(Member memberToUpdate, Member newMemberData) {
     memberToUpdate.setName(newMemberData.getName());
     memberToUpdate.setEmail(newMemberData.getEmail());
-    memberToUpdate.setPhonenumber(newMemberData.getPhonenumber());
+    memberToUpdate.setPhoneNumber(newMemberData.getPhoneNumber());
     memberToUpdate.setCredits(newMemberData.getCredits());
   }
 
-  private void validateMemberUniqueness (String email, String phonenumber) {
+  private void validateMemberUniqueness(String email, String phonenumber) {
     ArrayList<String> errors = new ArrayList<>();
 
     if (isEmailTaken(email)) {
@@ -136,13 +146,13 @@ public class MemberManager {
     }
   }
 
-  private boolean isEmailTaken (String email) {
+  private boolean isEmailTaken(String email) {
     return members.stream()
       .anyMatch(member -> email.equals(member.getEmail()));
   }
 
-  private boolean isPhonenumberTaken (String phonenumber) {
+  private boolean isPhonenumberTaken(String phonenumber) {
     return members.stream()
-      .anyMatch(member -> phonenumber.equals(member.getPhonenumber()));
+      .anyMatch(member -> phonenumber.equals(member.getPhoneNumber()));
   }
 }
