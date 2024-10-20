@@ -2,6 +2,7 @@ package controller;
 
 import java.util.ArrayList;
 import java.util.stream.Collectors;
+import java.util.InputMismatchException;
 
 import model.contract.ContractManager;
 import model.item.ItemManager;
@@ -19,7 +20,6 @@ public class Controller {
   ContractManager contractManager;
   ItemManager itemManager;
   MemberManager memberManager;
-  MockDatabase database;
   ModelView modelView;
 
   public Controller(MockDatabase database) {
@@ -41,19 +41,15 @@ public class Controller {
   public void handleCreateContract() {
   }
 
-  /**
-   * Handles the request to retrieve and display full information about a member.
-   * 
-   * <p>
-   * This method retrieves a list of all members, converts them into
-   * {@link MemberDTO} objects,
-   * allows the user to choose a member by selecting an index, and then displays
-   * the selected
-   * member's full details.
-   * </p>
-   */
-  public void handleFullMemberInfo() {
-    try {
+/**
+ * Handles the request to retrieve and display full information about a member.
+ * 
+ * <p>This method retrieves a list of all members, converts them into {@link MemberDTO} objects,
+ * allows the user to choose a member by selecting an index, and then displays the selected 
+ * member's full details.</p>
+ */
+public void handleFullMemberInfo(Scanner scanner) {
+  try {
       // Retrieve all members from the manager.
       ArrayList<Member> allMembers = getAllMembers();
 
@@ -65,24 +61,47 @@ public class Controller {
               member.getEmail(),
               member.getPhoneNumber(),
               member.getCredits(),
-              member.getCreationDay()))
+              member.getCreationDay()
+          ))
           .collect(Collectors.toCollection(ArrayList::new));
 
-      // Pass the MemberDTOs to the view for selection and get the user's choice.
-      int userChoice = modelView.presentMembers(memberDTOs);
+      int userChoice = -1;  // Initialize to keep loop going.
+
+      // Loop until a valid choice is made.
+      while (userChoice < 0 || userChoice > memberDTOs.size()) {
+          try {
+              // Prompt the user for a member selection.
+              userChoice = modelView.promptForMemberSelection(memberDTOs, scanner);
+
+              if (userChoice == 0) {
+                  // User chose to cancel.
+                  return;
+              } else if (userChoice < 0 || userChoice > memberDTOs.size()) {
+                  throw new InputMismatchException("Invalid choice. Please select a valid option.");
+              }
+
+          } catch (InputMismatchException e) {
+              // Handle invalid input or out-of-range userChoice.
+              scanner.nextLine();
+              modelView.displayErrorMessage("\nInvalid input. Please choose again.");
+          }
+      }
+
+      // Adjust the userChoice to match the ArrayList index (1-based to 0-based).
+      int memberIndex = userChoice - 1;
 
       // Get the selected MemberDTO based on the user's choice.
-      MemberDTO selectedMemberDTO = memberDTOs.get(userChoice);
+      MemberDTO selectedMemberDTO = memberDTOs.get(memberIndex);
 
       // Pass the selected MemberDTO to the view for full presentation.
       modelView.presentFullMemberInfo(selectedMemberDTO);
 
-    } catch (Exception e) {
+  } catch (Exception e) {
       // Handle any unexpected exceptions.
       modelView.displayErrorMessage("An unexpected error occurred: " + e.getMessage());
-    }
   }
-
+}
+ 
   /**
    * Handles the request to retrieve and display simple information about all
    * members.
