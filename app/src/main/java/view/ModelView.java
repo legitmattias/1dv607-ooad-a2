@@ -85,7 +85,6 @@ public class ModelView {
       System.out.println("    Item name: " + item.getName());
       System.out.println("    Item category: " + item.getCategory());
       System.out.println("    Description: " + item.getDescription());
-      // TODO
 
       System.out.println("    Current contract:");
       System.out.println("        Borrower name: " + item.getActiveContract().getBorrowerName());
@@ -158,15 +157,6 @@ public class ModelView {
   }
 
   /**
-   * Displays an error message to the user
-   *
-   * @param message The message to be displayed
-   */
-  public void displayErrorMessage(String message) {
-    System.out.println(message);
-  }
-
-  /**
    * Prompts the user with a question of how many days to advance.
    *
    * @return An integer that equals the amount of days to increment with.
@@ -196,5 +186,23 @@ public class ModelView {
     }
 
     return scanner.nextInt();
+  }
+
+  /**
+   * Displays a message to the user
+   *
+   * @param message The message to display.
+   */
+  public void displayMessage(String message) {
+    System.out.println(message);
+  }
+
+  /**
+   * Displays an error message to the user
+   *
+   * @param message The message to be displayed
+   */
+  public void displayErrorMessage(String message) {
+    System.out.println(message);
   }
 }
