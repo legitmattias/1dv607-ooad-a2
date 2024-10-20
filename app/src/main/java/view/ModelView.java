@@ -3,6 +3,7 @@ package view;
 import java.util.ArrayList;
 import java.util.Scanner;
 
+import model.dto.ContractDTO;
 import model.dto.ItemDTO;
 import model.dto.MemberDTO;
 import model.dto.SimpleInfoDTO;
@@ -86,10 +87,11 @@ public class ModelView {
       System.out.println("    Item category: " + item.getCategory());
       System.out.println("    Description: " + item.getDescription());
 
+      ContractDTO contract = item.getActiveContract();
       System.out.println("    Current contract:");
-      System.out.println("        Borrower name: " + item.getActiveContract().getBorrowerName());
-      System.out.println("        Start day: " + item.getActiveContract().getStartDay());
-      System.out.println("        End day: " + item.getActiveContract().getEndDay());
+      System.out.println("        Borrower name: " + contract.getBorrowerName());
+      System.out.println("        Start day: " + contract.getStartDay());
+      System.out.println("        End day: " + contract.getEndDay());
     }
   }
 
@@ -151,6 +153,7 @@ public class ModelView {
       System.out.println(counter + ":");
       System.out.println("    Name: " + member.getName());
       System.out.println("    Email: " + member.getEmail());
+      System.out.println("____________________________");
     }
 
     return scanner.nextInt();
