@@ -1,9 +1,7 @@
 package controller;
 
-import model.contract.ContractManager;
-import model.database.MockDatabase;
-
 import java.util.ArrayList;
+import java.util.stream.Collectors;
 
 import model.contract.ContractManager;
 import model.contract.Contract;
@@ -12,9 +10,10 @@ import model.item.Item;
 import model.member.MemberManager;
 import model.member.Member;
 import model.time.Time;
-import view.ModelView;
+import model.database.MockDatabase;
 import model.dto.*;
 import model.exceptions.*;
+import view.ModelView;
 
 public class Controller {
   Time time;
@@ -26,9 +25,9 @@ public class Controller {
 
   public Controller(MockDatabase database) {
     time = new Time();
-    contractManager = new ContractManager(database, time.getDay());
-    itemManager = new ItemManager(database, time.getDay());
-    memberManager = new MemberManager(database, time.getDay());
+    contractManager = new ContractManager(time.getDay(), database);
+    itemManager = new ItemManager(time.getDay(), database);
+    memberManager = new MemberManager(time.getDay(), database);
   }
 
   public void initialize() {
@@ -70,19 +69,27 @@ public class Controller {
   }
 
   /**
-   * Handles the request to retrieve simple information about a member by their
-   * ID.
-   * 
-   * @param id the ID of the member to retrieve simple information for.
+   * Handles the request to retrieve and display simple information about all
+   * members.
    */
-  public void handleSimpleMemberInfo(String id) {
+  public void handleSimpleMemberInfo() {
     try {
-      SimpleMemberDTO simpleMemberDTO = getSimpleMemberInfo(id);
+      // Retrieve all members from the manager.
+      ArrayList<Member> allMembers = memberManager.getMembers();
 
-      modelView.presentSimpleMemberInfo(simpleMemberDTO);
+      // Convert members to SimpleInfoDTOs.
+      ArrayList<SimpleInfoDTO> allMembersAsDTOs = allMembers.stream()
+          .map(member -> new SimpleInfoDTO(
+              member.getId(),
+              member.getName(),
+              member.getEmail(),
+              member.getCredits(),
+              itemManager.getItemsOfMember(member).size()))
+          .collect(Collectors.toCollection(ArrayList::new));
 
-    } catch (MemberNotFoundException e) {
-      modelView.displayErrorMessage("Member not found: " + e.getMessage());
+      // Pass the DTOs to the view for presentation.
+      modelView.presentSimpleMemberInfo(allMembersAsDTOs);
+
     } catch (Exception e) {
       modelView.displayErrorMessage("An unexpected error occurred: " + e.getMessage());
     }
