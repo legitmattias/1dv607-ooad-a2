@@ -110,6 +110,8 @@ public class ModelView {
       System.out.println("____________________________");
     }
 
+    System.out.println("\n Press 0 to cancel.");
+
     return scanner.nextInt();
   }
 
@@ -143,6 +145,8 @@ public class ModelView {
       System.out.println("____________________________");
     }
 
+    System.out.println("\n Press 0 to cancel.");
+
     return scanner.nextInt();
   }
 
@@ -174,6 +178,8 @@ public class ModelView {
       System.out.println("____________________________");
       counter++;
     }
+
+    System.out.println("\n Press 0 to cancel.");
 
     return scanner.nextInt();
   }
