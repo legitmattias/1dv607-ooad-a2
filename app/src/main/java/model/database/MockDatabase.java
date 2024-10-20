@@ -28,7 +28,7 @@ public class MockDatabase implements ItemDataSource, MemberDataSource, ContractD
    * and populating them with mock data using the {@code addMockData} method.
    */
   public MockDatabase () {
-    items = new ArrayList<items>();
+    items = new ArrayList<Item>();
     members = new ArrayList<Member>();
     contracts = new ArrayList<Contract>();
 
