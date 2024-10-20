@@ -16,7 +16,6 @@ public class ContractManager implements TimeObserver {
   private int currentDay;
 
   public ContractManager (int currentDay, ContractDataSource database) {
-    this.contracts = new ArrayList<Contract>();
     this.contractFactory = new ContractFactory(new IdGenerator());
     setCurrentDay(currentDay);
     loadData(database);
@@ -40,8 +39,7 @@ public class ContractManager implements TimeObserver {
    * @param source The data source to load contracts from.
    */
   private void loadData(ContractDataSource source) {
-    source.loadContracts().stream()
-      .forEach(contract -> this.contracts.add(contract));
+    contracts = source.loadContracts();
   }
 
   /**
