@@ -42,25 +42,41 @@ public class Controller {
   }
 
   /**
-   * Handles the request to retrieve full information about a member by their ID.
+   * Handles the request to retrieve and display full information about a member.
    * 
-   * @param id the ID of the member to retrieve full information for.
+   * <p>
+   * This method retrieves a list of all members, converts them into
+   * {@link MemberDTO} objects,
+   * allows the user to choose a member by selecting an index, and then displays
+   * the selected
+   * member's full details.
+   * </p>
    */
-  public void handleFullMemberInfo(String id) {
+  public void handleFullMemberInfo() {
     try {
-      // Call private method to get the full Member info.
-      Member member = getFullMemberInfo(id);
+      // Retrieve all members from the manager.
+      ArrayList<Member> allMembers = getAllMembers();
 
-      // Create a MemberDTO object to pass to the view.
-      MemberDTO memberDTO = new MemberDTO(member.getId(), member.getName(), member.getEmail(),
-          member.getPhoneNumber(), member.getCredits(), member.getCreationDay());
+      // Convert members to MemberDTOs.
+      ArrayList<MemberDTO> memberDTOs = allMembers.stream()
+          .map(member -> new MemberDTO(
+              member.getId(),
+              member.getName(),
+              member.getEmail(),
+              member.getPhoneNumber(),
+              member.getCredits(),
+              member.getCreationDay()))
+          .collect(Collectors.toCollection(ArrayList::new));
 
-      // Pass the MemberDTO object to the modelView for presentation.
-      modelView.presentFullMemberInfo(memberDTO);
+      // Pass the MemberDTOs to the view for selection and get the user's choice.
+      int userChoice = modelView.presentMembers(memberDTOs);
 
-    } catch (MemberNotFoundException e) {
-      // Handle exception if member is not found.
-      modelView.displayErrorMessage("Member not found: " + e.getMessage());
+      // Get the selected MemberDTO based on the user's choice.
+      MemberDTO selectedMemberDTO = memberDTOs.get(userChoice);
+
+      // Pass the selected MemberDTO to the view for full presentation.
+      modelView.presentFullMemberInfo(selectedMemberDTO);
+
     } catch (Exception e) {
       // Handle any unexpected exceptions.
       modelView.displayErrorMessage("An unexpected error occurred: " + e.getMessage());
@@ -117,12 +133,6 @@ public class Controller {
   private void createMember() {
   }
 
-  private Member getFullMemberInfo(String id) {
-    // Get a copy of the member object.
-    return memberManager.getMemberById(id)
-        .orElseThrow(() -> new MemberNotFoundException("Member with ID " + id + " not found"));
-  }
-
   /**
    * Retrieves the simple information of all members and returns an ArrayList of
    * SimpleInfoDTOs.
@@ -131,11 +141,9 @@ public class Controller {
    *         information.
    */
   private ArrayList<SimpleInfoDTO> getSimpleMemberInfo() {
-    // Retrieve all members from the manager.
-    ArrayList<Member> allMembers = memberManager.getMembers();
 
-    // Convert members to SimpleInfoDTOs.
-    return allMembers.stream()
+    // Retrieve all members and convert to SimpleInfoDTOs.
+    return getAllMembers().stream()
         .map(member -> new SimpleInfoDTO(
             member.getId(),
             member.getName(),
@@ -155,11 +163,9 @@ public class Controller {
    *         information.
    */
   private ArrayList<VerboseInfoDTO> getVerboseMemberInfo() {
-    // Retrieve all members from the manager.
-    ArrayList<Member> allMembers = memberManager.getMembers();
 
-    // Convert members to VerboseInfoDTOs.
-    return allMembers.stream()
+    // Retrieve all members and convert to VerboseInfoDTOs.
+    return getAllMembers().stream()
         .map(member -> {
           // Create the VerboseInfoDTO for the member.
           VerboseInfoDTO verboseInfoDTO = new VerboseInfoDTO(
@@ -201,9 +207,32 @@ public class Controller {
         .collect(Collectors.toCollection(ArrayList::new));
   }
 
-  private void listMembers() {
+  /**
+   * Retrieves all members from the {@link MemberManager}.
+   *
+   * <p>
+   * This method fetches a list of all members from the memberManager
+   * and returns them as an {@link ArrayList} of {@link Member} objects.
+   * </p>
+   *
+   * @return an {@link ArrayList} of {@link Member} objects representing all
+   *         members.
+   */
+  private ArrayList<Member> getAllMembers() {
+    return memberManager.getMembers();
   }
 
-  private void listItems() {
+  /**
+   * Retrieves all items from the {@link ItemManager}.
+   *
+   * <p>
+   * This method fetches a list of all items from the itemManager
+   * and returns them as an {@link ArrayList} of {@link Item} objects.
+   * </p>
+   *
+   * @return an {@link ArrayList} of {@link Item} objects representing all items.
+   */
+  private ArrayList<Item> getAllItems() {
+    return itemManager.getItems();
   }
 }
