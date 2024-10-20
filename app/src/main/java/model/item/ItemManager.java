@@ -40,9 +40,10 @@ public class ItemManager implements TimeObserver {
    *
    * @param currentDay the current day to be set for item creation.
    */
-  public ItemManager(int currentDay) {
+  public ItemManager(int currentDay, ItemDataSource database) {
     setCurrentDay(currentDay);
     this.itemFactory = new ItemFactory(new IdGenerator());
+    loadData(database);
   }
 
 
