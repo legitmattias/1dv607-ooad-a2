@@ -25,6 +25,7 @@ public class ContractManager implements TimeObserver {
    * Sets current day to a new value.
    *
    * @param currentDay The new current day value.
+   * @throws IllegalArgumentException If the current day is a negative number.
    */
   private void setCurrentDay(int currentDay) {
     if (currentDay < 0) {
@@ -94,6 +95,7 @@ public class ContractManager implements TimeObserver {
    *
    * @param credits
    * @param totalCost
+   * @throws IllegalArgumentException If the borrower does not have enough credits.
    */
   private void validateBorrowerCredits(int credits, int totalCost) {
     if (credits < totalCost) {
@@ -106,6 +108,7 @@ public class ContractManager implements TimeObserver {
    *
    * @param startDay
    * @param endDay
+   * @throws IllegalArgumentException If the entered days interferes with each other.
    */
   private void validateDayArguments(int startDay, int endDay) {
     if (startDay > endDay) {
