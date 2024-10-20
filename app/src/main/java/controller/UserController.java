@@ -2,8 +2,9 @@ package controller;
 
 import java.util.InputMismatchException;
 import java.util.Scanner;
-import views.RoleSelectionView;
-import views.UserView;
+
+import view.RoleSelectionView;
+import view.UserView;
 
 public class UserController {
   private RoleSelectionView roleSelectionView;
