@@ -2,7 +2,7 @@ package model.database;
 
 import java.util.ArrayList;
 
-import model.item.Items;
+import model.item.Item;
 import model.member.Member;
 import model.contract.Contract;
 
