@@ -88,11 +88,11 @@ public class SimpleInfoDto {
    */
   @Override
   public String toString() {
-    return "SimpleInfoDto{" +
-        "id='" + id + '\'' +
-        ", name='" + name + '\'' +
-        ", email='" + email + '\'' +
-        ", numberOfItems=" + numberOfItems +
-        '}';
+    return "SimpleInfoDto{"
+        + "id='" + id + '\''
+        + ", name='" + name + '\''
+        + ", email='" + email + '\''
+        + ", numberOfItems=" + numberOfItems
+        + '}';
   }
 }

@@ -80,14 +80,19 @@ public class ModelView {
   }
 
   /**
- * Displays detailed information for each item in the provided list of {@link ItemDto} objects.
- * 
- * <p>This method iterates through the list of items and prints the name, category,
- * and description of each item. It also displays information about the item's
- * current active contract, including the borrower's name, start day, and end day.</p>
- * 
- * @param items the list of {@link ItemDto} objects to be displayed in verbose format.
- */
+   * Displays detailed information for each item in the provided list of
+   * {@link ItemDto} objects.
+   *
+   * <p>
+   * This method iterates through the list of items and prints the name, category,
+   * and description of each item. It also displays information about the item's
+   * current active contract, including the borrower's name, start day, and end
+   * day.
+   * </p>
+   *
+   * @param items the list of {@link ItemDto} objects to be displayed in verbose
+   *              format.
+   */
   private void listItemsInVerbose(ArrayList<ItemDto> items) {
     for (ItemDto item : items) {
       System.out.println("    Item name: " + item.getName());
@@ -128,7 +133,7 @@ public class ModelView {
    *
    * @param items   An ArrayList of ItemDto's
    * @param scanner A scanner used for input.
-   * @return
+   * @return The input value.
    */
   public int promptForItemSelection(ArrayList<ItemDto> items, Scanner scanner) {
     int counter = 1;
@@ -146,7 +151,7 @@ public class ModelView {
 
   /**
    * Asks the user if they are sure to delete the member, yes or no.
-   * 
+   *
    * @return True if deletion is confirmed.
    */
   public boolean confirmMemberDeletion(Scanner scanner) {

@@ -101,13 +101,13 @@ public class MemberDto {
    */
   @Override
   public String toString() {
-    return "MemberDto{" +
-        "id='" + id + '\'' +
-        ", name='" + name + '\'' +
-        ", email='" + email + '\'' +
-        ", phoneNumber='" + phoneNumber + '\'' +
-        ", credits=" + credits +
-        ", creationDay=" + creationDay +
-        '}';
+    return "MemberDto{"
+        + "id='" + id + '\''
+        + ", name='" + name + '\''
+        + ", email='" + email + '\''
+        + ", phoneNumber='" + phoneNumber + '\''
+        + ", credits=" + credits
+        + ", creationDay=" + creationDay
+        + '}';
   }
 }

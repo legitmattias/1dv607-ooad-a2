@@ -23,11 +23,11 @@ public class UserController {
   }
 
   private UserRole roleSelectionMenu(Scanner scanner) {
-    String roleSelection = "\nSelect your role:\n" +
-        "1. Admin\n" +
-        "2. Member\n" +
-        "0. Exit\n" +
-        "\nEnter choice: ";
+    String roleSelection = "\nSelect your role:\n"
+        + "1. Admin\n"
+        + "2. Member\n"
+        + "0. Exit\n"
+        + "\nEnter choice: ";
 
     while (true) {
       try {
@@ -58,17 +58,17 @@ public class UserController {
   }
 
   private void handleAdminMenu(Scanner scanner) {
-    String adminSelection = "\nAdmin menu:\n" +
-        "1. Advance day\n" +
-        "2. Create member\n" +
-        "3. Delete member\n" +
-        "4. Create item\n" +
-        "5. Create contract\n" +
-        "6. View full Member information\n" +
-        "7. View simple member information\n" +
-        "8. View verbose member information\n" +
-        "0. Exit\n" +
-        "\nEnter choice: ";
+    String adminSelection = "\nAdmin menu:\n"
+        + "1. Advance day\n"
+        + "2. Create member\n"
+        + "3. Delete member\n"
+        + "4. Create item\n"
+        + "5. Create contract\n"
+        + "6. View full Member information\n"
+        + "7. View simple member information\n"
+        + "8. View verbose member information\n"
+        + "0. Exit\n"
+        + "\nEnter choice: ";
 
     boolean keepRunning = true;
 
@@ -116,15 +116,15 @@ public class UserController {
   }
 
   private void handleMemberMenu(Scanner scanner, String memberId) {
-    String memberSelection = "\nMember menu:\n" +
-        "1. Delete member\n" +
-        "2. Create item\n" +
-        "3. Create contract\n" +
-        "4. View full Member information\n" +
-        "5. View simple member information\n" +
-        "6. View verbose member information\n" +
-        "0. Exit\n" +
-        "\nEnter choice: ";
+    String memberSelection = "\nMember menu:\n"
+        + "1. Delete member\n"
+        + "2. Create item\n"
+        + "3. Create contract\n"
+        + "4. View full Member information\n"
+        + "5. View simple member information\n"
+        + "6. View verbose member information\n"
+        + "0. Exit\n"
+        + "\nEnter choice: ";
 
     boolean keepRunning = true;
 
