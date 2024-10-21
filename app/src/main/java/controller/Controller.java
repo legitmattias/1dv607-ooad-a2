@@ -205,7 +205,7 @@ public void handleUpdateItem(String memberId, Scanner scanner) {
 
       // Retrieve the items and prompt the user to select one for updating
       ArrayList<Item> ownedItems = itemManager.getItemsOfMember(member);
-      ArrayList<ItemDTO> itemDTOs = convertToDTOs(ownedItems);
+      ArrayList<ItemDTO> itemDTOs = convertItemsToDTOs(ownedItems);
       int itemIndex = modelView.promptForItemToBorrow(itemDTOs, scanner) - 1;
 
       if (itemIndex < 0 || itemIndex >= ownedItems.size()) {
@@ -254,8 +254,8 @@ public void handleUpdateItem(String memberId, Scanner scanner) {
 public void handleUpdateItem(Scanner scanner) {
   try {
       // Retrieve all items and prompt the admin to select one for updating
-      ArrayList<Item> allItems = itemManager.getAllItems();
-      ArrayList<ItemDTO> itemDTOs = convertToDTOs(allItems);
+      ArrayList<Item> allItems = getAllItems();
+      ArrayList<ItemDTO> itemDTOs = convertItemsToDTOs(allItems);
       int itemIndex = modelView.promptForItemSelection(itemDTOs, scanner) - 1;
 
       if (itemIndex < 0 || itemIndex >= allItems.size()) {
@@ -685,6 +685,24 @@ public void handleUpdateItem(Scanner scanner) {
 
     return userChoice - 1; // Adjust for 0-based index.
   }
+
+  /**
+ * Prompts the user for updated item details (name, description, category).
+ * If a field is left blank, it will not update that field.
+ *
+ * @param scanner the {@link Scanner} object to capture user input.
+ * @return an array containing updated details: [name, category, description].
+ */
+private String[] promptUserForUpdateItem(Scanner scanner) {
+  String[] updates = new String[3];
+
+  updates[0] = modelView.promptForInfo("Enter new name (leave blank to keep current): ", scanner);
+  updates[1] = modelView.promptForInfo("Enter new description (leave blank to keep current): ", scanner);
+  updates[2] = modelView.promptForInfo("Enter new item category (leave blank to keep current): ", scanner);
+
+  return updates;
+}
+
 
   /**
    * Processes the deletion of a selected member after user confirmation.
