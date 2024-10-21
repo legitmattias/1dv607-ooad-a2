@@ -118,11 +118,9 @@ public class Controller {
   public void handleCreateContract(String memberId, Scanner scanner) {
     try {
       ArrayList<Item> allItems = getAllItems();
-
       ArrayList<ItemDTO> itemDTOs = convertItemsToDTOs(allItems);
 
       int userChoice = modelView.promptForItemToBorrow(itemDTOs, scanner);
-
       // If the user chooses 0, break.
       if (userChoice == 0) {
         return;
@@ -140,8 +138,11 @@ public class Controller {
       int startDay = Integer
           .parseInt(modelView.promptForInfo("What day would you like to start borrowing the item?", scanner));
 
-      int endDay = Integer
-          .parseInt(modelView.promptForInfo("What day would you like to stop borrowing the item?", scanner));
+      int amountOfDays = Integer
+          .parseInt(modelView.promptForInfo("How many days would you like to borrow the item?", scanner));
+      
+      // -1 to include the first day
+      int endDay = startDay + amountOfDays - 1;
 
       // Get the member instance of lender
       Member lender = itemToBorrow.getOwner();
@@ -156,38 +157,6 @@ public class Controller {
       modelView.displayMessage("Contract was created successfully");
     } catch (Exception e) {
       modelView.displayErrorMessage("An unexpected error occured: " + e.getMessage());
-    }
-  }
-
-  /**
-   * Handles the request to retrieve full information about a member by their ID.
-   * 
-   * <p>
-   * This method retrieves a list of all members, prompts the user to select a
-   * member,
-   * and then presents the full information for the selected member.
-   * </p>
-   * 
-   * @param scanner The {@link Scanner} object to capture user input.
-   */
-  public void handleFullMemberInfo(Scanner scanner) {
-    try {
-      // Retrieve all members from the manager.
-      ArrayList<Member> allMembers = getAllMembers();
-  
-      ArrayList<MemberDTO> memberDTOs = convertMembersToDTOs(allMembers);
-      int userChoice = modelView.promptForMemberSelection(memberDTOs, scanner);
-
-      if (userChoice == 0) {
-        return;
-      }
-
-      MemberDTO selectedMember = memberDTOs.get(userChoice - 1); // Convert 1-based index to 0-based.
-
-      modelView.presentFullMemberInfo(selectedMember);
-
-    } catch (Exception e) {
-      modelView.displayErrorMessage("An unexpected error occurred: " + e.getMessage());
     }
   }
 
@@ -224,6 +193,38 @@ public class Controller {
       // endDay);
     } catch (Exception e) {
       modelView.displayErrorMessage("An unexpected error occured: " + e.getMessage());
+    }
+  }
+
+  /**
+   * Handles the request to retrieve full information about a member by their ID.
+   * 
+   * <p>
+   * This method retrieves a list of all members, prompts the user to select a
+   * member,
+   * and then presents the full information for the selected member.
+   * </p>
+   * 
+   * @param scanner The {@link Scanner} object to capture user input.
+   */
+  public void handleFullMemberInfo(Scanner scanner) {
+    try {
+      // Retrieve all members from the manager.
+      ArrayList<Member> allMembers = getAllMembers();
+  
+      ArrayList<MemberDTO> memberDTOs = convertMembersToDTOs(allMembers);
+      int userChoice = modelView.promptForMemberSelection(memberDTOs, scanner);
+
+      if (userChoice == 0) {
+        return;
+      }
+
+      MemberDTO selectedMember = memberDTOs.get(userChoice - 1); // Convert 1-based index to 0-based.
+
+      modelView.presentFullMemberInfo(selectedMember);
+
+    } catch (Exception e) {
+      modelView.displayErrorMessage("An unexpected error occurred: " + e.getMessage());
     }
   }
 
