@@ -1,6 +1,9 @@
 package controller;
 
+import java.lang.StackWalker.Option;
 import java.util.ArrayList;
+import java.util.Optional;
+import java.util.stream.Collector;
 import java.util.stream.Collectors;
 import java.util.InputMismatchException;
 import java.util.Scanner;
@@ -8,6 +11,7 @@ import java.util.Scanner;
 import model.contract.ContractManager;
 import model.item.ItemManager;
 import model.item.Item;
+import model.item.ItemCategory;
 import model.member.MemberManager;
 import model.member.Member;
 import model.time.Time;
@@ -33,13 +37,147 @@ public class Controller {
   public void initialize() {
   }
 
-  public void handleCreateMember() {
+  public void handleCreateMember(Scanner scanner) {
+    try {
+      String name = modelView.promptForInfo("Enter a name: ", scanner);
+      String email = modelView.promptForInfo("Enter an email: ", scanner);
+      String phoneNumber = modelView.promptForInfo("Enter a phone number: ", scanner);
+  
+      memberManager.add(name, email, phoneNumber);
+      modelView.displayMessage("\nMember was successfully created.");
+    } catch (Exception e) {
+      modelView.displayErrorMessage("An unexpected error occured: " + e.getMessage());
+    }
   }
 
-  public void handleCreateItem() {
+  /**
+   * Creates an item for the current member.
+   *
+   * @param memberId The ID of the current member
+   * @param scanner Scanner for taking input
+   */
+  public void handleCreateItem(String memberId, Scanner scanner) {
+    try {
+      Member currentMember = memberManager.getMemberById(memberId).orElseThrow(
+        () -> new MemberNotFoundException("Member with id " + memberId + " does not exist.")
+      );
+
+      String itemName = modelView.promptForInfo("Enter the name of the item", scanner);
+
+      ItemCategory itemCategory;
+      boolean keeprunning = true;
+      while (keeprunning) {
+
+        String categoryMenu = 
+        "\nEnter the category of the item by writing the number in the list\n" +
+        "1: Tool\n" + 
+        "2: Vehicle\n" + 
+        "3: Game\n" + 
+        "4: Toy\n" +
+        "5: Sport\n" +
+        "6: Other\n\n" +
+        "Press 0 to exit";
+
+      int userChoice = Integer.parseInt(modelView.promptForInfo(
+        categoryMenu,
+        scanner
+      ));
+
+        switch (userChoice) {
+          case 1:
+            itemCategory = ItemCategory.TOOL;
+            break;
+          case 2:
+            itemCategory = ItemCategory.VEHICLE;
+            break;
+          case 3:
+            itemCategory = ItemCategory.GAME;
+            break;
+          case 4:
+            itemCategory = ItemCategory.TOY;
+            break;
+          case 5:
+            itemCategory = ItemCategory.SPORT;
+            break;
+          case 6:
+            itemCategory = ItemCategory.OTHER;
+            break;
+          case 0:
+            keeprunning = false;
+            modelView.displayMessage("Exiting item creation...");
+            return; // Break out of handle function
+          default:
+            break;
+        }
+      }
+
+      String itemDescription = modelView.promptForInfo(
+        "Enter the description of the item:\n", scanner);
+
+      int costPerDay = 
+        Integer.parseInt(
+          modelView.promptForInfo("Enter the daily cost of the item:\n", scanner)
+        );
+
+      itemManager.add(itemName, itemCategory, itemDescription, costPerDay, currentMember);
+    } catch (Exception e) {
+      modelView.displayErrorMessage("An unexpected error occured: " + e.getMessage());
+    }
   }
 
-  public void handleCreateContract() {
+  /**
+   * Handles the request to create a contract. 
+   *
+   * @param memberId - The borrower's id.
+   * @param scanner - The scanner to use for input.
+   */
+  public void handleCreateContract(String memberId, Scanner scanner) {
+    try {
+      ArrayList<Item> allItems = getAllItems();
+
+      ArrayList<ItemDTO> itemDTOs = allItems.stream()
+        .map(item -> new ItemDTO(
+            item.getId(),
+            item.getName(),
+            item.getCategory(),
+            item.getDescription(),
+            item.getCreationDay(),
+            item.getCostPerDay()
+          ))
+        .collect(Collectors.toCollection(ArrayList::new));
+
+      int userChoice = modelView.promptForItemToBorrow(itemDTOs, scanner);
+
+      // If the user chooses 0, break.
+      if (userChoice == 0) {
+        return;
+      }
+
+      // Get the member instance of borrower
+      Member borrower = memberManager
+        .getMemberById(memberId)
+        .orElseThrow(
+          () -> new MemberNotFoundException("Member with id " + memberId + " does not exist."
+        )
+      );
+
+      // Get the chosen item from the array
+      Item itemToBorrow = allItems.get(userChoice - 1);
+
+      int startDay = Integer.parseInt(modelView.promptForInfo("What day would you like to start borrowing the item?", scanner));
+      
+      int endDay = Integer.parseInt(modelView.promptForInfo("What day would you like to stop borrowing the item?", scanner));
+
+      // Get the member instance of lender
+      Member lender = itemToBorrow.getOwner();
+
+
+      // Create the contract
+      contractManager.add(itemToBorrow, borrower, lender, startDay, endDay);
+      modelView.displayMessage("Contract was created successfully");
+    } catch (Exception e) {
+      modelView.displayErrorMessage("An unexpected error occured: " + e.getMessage());
+    }
   }
 
   /**
