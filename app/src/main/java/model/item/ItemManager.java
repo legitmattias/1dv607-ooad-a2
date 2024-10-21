@@ -85,6 +85,28 @@ public class ItemManager implements TimeObserver {
   }
 
   /**
+     * Updates an existing item with new attributes.
+     *
+     * @param item the {@link Item} object to update.
+     * @param name the new name for the item (if not null/blank).
+     * @param category the new {@link ItemCategory} for the item (if provided).
+     * @param description the new description for the item (if not null/blank).
+     */
+    public void update(Item item, String name, ItemCategory category, String description) {
+      if (name != null && !name.isBlank()) {
+          item.setName(name); // Update name
+      }
+      if (category != null) {
+          item.setCategory(category);
+      }
+      if (description != null && !description.isBlank()) {
+          item.setDescription(description);
+      }
+
+      update(item);
+  }
+
+  /**
    * Retrieves an item by its unique identifier.
    *
    * @param id the unique identifier of the item.
