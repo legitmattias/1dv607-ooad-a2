@@ -97,13 +97,17 @@ public class ModelView {
     for (ItemDto item : items) {
       System.out.println("    Item name: " + item.getName());
       System.out.println("    Item category: " + item.getCategory());
-      System.out.println("    Description: " + item.getDescription());
+      System.out.println("    Description: " + item.getDescription());
 
       ContractDto contract = item.getActiveContract();
-      System.out.println("    Current contract:");
-      System.out.println("        Borrower name: " + contract.getBorrowerName());
-      System.out.println("        Start day: " + contract.getStartDay());
-      System.out.println("        End day: " + contract.getEndDay());
+      if (contract != null) {
+        System.out.println("    Current contract:");
+        System.out.println("        Borrower name: " + contract.getBorrowerName());
+        System.out.println("        Start day: " + contract.getStartDay());
+        System.out.println("        End day: " + contract.getEndDay());
+      } else {
+        System.out.println("    No active contract for this item.");
+      }
     }
   }
 
