@@ -9,6 +9,7 @@ import java.util.stream.Collectors;
 import model.contract.ContractManager;
 import model.item.ItemManager;
 import model.item.Item;
+import model.item.ItemCategory;
 import model.member.MemberManager;
 import model.member.Member;
 import model.time.Time;
@@ -38,7 +39,81 @@ public class Controller {
   public void handleCreateMember() {
   }
 
-  public void handleCreateItem() {
+  /**
+   * Creates an item for the current member.
+   *
+   * @param memberId
+   * @param scanner
+   */
+  public void handleCreateItem(String memberId, Scanner scanner) {
+    try {
+      Member currentMember = memberManager.getMemberById(memberId).orElseThrow(
+        () -> new MemberNotFoundException("Member with id " + memberId + " does not exist.")
+      );
+
+      String itemName = modelView.promptForInfo("Enter the name of the item", scanner);
+
+      ItemCategory itemCategory;
+      boolean keeprunning = true;
+      while (keeprunning) {
+
+        String categoryMenu = 
+        "\nEnter the category of the item\n" +
+        "1: Tool\n" + 
+        "2: Vehicle\n" + 
+        "3: Game\n" + 
+        "4: Toy\n" +
+        "5: Sport\n" +
+        "6: Other\n\n" +
+        "Press 0 to exit";
+
+      int userChoice = Integer.parseInt(modelView.promptForInfo(
+        categoryMenu,
+        scanner
+      ));
+
+        switch (userChoice) {
+          case 1:
+            itemCategory = ItemCategory.TOOL;
+            break;
+          case 2:
+            itemCategory = ItemCategory.VEHICLE;
+            break;
+          case 3:
+            itemCategory = ItemCategory.GAME;
+            break;
+          case 4:
+            itemCategory = ItemCategory.TOY;
+            break;
+          case 5:
+            itemCategory = ItemCategory.SPORT;
+            break;
+          case 6:
+            itemCategory = ItemCategory.OTHER;
+            break;
+          case 0:
+            keeprunning = false;
+            modelView.displayMessage("Exiting item creation...");
+            return; // Break out of handle function
+          default:
+            break;
+        }
+      }
+
+      String itemDescription = modelView.promptForInfo(
+        "Enter the description of the item:\n", scanner);
+
+      int costPerDay = 
+        Integer.parseInt(
+          modelView.promptForInfo("Enter the daily cost of the item:\n", scanner)
+        );
+
+      itemManager.addItem(itemName, itemCategory, itemDescription, costPerDay, currentMember);
+
+
+    } catch (Exception e) {
+      modelView.displayErrorMessage("An unexpected error occured: " + e.getMessage());
+    }
   }
 
   /**
@@ -69,13 +144,6 @@ public class Controller {
         return;
       }
 
-      // Get the chosen item from the array
-      Item itemToBorrow = allItems.get(userChoice - 1);
-
-      int startDay = Integer.parseInt(modelView.promptForInfo("What day would you like to start borrowing the item?", scanner));
-      
-      int endDay = Integer.parseInt(modelView.promptForInfo("What day would you like to stop borrowing the item?", scanner));
-
       // Get the member instance of borrower
       Member borrower = memberManager
         .getMemberById(memberId)
@@ -83,6 +151,13 @@ public class Controller {
           () -> new MemberNotFoundException("Member with id " + memberId + " does not exist."
         )
       );
+
+      // Get the chosen item from the array
+      Item itemToBorrow = allItems.get(userChoice - 1);
+
+      int startDay = Integer.parseInt(modelView.promptForInfo("What day would you like to start borrowing the item?", scanner));
+      
+      int endDay = Integer.parseInt(modelView.promptForInfo("What day would you like to stop borrowing the item?", scanner));
 
       // Get the member instance of lender
       Member lender = itemToBorrow.getOwner();
