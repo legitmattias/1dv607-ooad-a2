@@ -44,6 +44,7 @@ public class Member {
     setEmail(email);
     setPhoneNumber(phoneNumber);
     setCreationDay(creationDay);
+    setCredits(0);
   }
 
   /**
@@ -58,6 +59,7 @@ public class Member {
     setEmail(other.getEmail());
     setPhoneNumber(other.getPhoneNumber());
     setCreationDay(other.getCreationDay());
+    setCredits(other.getCredits());
   }
 
   /**
