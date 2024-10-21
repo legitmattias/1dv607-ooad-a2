@@ -9,27 +9,43 @@ import model.contract.Contract;
 import model.contract.ContractStatus;
 
 /**
- * MockDatabase simulates a database by storing {@link Item}, {@link Member}, and {@link Contract}
- * objects in memory. It implements the {@link ItemDataSource}, {@link MemberDataSource}, 
- * and {@link ContractDataSource} interfaces, providing methods to load and retrieve these objects.
+ * MockDatabase simulates a database by storing {@link Item}, {@link Member},
+ * and {@link Contract}
+ * objects in memory. It implements the {@link ItemDataSource},
+ * {@link MemberDataSource},
+ * and {@link ContractDataSource} interfaces, providing methods to load and
+ * retrieve these objects.
  * 
- * <p>This class uses mock data for demonstration or testing purposes. Data is manually added using 
- * the {@code addMockData} method, which populates the {@code ArrayList} fields for items, members, 
- * and contracts. It serves as a placeholder for an actual database connection or storage system.
+ * <p>
+ * This class uses mock data for demonstration or testing purposes. Data is
+ * manually added using
+ * the {@code addMockData} method, which populates the {@code ArrayList} fields
+ * for items, members,
+ * and contracts. It serves as a placeholder for an actual database connection
+ * or storage system.
  */
 public class MockDatabase implements ItemDataSource, MemberDataSource, ContractDataSource {
-  /** A collection of {@link Item} objects representing the items in the database. */
+  /**
+   * A collection of {@link Item} objects representing the items in the database.
+   */
   private ArrayList<Item> items;
-  /** A collection of {@link Member} objects representing the members in the database. */
+  /**
+   * A collection of {@link Member} objects representing the members in the
+   * database.
+   */
   private ArrayList<Member> members;
-  /** A collection of {@link Contract} objects representing the contracts in the database. */
+  /**
+   * A collection of {@link Contract} objects representing the contracts in the
+   * database.
+   */
   private ArrayList<Contract> contracts;
 
   /**
-   * Constructs a new {@code MockDatabase} object, initializing the item, member, and contract lists
+   * Constructs a new {@code MockDatabase} object, initializing the item, member,
+   * and contract lists
    * and populating them with mock data using the {@code addMockData} method.
    */
-  public MockDatabase () {
+  public MockDatabase() {
     items = new ArrayList<Item>();
     members = new ArrayList<Member>();
     contracts = new ArrayList<Contract>();
@@ -38,25 +54,28 @@ public class MockDatabase implements ItemDataSource, MemberDataSource, ContractD
   }
 
   /**
-   * Loads all {@link Item} objects from the mock database and returns them as an {@link ArrayList}.
+   * Loads all {@link Item} objects from the mock database and returns them as an
+   * {@link ArrayList}.
    *
    * @return a list of all {@link Item} objects stored in the mock database.
    */
   public ArrayList<Item> loadItems() {
     return items;
   }
-  
+
   /**
-   * Loads all {@link Member} objects from the mock database and returns them as an {@link ArrayList}.
+   * Loads all {@link Member} objects from the mock database and returns them as
+   * an {@link ArrayList}.
    *
    * @return a list of all {@link Member} objects stored in the mock database.
    */
   public ArrayList<Member> loadMembers() {
     return members;
   }
-  
+
   /**
-   * Loads all {@link Contract} objects from the mock database and returns them as an {@link ArrayList}.
+   * Loads all {@link Contract} objects from the mock database and returns them as
+   * an {@link ArrayList}.
    *
    * @return a list of all {@link Contract} objects stored in the mock database.
    */
@@ -65,8 +84,10 @@ public class MockDatabase implements ItemDataSource, MemberDataSource, ContractD
   }
 
   /**
-   * Populates the {@code items}, {@code members}, and {@code contracts} lists with mock data.
-   * This method simulates adding data to a database, useful for testing or demonstration purposes.
+   * Populates the {@code items}, {@code members}, and {@code contracts} lists
+   * with mock data.
+   * This method simulates adding data to a database, useful for testing or
+   * demonstration purposes.
    */
   private void addMockData() {
     Member member1 = new Member("W4FGF7", "Alexander Karlsson", "alexander.karlsson@gmail.com", "0704567184", 0);
@@ -78,11 +99,13 @@ public class MockDatabase implements ItemDataSource, MemberDataSource, ContractD
     members.add(member2);
     member2.setCredits(200);
 
-    Item item1 = new Item("ITE001", "Super Mario Bros", ItemCategory.GAME, "Ett klassiskt plattformer spel.", 0, 100, member1Copy);
+    Item item1 = new Item("ITE001", "Super Mario Bros", ItemCategory.GAME, "Ett klassiskt plattformer spel.", 0, 100,
+        member1Copy);
     Item item1Copy = new Item(item1);
     items.add(item1);
 
-    Item item2 = new Item("ITE002", "Hammare", ItemCategory.TOOL, "Ett redskap som man kan slå hårt med. (Undvik fingrar)", 0, 100, member2Copy);
+    Item item2 = new Item("ITE002", "Hammare", ItemCategory.TOOL,
+        "Ett redskap som man kan slå hårt med. (Undvik fingrar)", 0, 100, member2Copy);
     // Item item2Copy = new Item(item2);
     items.add(item2);
 

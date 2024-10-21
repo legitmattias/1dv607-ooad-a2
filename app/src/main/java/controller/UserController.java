@@ -24,22 +24,21 @@ public class UserController {
   }
 
   private UserRole roleSelectionMenu(Scanner scanner) {
-    String roleSelection =
-      "\nSelect your role:\n" +
-      "1. Admin\n" +
-      "2. Member\n" +
-      "0. Exit\n" +
-      "\nEnter choice: ";
+    String roleSelection = "\nSelect your role:\n" +
+        "1. Admin\n" +
+        "2. Member\n" +
+        "0. Exit\n" +
+        "\nEnter choice: ";
 
     while (true) {
       try {
         UserRole userSelectedRole = roleSelectionView.promptMenuSelection(scanner, roleSelection);
 
         return userSelectedRole;
-      } catch(InputMismatchException e) {
+      } catch (InputMismatchException e) {
         scanner.nextLine();
         userView.displayErrorMessage("\nInvalid input. No role selected.");
-      } catch(IllegalArgumentException e) {
+      } catch (IllegalArgumentException e) {
         scanner.nextLine();
         userView.displayErrorMessage("\n" + e.getMessage());
       }
@@ -60,25 +59,24 @@ public class UserController {
   }
 
   private void handleAdminMenu(Scanner scanner) {
-    String adminSelection =
-      "\nAdmin menu:\n" +
-      "1. Advance day\n" +
-      "2. Create member\n" +
-      "3. Delete member\n" +
-      "4. Create item\n" +
-      "5. Create contract\n" +
-      "6. View full Member information\n" +
-      "7. View simple member information\n" +
-      "8. View verbose member information\n" +
-      "0. Exit\n" +
-      "\nEnter choice: ";
-    
+    String adminSelection = "\nAdmin menu:\n" +
+        "1. Advance day\n" +
+        "2. Create member\n" +
+        "3. Delete member\n" +
+        "4. Create item\n" +
+        "5. Create contract\n" +
+        "6. View full Member information\n" +
+        "7. View simple member information\n" +
+        "8. View verbose member information\n" +
+        "0. Exit\n" +
+        "\nEnter choice: ";
+
     boolean keepRunning = true;
 
     while (keepRunning) {
       try {
         int userChoice = userView.promptMenuSelection(scanner, adminSelection);
-    
+
         switch (userChoice) {
           case 1:
             controller.handleAdvanceDay(scanner);
@@ -110,7 +108,7 @@ public class UserController {
           default:
             break;
         }
-      } catch(InputMismatchException e) {
+      } catch (InputMismatchException e) {
         scanner.nextLine();
 
         userView.displayErrorMessage("\nInvalid input.");
@@ -119,23 +117,22 @@ public class UserController {
   }
 
   private void handleMemberMenu(Scanner scanner, String memberId) {
-    String memberSelection =
-      "\nMember menu:\n" +
-      "1. Delete member\n" +
-      "2. Create item\n" +
-      "3. Create contract\n" +
-      "4. View full Member information\n" +
-      "5. View simple member information\n" +
-      "6. View verbose member information\n" +
-      "0. Exit\n" +
-      "\nEnter choice: ";
+    String memberSelection = "\nMember menu:\n" +
+        "1. Delete member\n" +
+        "2. Create item\n" +
+        "3. Create contract\n" +
+        "4. View full Member information\n" +
+        "5. View simple member information\n" +
+        "6. View verbose member information\n" +
+        "0. Exit\n" +
+        "\nEnter choice: ";
 
     boolean keepRunning = true;
 
     while (keepRunning) {
       try {
         int userChoice = userView.promptMenuSelection(scanner, memberSelection);
-    
+
         switch (userChoice) {
           case 1:
             controller.handleDeleteMember(memberId, scanner);
@@ -161,7 +158,7 @@ public class UserController {
           default:
             break;
         }
-      } catch(InputMismatchException e) {
+      } catch (InputMismatchException e) {
         scanner.nextLine();
 
         userView.displayErrorMessage("\nInvalid input.");

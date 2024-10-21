@@ -3,15 +3,23 @@ package model.member;
 import java.util.Objects;
 
 /**
- * Represents a member in the system with associated attributes such as ID, name, email,
+ * Represents a member in the system with associated attributes such as ID,
+ * name, email,
  * phone number, credits, and the day of creation.
  * 
- * <p>This class provides functionality to create a member, retrieve member attributes,
- * and compare member instances based on their unique identifiers.</p>
+ * <p>
+ * This class provides functionality to create a member, retrieve member
+ * attributes,
+ * and compare member instances based on their unique identifiers.
+ * </p>
  *
- * <p>Each member is uniquely identified by their ID, and equality checks are performed
- * based on this ID. The class also implements hash code generation based on the ID,
- * making it suitable for use in collections such as hash tables.</p>
+ * <p>
+ * Each member is uniquely identified by their ID, and equality checks are
+ * performed
+ * based on this ID. The class also implements hash code generation based on the
+ * ID,
+ * making it suitable for use in collections such as hash tables.
+ * </p>
  */
 public class Member {
   private String id;
@@ -24,9 +32,9 @@ public class Member {
   /**
    * Constructs a new {@link Member} with the specified details.
    *
-   * @param id the unique identifier for the member.
-   * @param name the name of the member.
-   * @param email the email address of the member.
+   * @param id          the unique identifier for the member.
+   * @param name        the name of the member.
+   * @param email       the email address of the member.
    * @param phonenumber the phone number of the member.
    * @param creationDay the day the member was created, represented as an integer.
    */
@@ -39,7 +47,8 @@ public class Member {
   }
 
   /**
-   * Constructs a new {@link Member} as a copy of the specified {@link Member} instance.
+   * Constructs a new {@link Member} as a copy of the specified {@link Member}
+   * instance.
    *
    * @param other the {@link Member} instance to copy from.
    */
@@ -54,9 +63,13 @@ public class Member {
   /**
    * {@inheritDoc}
    * 
-   * <p>This method compares this {@link Member} object to the specified object for equality.
-   * It checks whether the specified object is an instance of the {@link Member} class
-   * and compares their unique identifiers to determine if they are equal.</p>
+   * <p>
+   * This method compares this {@link Member} object to the specified object for
+   * equality.
+   * It checks whether the specified object is an instance of the {@link Member}
+   * class
+   * and compares their unique identifiers to determine if they are equal.
+   * </p>
    */
   @Override
   public boolean equals(Object object) {
@@ -75,8 +88,11 @@ public class Member {
   /**
    * {@inheritdoc}
    *
-   * <p>This method returns a hash code value for this {@link Member} object.
-   * The hash code is computed based on the unique identifier of the {@link Member}. </p>
+   * <p>
+   * This method returns a hash code value for this {@link Member} object.
+   * The hash code is computed based on the unique identifier of the
+   * {@link Member}.
+   * </p>
    */
   @Override
   public int hashCode() {
@@ -92,7 +108,7 @@ public class Member {
     if (id != null && id.matches("^[A-Z0-9]{6}$")) {
       this.id = id;
     } else {
-        throw new IllegalArgumentException("ID must be exactly 6 alphanumeric characters.");
+      throw new IllegalArgumentException("ID must be exactly 6 alphanumeric characters.");
     }
   }
 
@@ -127,11 +143,11 @@ public class Member {
     String emailRegex = "^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$";
 
     if (!email.matches(emailRegex)) {
-        throw new IllegalArgumentException("Invalid email format.");
+      throw new IllegalArgumentException("Invalid email format.");
     }
 
     this.email = email;
-    }
+  }
 
   public String getPhoneNumber() {
     return phoneNumber;
@@ -149,7 +165,7 @@ public class Member {
     String phoneRegex = "^(0\\d{6,10}|\\+46\\d{6,10})$";
 
     if (!cleanedPhoneNumber.matches(phoneRegex)) {
-        throw new IllegalArgumentException("Invalid phone number format. Must be a valid Swedish phone number.");
+      throw new IllegalArgumentException("Invalid phone number format. Must be a valid Swedish phone number.");
     }
 
     this.phoneNumber = cleanedPhoneNumber; // Store the cleaned number (without spaces or dashes)

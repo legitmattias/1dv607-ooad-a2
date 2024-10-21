@@ -15,7 +15,7 @@ public class ContractManager implements TimeObserver {
   private ContractFactory contractFactory;
   private int currentDay;
 
-  public ContractManager (int currentDay, ContractDataSource database) {
+  public ContractManager(int currentDay, ContractDataSource database) {
     this.contractFactory = new ContractFactory(new IdGenerator());
     setCurrentDay(currentDay);
     loadData(database);
@@ -29,7 +29,7 @@ public class ContractManager implements TimeObserver {
    */
   private void setCurrentDay(int currentDay) {
     if (currentDay < 0) {
-        throw new IllegalArgumentException("Current day cannot be negative.");
+      throw new IllegalArgumentException("Current day cannot be negative.");
     }
     this.currentDay = currentDay;
   }
@@ -47,19 +47,18 @@ public class ContractManager implements TimeObserver {
    * Creates a contract and adds it to the array of contracts.
    * After adding, return the members with updated credits.
    *
-   * @param item - The item the contract should cover
+   * @param item     - The item the contract should cover
    * @param borrower - The member that borrows the item
-   * @param lender - The member that lends the item
+   * @param lender   - The member that lends the item
    * @param startDay - The day which the contract starts being active
-   * @param endDay - The last day the contract is active
+   * @param endDay   - The last day the contract is active
    */
   public ArrayList<Member> add(
-    Item item,
-    Member borrower,
-    Member lender,
-    int startDay,
-    int endDay
-  ) {
+      Item item,
+      Member borrower,
+      Member lender,
+      int startDay,
+      int endDay) {
 
     int totalCost = calculateTotalCost(startDay, endDay, item.getCostPerDay());
 
@@ -68,14 +67,13 @@ public class ContractManager implements TimeObserver {
     validateItemAvailability(item, startDay, endDay);
 
     contracts.add(contractFactory.createContract(
-      item,
-      borrower,
-      lender,
-      startDay,
-      endDay,
-      totalCost,
-      determineContractStatus(startDay, endDay)
-    ));
+        item,
+        borrower,
+        lender,
+        startDay,
+        endDay,
+        totalCost,
+        determineContractStatus(startDay, endDay)));
 
     if (!borrower.equals(lender)) {
       transferCredits(borrower, lender, totalCost);
@@ -97,7 +95,8 @@ public class ContractManager implements TimeObserver {
    *
    * @param credits
    * @param totalCost
-   * @throws IllegalArgumentException If the borrower does not have enough credits.
+   * @throws IllegalArgumentException If the borrower does not have enough
+   *                                  credits.
    */
   private void validateBorrowerCredits(int credits, int totalCost) {
     if (credits < totalCost) {
@@ -110,7 +109,8 @@ public class ContractManager implements TimeObserver {
    *
    * @param startDay
    * @param endDay
-   * @throws IllegalArgumentException If the entered days interferes with each other.
+   * @throws IllegalArgumentException If the entered days interferes with each
+   *                                  other.
    */
   private void validateDayArguments(int startDay, int endDay) {
     if (startDay > endDay) {
@@ -131,13 +131,13 @@ public class ContractManager implements TimeObserver {
   private void validateItemAvailability(Item item, int startDay, int endDay) {
     // Includes all contracts, even the archived contracts
     getContractsOfItem(item).stream()
-    .forEach(contract -> {
-      if (startDay > contract.getStartDay() || startDay < contract.getEndDay()) {
-        throw new IllegalArgumentException("The item is occupied during this time period.");
-      } else if (endDay > contract.getStartDay() || endDay < contract.getEndDay()) {
-        throw new IllegalArgumentException("The item is occupied during this time period.");
-      }
-    });
+        .forEach(contract -> {
+          if (startDay > contract.getStartDay() || startDay < contract.getEndDay()) {
+            throw new IllegalArgumentException("The item is occupied during this time period.");
+          } else if (endDay > contract.getStartDay() || endDay < contract.getEndDay()) {
+            throw new IllegalArgumentException("The item is occupied during this time period.");
+          }
+        });
   }
 
   /**
@@ -163,8 +163,8 @@ public class ContractManager implements TimeObserver {
    */
   private ArrayList<Contract> getContractsOfItem(Item item) {
     return contracts.stream()
-      .filter(contract -> item.equals(contract.getItem()))
-      .collect(Collectors.toCollection(ArrayList::new));
+        .filter(contract -> item.equals(contract.getItem()))
+        .collect(Collectors.toCollection(ArrayList::new));
   }
 
   /**
@@ -175,10 +175,10 @@ public class ContractManager implements TimeObserver {
    */
   public Optional<Contract> getContractById(String id) {
     return contracts.stream()
-      .filter(contract -> id.equals(contract.getId()))
-      .findFirst()
-      .map(contract -> new Contract(contract));
-  } 
+        .filter(contract -> id.equals(contract.getId()))
+        .findFirst()
+        .map(contract -> new Contract(contract));
+  }
 
   /**
    * Returns the active contract of the item
@@ -188,9 +188,8 @@ public class ContractManager implements TimeObserver {
    */
   public Optional<Contract> getActiveContractOfItem(Item item) {
     return contracts.stream()
-      .filter(contract -> 
-        item.equals(contract.getItem()) && contract.getStatus() == ContractStatus.ACTIVE)
-      .findFirst();
+        .filter(contract -> item.equals(contract.getItem()) && contract.getStatus() == ContractStatus.ACTIVE)
+        .findFirst();
   }
 
   /**
@@ -201,10 +200,8 @@ public class ContractManager implements TimeObserver {
    */
   public ArrayList<Contract> getArchivedContractsOfItem(Item item) {
     return contracts.stream()
-      .filter(contract -> 
-        item.equals(contract.getItem()) && contract.getStatus() == ContractStatus.ARCHIVED
-      )
-      .collect(Collectors.toCollection(ArrayList::new));
+        .filter(contract -> item.equals(contract.getItem()) && contract.getStatus() == ContractStatus.ARCHIVED)
+        .collect(Collectors.toCollection(ArrayList::new));
   }
 
   /**
@@ -215,10 +212,8 @@ public class ContractManager implements TimeObserver {
    */
   public ArrayList<Contract> getFutureContractsOfItem(Item item) {
     return contracts.stream()
-      .filter(contract -> 
-        item.equals(contract.getItem()) && contract.getStatus() == ContractStatus.FUTURE
-      )
-      .collect(Collectors.toCollection(ArrayList::new));
+        .filter(contract -> item.equals(contract.getItem()) && contract.getStatus() == ContractStatus.FUTURE)
+        .collect(Collectors.toCollection(ArrayList::new));
   }
 
   /**
