@@ -8,6 +8,7 @@ import model.member.Member;
 import model.time.TimeObserver;
 import model.utils.IdGenerator;
 import model.database.ItemDataSource;
+import model.exceptions.ItemNotFoundException;
 
 /**
  * Manages a collection of {@link Item} objects, providing methods to add,
@@ -46,7 +47,6 @@ public class ItemManager implements TimeObserver {
     loadData(database);
   }
 
-
   private void loadData(ItemDataSource database) {
     items = database.loadItems();
   }
@@ -60,7 +60,7 @@ public class ItemManager implements TimeObserver {
    * @param costPerDay  the cost per day to borrow the item.
    * @param owner       the owner of the item.
    */
-  public Member addItem(String name, ItemCategory category, String description, int costPerDay, Member owner) {
+  public Member add(String name, ItemCategory category, String description, int costPerDay, Member owner) {
 
     Item newItem = itemFactory.createItem(name, category, description, getCurrentDay(), costPerDay, owner);
 
@@ -73,13 +73,14 @@ public class ItemManager implements TimeObserver {
    * Updates an existing item.
    *
    * @param updatedItem the {@link Item} object containing updated item details.
+   * @throws ItemNotFoundException if the item is not found in the system.
    */
-  public void updateItem(Item updatedItem) {
+  public void update(Item updatedItem) {
 
     findItem(updatedItem).ifPresentOrElse(
         itemToUpdate -> updateItemFields(itemToUpdate, updatedItem),
         () -> {
-          throw new IllegalArgumentException("Item was not found");
+          throw new ItemNotFoundException("Item with ID " + updatedItem.getId() + " was not found");
         });
   }
 
@@ -123,7 +124,7 @@ public class ItemManager implements TimeObserver {
    *
    * @param item the item to delete.
    */
-  public void deleteItem(Item item) {
+  public void delete(Item item) {
     items.remove(item);
   }
 
