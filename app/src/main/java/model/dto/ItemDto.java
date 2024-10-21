@@ -2,6 +2,12 @@ package model.dto;
 
 import model.item.ItemCategory;
 
+/**
+ * The {@code ItemDto} class represents a Data Transfer Object (DTO) for transferring
+ * item-related data between layers in the application. It holds relevant information
+ * about an item, including its ID, name, category, description, creation day, cost per day,
+ * and any active contract associated with the item.
+ */
 public class ItemDto {
   private String id;
   private String name;
