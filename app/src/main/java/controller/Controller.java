@@ -156,6 +156,42 @@ public class Controller {
   }
 
   /**
+   * Handles the creation from a contract, where the borrower is selected by the
+   * user.
+   *
+   * @param scanner the {@link Scanner} to capture user input.
+   */
+  public void handleCreateContract(Scanner scanner) {
+    try {
+
+      // Get the borrower
+      ArrayList<MemberDTO> memberDTOs = convertMembersToDTOs(getAllMembers());
+      modelView.displayMessage("Pick a borrower");
+      int borrowerIndex = promptUserForMemberSelection(memberDTOs, scanner);
+      Member borrower = getAllMembers().get(borrowerIndex);
+
+      // Call other handleCreateContract method with extracted borrower id.
+      handleCreateContract(borrower.getId(), scanner);
+
+      // // Get the item
+      // ArrayList<ItemDTO> itemDTOs = convertItemsToDTOs(getAllItems());
+      // int itemIndex = modelView.promptForItemToBorrow(itemDTOs, scanner);
+      // Item chosenItem = getAllItems().get(itemIndex);
+
+      // // Get the start and end day
+      // int startDay = Integer.parseInt(modelView.promptForInfo("What is the start
+      // day of the contract?\n", scanner));
+      // int endDay = Integer.parseInt(modelView.promptForInfo("What is the end day of
+      // the contract?\n", scanner));
+
+      // contractManager.add(chosenItem, borrower, chosenItem.getOwner(), startDay,
+      // endDay);
+    } catch (Exception e) {
+      modelView.displayErrorMessage("An unexpected error occured: " + e.getMessage());
+    }
+  }
+
+  /**
    * Handles the process of updating a member's information based on user input.
    * This method displays a menu allowing the user to update the member's name,
    * email, or phone number. The method will continue to prompt the user for
@@ -250,42 +286,6 @@ public class Controller {
       }
     } catch (Exception e) {
       modelView.displayErrorMessage("An unexpected error occurred: " + e.getMessage());
-    }
-  }
-
-  /**
-   * Handles the creation from a contract, where the borrower is selected by the
-   * user.
-   *
-   * @param scanner the {@link Scanner} to capture user input.
-   */
-  public void handleCreateContract(Scanner scanner) {
-    try {
-
-      // Get the borrower
-      ArrayList<MemberDTO> memberDTOs = convertMembersToDTOs(getAllMembers());
-      modelView.displayMessage("Pick a borrower");
-      int borrowerIndex = promptUserForMemberSelection(memberDTOs, scanner);
-      Member borrower = getAllMembers().get(borrowerIndex);
-
-      // Call other handleCreateContract method with extracted borrower id.
-      handleCreateContract(borrower.getId(), scanner);
-
-      // // Get the item
-      // ArrayList<ItemDTO> itemDTOs = convertItemsToDTOs(getAllItems());
-      // int itemIndex = modelView.promptForItemToBorrow(itemDTOs, scanner);
-      // Item chosenItem = getAllItems().get(itemIndex);
-
-      // // Get the start and end day
-      // int startDay = Integer.parseInt(modelView.promptForInfo("What is the start
-      // day of the contract?\n", scanner));
-      // int endDay = Integer.parseInt(modelView.promptForInfo("What is the end day of
-      // the contract?\n", scanner));
-
-      // contractManager.add(chosenItem, borrower, chosenItem.getOwner(), startDay,
-      // endDay);
-    } catch (Exception e) {
-      modelView.displayErrorMessage("An unexpected error occured: " + e.getMessage());
     }
   }
 
