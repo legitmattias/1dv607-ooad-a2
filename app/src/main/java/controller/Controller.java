@@ -1,6 +1,9 @@
 package controller;
 
+import java.lang.StackWalker.Option;
 import java.util.ArrayList;
+import java.util.Optional;
+import java.util.stream.Collector;
 import java.util.stream.Collectors;
 
 import model.contract.ContractManager;
@@ -38,7 +41,59 @@ public class Controller {
   public void handleCreateItem() {
   }
 
-  public void handleCreateContract() {
+  /**
+   * Handles the request to create a contract. 
+   *
+   * @param memberId - The borrower's id.
+   * @param scanner - The scanner to use for input.
+   */
+  public void handleCreateContract(String memberId, Scanner scanner) {
+    try {
+      ArrayList<Item> allItems = getAllItems();
+
+      ArrayList<ItemDTO> itemDTOs = allItems.stream()
+        .map(item -> new ItemDTO(
+            item.getId(),
+            item.getName(),
+            item.getCategory(),
+            item.getDescription(),
+            item.getCreationDay(),
+            item.getCostPerDay()
+          ))
+        .collect(Collectors.toCollection(ArrayList::new));
+
+      int userChoice = modelView.promptForItemToBorrow(itemDTOs, scanner);
+
+      // If the user chooses 0, break.
+      if (userChoice == 0) {
+        return;
+      }
+
+      // Get the chosen item from the array
+      Item itemToBorrow = allItems.get(userChoice - 1);
+
+      int startDay = Integer.parseInt(modelView.promptForInfo("What day would you like to start borrowing the item?", scanner));
+      
+      int endDay = Integer.parseInt(modelView.promptForInfo("What day would you like to stop borrowing the item?", scanner));
+
+      // Get the member instance of borrower
+      Member borrower = memberManager
+        .getMemberById(memberId)
+        .orElseThrow(
+          () -> new MemberNotFoundException("Member with id " + memberId + " does not exist."
+        )
+      );
+
+      // Get the member instance of lender
+      Member lender = itemToBorrow.getOwner();
+
+
+      // Create the contract
+      contractManager.add(itemToBorrow, borrower, lender, startDay, endDay);
+      modelView.displayMessage("Contract was created successfully");
+    } catch (Exception e) {
+      modelView.displayErrorMessage("An unexpected error occured: " + e.getMessage());
+    }
   }
 
   /**
