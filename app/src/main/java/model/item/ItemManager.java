@@ -8,6 +8,7 @@ import model.member.Member;
 import model.time.TimeObserver;
 import model.utils.IdGenerator;
 import model.database.ItemDataSource;
+import model.exceptions.ItemNotFoundException;
 
 /**
  * Manages a collection of {@link Item} objects, providing methods to add,
@@ -72,13 +73,14 @@ public class ItemManager implements TimeObserver {
    * Updates an existing item.
    *
    * @param updatedItem the {@link Item} object containing updated item details.
+   * @throws ItemNotFoundException if the item is not found in the system.
    */
   public void update(Item updatedItem) {
 
     findItem(updatedItem).ifPresentOrElse(
         itemToUpdate -> updateItemFields(itemToUpdate, updatedItem),
         () -> {
-          throw new ItemNotFoundException("Item was not found");
+          throw new ItemNotFoundException("Item with ID " + updatedItem.getId() + " was not found");
         });
   }
 
