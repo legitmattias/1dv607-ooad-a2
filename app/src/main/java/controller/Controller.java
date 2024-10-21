@@ -266,48 +266,52 @@ public void handleUpdateItem(Scanner scanner) {
    * @param scanner The Scanner object used to receive input from the user.
    */
   public void handleUpdateMember(String id, Scanner scanner) {
-    String choiceUpdateMenu =
-    "1. Update name\n" +
-    "2. Update email\n" +
-    "3. Update phone number\n" +
-    "0. Exit\n";
-
-    memberManager.getMemberById(id).ifPresent(member -> {
-      boolean keepRunning = true;
-      while(keepRunning) {
-        try {
-
-          String userInput = modelView.promptForInfo(choiceUpdateMenu, scanner);
-          int choice = Integer.parseInt(userInput);
-
-          switch (choice) {
-            case 1:
-              String newName = modelView.promptForInfo("Enter name:", scanner);
-              member.setName(newName);
-              break;
-            case 2:
-              String nameEmail = modelView.promptForInfo("Enter email:", scanner);
-              member.setEmail(nameEmail);
-              break;
-            case 3:
-              String newPhoneNumber = modelView.promptForInfo("Enter phone number:", scanner);
-              member.setPhoneNumber(newPhoneNumber);
-              break;
-            case 0:
-              keepRunning = false;
-              break;
-            default:
-              modelView.displayErrorMessage("Please choose a valid option (0-3).");
+    try {
+      String choiceUpdateMenu =
+      "1. Update name\n" +
+      "2. Update email\n" +
+      "3. Update phone number\n" +
+      "0. Exit\n";
+  
+      memberManager.getMemberById(id).ifPresent(member -> {
+        boolean keepRunning = true;
+        while(keepRunning) {
+          try {
+  
+            String userInput = modelView.promptForInfo(choiceUpdateMenu, scanner);
+            int choice = Integer.parseInt(userInput);
+  
+            switch (choice) {
+              case 1:
+                String newName = modelView.promptForInfo("Enter name:", scanner);
+                member.setName(newName);
+                break;
+              case 2:
+                String nameEmail = modelView.promptForInfo("Enter email:", scanner);
+                member.setEmail(nameEmail);
+                break;
+              case 3:
+                String newPhoneNumber = modelView.promptForInfo("Enter phone number:", scanner);
+                member.setPhoneNumber(newPhoneNumber);
+                break;
+              case 0:
+                keepRunning = false;
+                break;
+              default:
+                modelView.displayErrorMessage("Please choose a valid option (0-3).");
+            }
+          } catch(NumberFormatException e) {
+            modelView.displayErrorMessage("Invalid value.");
+            scanner.next();
+          } catch(IllegalArgumentException e) {
+            modelView.displayErrorMessage("\n" + e.getMessage());
+            scanner.next();
           }
-        } catch(NumberFormatException e) {
-          modelView.displayErrorMessage("Invalid value.");
-          scanner.next();
-        } catch(IllegalArgumentException e) {
-          modelView.displayErrorMessage("\n" + e.getMessage());
-          scanner.next();
         }
-      }
-    });
+      });
+    } catch(Exception e) {
+      modelView.displayErrorMessage("An unexpected error occurred: " + e.getMessage());
+    }
   }
 
   /**
@@ -321,28 +325,32 @@ public void handleUpdateItem(Scanner scanner) {
    * @param scanner The Scanner object used for capturing user input.
    */
   public void handleUpdateMember(Scanner scanner) {
-    while (true) {
-      try {
-        ArrayList<Member> members = getAllMembers();
-        ArrayList<MemberDTO> memberDTOs = convertMembersToDTOs(members);
-        int userInput = modelView.promptForMemberSelection(memberDTOs, scanner);
-
-        if (userInput > members.size() || userInput < 0) {
-          modelView.displayErrorMessage("Invalid selection. Please select a valid member.");
-          continue;
-        }
-
-        if (userInput == 0) {
+    try {
+      while (true) {
+        try {
+          ArrayList<Member> members = getAllMembers();
+          ArrayList<MemberDTO> memberDTOs = convertMembersToDTOs(members);
+          int userInput = modelView.promptForMemberSelection(memberDTOs, scanner);
+  
+          if (userInput > members.size() || userInput < 0) {
+            modelView.displayErrorMessage("Invalid selection. Please select a valid member.");
+            continue;
+          }
+  
+          if (userInput == 0) {
+            return;
+          }
+  
+          handleUpdateMember(members.get(userInput - 1).getId(), scanner);
+  
           return;
+        } catch(InputMismatchException e) {
+          modelView.displayErrorMessage("Please enter a valid number.");
+          scanner.next();
         }
-
-        handleUpdateMember(members.get(userInput - 1).getId(), scanner);
-
-        return;
-      } catch(InputMismatchException e) {
-        modelView.displayErrorMessage("Please enter a valid number.");
-        scanner.next();
       }
+    } catch(Exception e) {
+      modelView.displayErrorMessage("An unexpected error occurred: " + e.getMessage());
     }
   }
 
