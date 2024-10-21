@@ -155,6 +155,38 @@ public class Controller {
   }
 
   /**
+   * Handles the request to retrieve full information about a member by their ID.
+   * 
+   * <p>
+   * This method retrieves a list of all members, prompts the user to select a
+   * member,
+   * and then presents the full information for the selected member.
+   * </p>
+   * 
+   * @param scanner The {@link Scanner} object to capture user input.
+   */
+  public void handleFullMemberInfo(Scanner scanner) {
+    try {
+      // Retrieve all members from the manager.
+      ArrayList<Member> allMembers = getAllMembers();
+  
+      ArrayList<MemberDTO> memberDTOs = convertMembersToDTOs(allMembers);
+      int userChoice = modelView.promptForMemberSelection(memberDTOs, scanner);
+
+      if (userChoice == 0) {
+        return;
+      }
+
+      MemberDTO selectedMember = memberDTOs.get(userChoice - 1); // Convert 1-based index to 0-based.
+
+      modelView.presentFullMemberInfo(selectedMember);
+
+    } catch (Exception e) {
+      modelView.displayErrorMessage("An unexpected error occurred: " + e.getMessage());
+    }
+  }
+
+  /**
    * Handles the creation from a contract, where the borrower is selected by the
    * user.
    *
@@ -495,15 +527,18 @@ public class Controller {
     }
   }
 
-  private void createItem() {
-  }
-
-  private void createContract() {
-  }
-
-  private void createMember() {
-  }
-
+  /**
+   * Updates the details of the specified {@link Item} with the provided
+   * attributes.
+   * 
+   * @param item        The {@link Item} to be updated.
+   * @param name        The new name for the {@link Item}, or null/empty if not
+   *                    updated.
+   * @param category    The new {@link ItemCategory} for the {@link Item}, or null
+   *                    if not updated.
+   * @param description The new description for the {@link Item}, or null/empty if
+   *                    not updated.
+   */
   private void updateItem(Item item, String name, ItemCategory category, String description) {
     // Pass the item and the updated attributes to the ItemManager for validation
     // and updating.
