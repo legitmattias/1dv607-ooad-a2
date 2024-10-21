@@ -153,7 +153,7 @@ public class Item {
   }
 
   public Member getOwner() {
-    return owner;
+    return new Member(owner);
   }
 
   protected void setOwner(Member owner) {

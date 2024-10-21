@@ -124,6 +124,7 @@ public class ModelView {
       System.out.println("  Name: " + member.getName());
       System.out.println("  Email: " + member.getEmail());
       System.out.println("____________________________");
+      counter++;
     }
 
     System.out.println("\n Press 0 to cancel.");
@@ -219,7 +220,9 @@ public class ModelView {
 
     System.out.println("\n Press 0 to cancel.");
 
-    return scanner.nextInt();
+    int userChoice = scanner.nextInt();
+    scanner.nextLine();
+    return userChoice;
   }
 
   /**

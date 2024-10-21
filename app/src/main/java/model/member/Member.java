@@ -176,7 +176,7 @@ public class Member {
     }
 
     // Remove spaces and dashes for validation and storage
-    String cleanedPhoneNumber = phoneNumber.replaceAll("[\\s-]", "");
+    String cleanedPhoneNumber = phoneNumber.replaceAll("[\\s]", "");
 
     // Regular expression to match a Swedish phone number format
     String phoneRegex = "^(0\\d{6,10}|\\+46\\d{6,10})$";
@@ -185,7 +185,7 @@ public class Member {
       throw new IllegalArgumentException("Invalid phone number format. Must be a valid Swedish phone number.");
     }
 
-    this.phoneNumber = cleanedPhoneNumber; // Store the cleaned number (without spaces or dashes)
+    this.phoneNumber = phoneNumber; // Store the cleaned number (without spaces or dashes)
   }
 
   public int getCredits() {
