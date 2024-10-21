@@ -2,17 +2,17 @@ package model.dto;
 
 import model.item.ItemCategory;
 
-public class ItemDTO {
+public class ItemDto {
   private String id;
   private String name;
   private ItemCategory category;
   private String description;
   private int creationDay;
   private int costPerDay;
-  private ContractDTO activeContract;
+  private ContractDto activeContract;
 
   /**
-   * Constructor to create a new {@link ItemDTO} instance.
+   * Constructor to create a new {@link ItemDto} instance.
    *
    * @param id          the unique identifier for the item.
    * @param name        the name of the item.
@@ -21,7 +21,7 @@ public class ItemDTO {
    * @param creationDay the day the item was created.
    * @param costPerDay  the cost per day to borrow the item.
    */
-  public ItemDTO(String id, String name, ItemCategory category, String description, int creationDay, int costPerDay) {
+  public ItemDto(String id, String name, ItemCategory category, String description, int creationDay, int costPerDay) {
     this.id = id;
     this.name = name;
     this.category = category;
@@ -55,12 +55,12 @@ public class ItemDTO {
     return costPerDay;
   }
 
-  public ContractDTO getActiveContract() {
+  public ContractDto getActiveContract() {
     return activeContract;
   }
 
   // Setter for active contract
-  public void setActiveContract(ContractDTO activeContract) {
+  public void setActiveContract(ContractDto activeContract) {
     this.activeContract = activeContract;
   }
 
@@ -73,7 +73,7 @@ public class ItemDTO {
    */
   @Override
   public String toString() {
-    return "ItemDTO{" +
+    return "ItemDto{" +
         "id='" + id + '\'' +
         ", name='" + name + '\'' +
         ", category=" + category +

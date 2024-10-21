@@ -5,19 +5,19 @@ package model.dto;
  * This object is used to transfer contract data between the Model and View
  * layers.
  */
-public class ContractDTO {
+public class ContractDto {
   private String borrowerName;
   private int startDay;
   private int endDay;
 
   /**
-   * Constructs a new {@link ContractDTO} with the given details.
+   * Constructs a new {@link ContractDto} with the given details.
    *
    * @param borrowerName The name of the member borrowing the item.
    * @param startDay     The day the contract started.
    * @param endDay       The day the contract ends.
    */
-  public ContractDTO(String borrowerName, int startDay, int endDay) {
+  public ContractDto(String borrowerName, int startDay, int endDay) {
     this.borrowerName = borrowerName;
     this.startDay = startDay;
     this.endDay = endDay;
@@ -59,7 +59,7 @@ public class ContractDTO {
    */
   @Override
   public String toString() {
-    return "ContractDTO{" +
+    return "ContractDto{" +
         "borrowerName='" + borrowerName + '\'' +
         ", startDay=" + startDay +
         ", endDay=" + endDay +

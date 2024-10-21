@@ -10,7 +10,7 @@ package model.dto;
  * logic.
  * </p>
  */
-public class MemberDTO {
+public class MemberDto {
   private String id;
   private String name;
   private String email;
@@ -19,13 +19,13 @@ public class MemberDTO {
   private int creationDay;
 
   /**
-   * Default constructor for creating a blank MemberDTO.
+   * Default constructor for creating a blank MemberDto.
    */
-  public MemberDTO() {
+  public MemberDto() {
   }
 
   /**
-   * Constructor for creating a MemberDTO with all fields.
+   * Constructor for creating a MemberDto with all fields.
    * 
    * @param id          the member's unique ID.
    * @param name        the member's name.
@@ -34,7 +34,7 @@ public class MemberDTO {
    * @param credits     the member's credits.
    * @param creationDay the day the member was created.
    */
-  public MemberDTO(String id, String name, String email, String phoneNumber, int credits, int creationDay) {
+  public MemberDto(String id, String name, String email, String phoneNumber, int credits, int creationDay) {
     this.id = id;
     this.name = name;
     this.email = email;
@@ -101,7 +101,7 @@ public class MemberDTO {
    */
   @Override
   public String toString() {
-    return "MemberDTO{" +
+    return "MemberDto{" +
         "id='" + id + '\'' +
         ", name='" + name + '\'' +
         ", email='" + email + '\'' +
