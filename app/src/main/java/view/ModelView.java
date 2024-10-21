@@ -110,6 +110,30 @@ public class ModelView {
       System.out.println("____________________________");
     }
 
+    System.out.println("\n Press 0 to cancel.");
+
+    return scanner.nextInt();
+  }
+
+  /**
+   * Returns an integer representing the chosen item index. 
+   * List starts counting at 1.
+   *
+   * @param items An ArrayList of ItemDTO's
+   * @param scanner A scanner used for input.
+   * @return
+   */
+  public int promptForItemSelection(ArrayList<ItemDTO> items, Scanner scanner) {
+    int counter = 1;
+    for (ItemDTO item : items) {
+      System.out.println(counter + ":");
+      System.out.println("  Name: " + item.getName());
+      System.out.println("  Category: " + item.getCategory());
+      System.out.println("____________________________");
+    }
+
+    System.out.println("\n Press 0 to cancel.");
+
     return scanner.nextInt();
   }
 
@@ -143,6 +167,8 @@ public class ModelView {
       System.out.println("____________________________");
     }
 
+    System.out.println("\n Press 0 to cancel.");
+
     return scanner.nextInt();
   }
 
@@ -174,6 +200,8 @@ public class ModelView {
       System.out.println("____________________________");
       counter++;
     }
+
+    System.out.println("\n Press 0 to cancel.");
 
     return scanner.nextInt();
   }
