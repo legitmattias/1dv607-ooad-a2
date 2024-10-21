@@ -167,7 +167,7 @@ public class Controller {
     try {
       // Retrieve all members from the manager.
       ArrayList<Member> allMembers = getAllMembers();
-  
+
       ArrayList<MemberDTO> memberDTOs = convertMembersToDTOs(allMembers);
       int userChoice = modelView.promptForMemberSelection(memberDTOs, scanner);
 
@@ -324,7 +324,7 @@ public class Controller {
    * This method prompts the user to update the details of an item owned by a
    * specific member. It first retrieves the items of the member, allows the user
    * to select an item, and then prompts for the new details (name, category,
-   * description). If left blank, the field is not updated.
+   * description, costPerDay). If left blank, the field is not updated.
    * </p>
    * 
    * @param memberId The ID of the member whose item is being updated.
@@ -335,7 +335,7 @@ public class Controller {
       Member member = memberManager.getMemberById(memberId)
           .orElseThrow(() -> new MemberNotFoundException("Member with ID " + memberId + " not found."));
 
-      // Retrieve the items and prompt the user to select one for updating
+      // Retrieve the items and prompt the user to select one for updating.
       ArrayList<Item> ownedItems = itemManager.getItemsOfMember(member);
       ArrayList<ItemDTO> itemDTOs = convertItemsToDTOs(ownedItems);
       int itemIndex = modelView.promptForItemSelection(itemDTOs, scanner) - 1;
@@ -347,19 +347,19 @@ public class Controller {
 
       Item selectedItem = ownedItems.get(itemIndex);
 
-      // Prompt for new name
       String newName = modelView.promptForInfo("Enter new name (leave blank to keep current): ", scanner);
-      // Prompt for new category
       ItemCategory newCategory = promptUserForItemCategory(scanner);
-      // Prompt for new description
       String newDescription = modelView.promptForInfo("Enter new description (leave blank to keep current): ", scanner);
+      String costInput = modelView.promptForInfo("Enter new cost per day (leave blank to keep current): ", scanner);
+      Integer newCostPerDay = costInput.isBlank() ? null : Integer.parseInt(costInput);
 
-      // Call the method to update the item
-      updateItem(selectedItem, newName, newCategory, newDescription);
+      updateItem(selectedItem, newName, newCategory, newDescription, newCostPerDay);
       modelView.displayMessage("Item was updated successfully.");
 
     } catch (MemberNotFoundException e) {
       modelView.displayErrorMessage("Member not found: " + e.getMessage());
+    } catch (NumberFormatException e) {
+      modelView.displayErrorMessage("Invalid cost per day value. Please enter a valid integer.");
     } catch (Exception e) {
       modelView.displayErrorMessage("An unexpected error occurred: " + e.getMessage());
     }
@@ -371,15 +371,15 @@ public class Controller {
    * <p>
    * This method allows an admin to update any item in the system. It first
    * prompts the admin to select an item from the list of all items, and then
-   * asks for the new details (name, category, description). If left blank, the
-   * field is not updated.
+   * asks for the new details (name, category, description, costPerDay). If left
+   * blank, the field is not updated.
    * </p>
    * 
    * @param scanner The {@link Scanner} object to capture user input.
    */
   public void handleUpdateItem(Scanner scanner) {
     try {
-      // Retrieve all items and prompt the admin to select one for updating
+      // Retrieve all items and prompt the admin to select one for updating.
       ArrayList<Item> allItems = getAllItems();
       ArrayList<ItemDTO> itemDTOs = convertItemsToDTOs(allItems);
       int itemIndex = modelView.promptForItemSelection(itemDTOs, scanner) - 1;
@@ -391,17 +391,17 @@ public class Controller {
 
       Item selectedItem = allItems.get(itemIndex);
 
-      // Prompt for new name
       String newName = modelView.promptForInfo("Enter new name (leave blank to keep current): ", scanner);
-      // Prompt for new category
       ItemCategory newCategory = promptUserForItemCategory(scanner);
-      // Prompt for new description
       String newDescription = modelView.promptForInfo("Enter new description (leave blank to keep current): ", scanner);
+      String costInput = modelView.promptForInfo("Enter new cost per day (leave blank to keep current): ", scanner);
+      Integer newCostPerDay = costInput.isBlank() ? null : Integer.parseInt(costInput);
 
-      // Call the method to update the item
-      updateItem(selectedItem, newName, newCategory, newDescription);
+      updateItem(selectedItem, newName, newCategory, newDescription, newCostPerDay);
       modelView.displayMessage("Item was updated successfully.");
 
+    } catch (NumberFormatException e) {
+      modelView.displayErrorMessage("Invalid cost per day value. Please enter a valid integer.");
     } catch (Exception e) {
       modelView.displayErrorMessage("An unexpected error occurred: " + e.getMessage());
     }
@@ -525,21 +525,28 @@ public class Controller {
   }
 
   /**
-   * Updates the details of the specified {@link Item} with the provided
-   * attributes.
+   * Updates the details of an {@link Item} object.
    * 
-   * @param item        The {@link Item} to be updated.
-   * @param name        The new name for the {@link Item}, or null/empty if not
-   *                    updated.
-   * @param category    The new {@link ItemCategory} for the {@link Item}, or null
-   *                    if not updated.
-   * @param description The new description for the {@link Item}, or null/empty if
+   * <p>
+   * This method is responsible for passing the updated details of an item to the
+   * {@link ItemManager}. If a field is provided (name, category, description, or
+   * costPerDay),
+   * it will update that specific field; if not, it will retain the current value.
+   * The {@link ItemManager} validates and applies the changes.
+   * </p>
+   * 
+   * @param item        The {@link Item} object to be updated.
+   * @param name        The new name for the item. If null or blank, the name is
    *                    not updated.
+   * @param category    The new {@link ItemCategory} for the item. If null, the
+   *                    category is not updated.
+   * @param description The new description for the item. If null or blank, the
+   *                    description is not updated.
+   * @param costPerDay  The new cost per day for borrowing the item. If null, the
+   *                    costPerDay is not updated.
    */
-  private void updateItem(Item item, String name, ItemCategory category, String description) {
-    // Pass the item and the updated attributes to the ItemManager for validation
-    // and updating.
-    itemManager.update(item, name, category, description);
+  private void updateItem(Item item, String name, ItemCategory category, String description, Integer costPerDay) {
+    itemManager.update(item, name, category, description, costPerDay);
   }
 
   /**
