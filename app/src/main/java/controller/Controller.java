@@ -44,14 +44,8 @@ public class Controller {
 
   /**
    * Handles the request to retrieve and display full information about a member.
-   * 
-   * <p>
-   * This method retrieves a list of all members, converts them into
-   * {@link MemberDTO} objects,
-   * allows the user to choose a member by selecting an index, and then displays
-   * the selected
-   * member's full details.
-   * </p>
+   *
+   * @param scanner the {@link Scanner} to capture user input.
    */
   public void handleFullMemberInfo(Scanner scanner) {
     try {
@@ -59,40 +53,15 @@ public class Controller {
       ArrayList<Member> allMembers = getAllMembers();
 
       // Convert members to MemberDTOs.
-      ArrayList<MemberDTO> memberDTOs = allMembers.stream()
-          .map(member -> new MemberDTO(
-              member.getId(),
-              member.getName(),
-              member.getEmail(),
-              member.getPhoneNumber(),
-              member.getCredits(),
-              member.getCreationDay()))
-          .collect(Collectors.toCollection(ArrayList::new));
+      ArrayList<MemberDTO> memberDTOs = convertMembersToDTOs(allMembers);
 
-      int userChoice = -1; // Initialize to keep loop going.
+      // Prompt the user for a member selection.
+      int memberIndex = promptUserForMemberSelection(memberDTOs, scanner);
 
-      // Loop until a valid choice is made.
-      while (userChoice < 0 || userChoice > memberDTOs.size()) {
-        try {
-          // Prompt the user for a member selection.
-          userChoice = modelView.promptForMemberSelection(memberDTOs, scanner);
-
-          if (userChoice == 0) {
-            // User chose to cancel.
-            return;
-          } else if (userChoice < 0 || userChoice > memberDTOs.size()) {
-            throw new InputMismatchException("Invalid choice. Please select a valid option.");
-          }
-
-        } catch (InputMismatchException e) {
-          // Handle invalid input or out-of-range userChoice.
-          scanner.nextLine();
-          modelView.displayErrorMessage("\nInvalid input. Please choose again.");
-        }
+      if (memberIndex == -1) {
+        // User canceled the operation.
+        return;
       }
-
-      // Adjust the userChoice to match the ArrayList index (1-based to 0-based).
-      int memberIndex = userChoice - 1;
 
       // Get the selected MemberDTO based on the user's choice.
       MemberDTO selectedMemberDTO = memberDTOs.get(memberIndex);
@@ -101,7 +70,6 @@ public class Controller {
       modelView.presentFullMemberInfo(selectedMemberDTO);
 
     } catch (Exception e) {
-      // Handle any unexpected exceptions.
       modelView.displayErrorMessage("An unexpected error occurred: " + e.getMessage());
     }
   }
@@ -145,32 +113,68 @@ public class Controller {
   }
 
   /**
- * Handles the request to delete a member by their ID.
- * 
- * <p>This method attempts to delete a member from the system by first retrieving 
- * the member with the provided ID, and then calling {@link MemberManager#delete(Member)} 
- * to remove the member. If the member is not found, a {@link MemberNotFoundException} 
- * is thrown and handled.</p>
- *
- * @param memberId the ID of the member to be deleted.
- */
-public void handleDeleteMember(String memberId) {
-  try {
+   * Handles the request to delete a member by their ID.
+   * 
+   * <p>
+   * This method attempts to delete a member from the system by first retrieving
+   * the member with the provided ID, and then calling
+   * {@link MemberManager#delete(Member)}
+   * to remove the member. If the member is not found, a
+   * {@link MemberNotFoundException}
+   * is thrown and handled.
+   * </p>
+   *
+   * @param memberId the ID of the member to be deleted.
+   */
+  public void handleDeleteMember(String memberId) {
+    try {
       // Attempt to delete the member with the given ID.
       deleteCurrentUser(memberId);
-      
+
       // Inform the view that the member was deleted successfully.
       modelView.displayMessage("Member with ID " + memberId + " was successfully deleted.");
-  } catch (MemberNotFoundException e) {
+    } catch (MemberNotFoundException e) {
       // Handle the case where the member with the provided ID is not found.
       modelView.displayErrorMessage("Member not found: " + e.getMessage());
-  } catch (Exception e) {
+    } catch (Exception e) {
       // Handle any unexpected exceptions.
       modelView.displayErrorMessage("An unexpected error occurred: " + e.getMessage());
+    }
   }
-}
 
+  /**
+   * Handles the request to delete a member by their ID.
+   *
+   * @param scanner the {@link Scanner} to capture user input.
+   */
   public void handleDeleteMember(Scanner scanner) {
+    try {
+      // Retrieve all members from the manager.
+      ArrayList<Member> allMembers = getAllMembers();
+
+      // Convert members to MemberDTOs.
+      ArrayList<MemberDTO> memberDTOs = convertMembersToDTOs(allMembers);
+
+      // Prompt the user for a member selection.
+      int memberIndex = promptUserForMemberSelection(memberDTOs, scanner);
+
+      if (memberIndex == -1) {
+        // User canceled the operation.
+        return;
+      }
+
+      // Delete the selected member.
+      Member selectedMember = allMembers.get(memberIndex);
+      deleteMember(selectedMember);
+
+      // Notify the user of success.
+      modelView.displayMessage("Member " + selectedMember.getName() + " was successfully deleted.");
+
+    } catch (MemberNotFoundException e) {
+      modelView.displayErrorMessage("Member not found: " + e.getMessage());
+    } catch (Exception e) {
+      modelView.displayErrorMessage("An unexpected error occurred: " + e.getMessage());
+    }
   }
 
   private void createItem() {
@@ -302,7 +306,70 @@ public void handleDeleteMember(String memberId) {
         .orElseThrow(() -> new MemberNotFoundException("Member with ID " + memberId + " not found"));
 
     // Call the MemberManager to delete the member.
-    memberManager.deleteMember(memberToDelete);
+    memberManager.delete(memberToDelete);
   }
 
+  /**
+   * Deletes the given member using the {@link MemberManager}.
+   *
+   * @param member the {@link Member} object to be deleted.
+   * @throws MemberNotFoundException if the member is not found in the system.
+   */
+  private void deleteMember(Member member) throws MemberNotFoundException {
+    // Call the MemberManager to delete the member.
+    memberManager.delete(member);
+  }
+
+  /**
+   * Converts a list of {@link Member} objects to a list of {@link MemberDTO}
+   * objects.
+   *
+   * @param allMembers the list of {@link Member} objects to be converted.
+   * @return an {@link ArrayList} of {@link MemberDTO} objects.
+   */
+  private ArrayList<MemberDTO> convertMembersToDTOs(ArrayList<Member> allMembers) {
+    return allMembers.stream()
+        .map(member -> new MemberDTO(
+            member.getId(),
+            member.getName(),
+            member.getEmail(),
+            member.getPhoneNumber(),
+            member.getCredits(),
+            member.getCreationDay()))
+        .collect(Collectors.toCollection(ArrayList::new));
+  }
+
+  /**
+   * Prompts the user to select a member from the provided list of
+   * {@link MemberDTO}s.
+   *
+   * @param memberDTOs the list of {@link MemberDTO} objects to display for
+   *                   selection.
+   * @param scanner    the {@link Scanner} to capture user input.
+   * @return the index of the selected member in the list, or -1 if the selection
+   *         is invalid.
+   */
+  private int promptUserForMemberSelection(ArrayList<MemberDTO> memberDTOs, Scanner scanner) {
+    int userChoice = -1;
+
+    // Loop until a valid choice is made.
+    while (userChoice < 0 || userChoice > memberDTOs.size()) {
+      try {
+        userChoice = modelView.promptForMemberSelection(memberDTOs, scanner);
+
+        if (userChoice == 0) {
+          // User chose to cancel.
+          return -1;
+        } else if (userChoice < 0 || userChoice > memberDTOs.size()) {
+          throw new InputMismatchException("Invalid choice. Please select a valid option.");
+        }
+
+      } catch (InputMismatchException e) {
+        scanner.nextLine();
+        modelView.displayErrorMessage("\nInvalid input. Please choose again.");
+      }
+    }
+
+    return userChoice - 1; // Adjust for 0-based index.
+  }
 }
