@@ -94,7 +94,7 @@ public class ItemManager implements TimeObserver {
      */
     public void update(Item item, String name, ItemCategory category, String description) {
       if (name != null && !name.isBlank()) {
-          item.setName(name); // Update name
+          item.setName(name);
       }
       if (category != null) {
           item.setCategory(category);
