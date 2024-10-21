@@ -132,6 +132,19 @@ public class Controller {
     }
   }
 
+  public void handleCreateItem(Scanner scanner) {
+    try {
+      ArrayList<MemberDTO> memberDTOs = convertMembersToDTOs(getAllMembers());
+      modelView.displayMessage("Pick an owner of the item:\n");
+      int ownerIndex = promptUserForMemberSelection(memberDTOs, scanner);
+      Member owner = getAllMembers().get(ownerIndex);
+  
+      handleCreateItem(owner.getId(), scanner);
+    } catch (Exception e) {
+      modelView.displayErrorMessage("An unexpected error occured: " + e.getMessage());
+    }
+  }
+
   /**
    * Handles the request to create a contract. 
    *
@@ -210,6 +223,11 @@ public class Controller {
     }
   }
 
+  /**
+   * Handles the creation from a contract, where the borrower is selected by the user.
+   *
+   * @param scanner the {@link Scanner} to capture user input.
+   */
   public void handleCreateContract(Scanner scanner) {
     try {
       
@@ -219,16 +237,18 @@ public class Controller {
       int borrowerIndex = promptUserForMemberSelection(memberDTOs, scanner);
       Member borrower = getAllMembers().get(borrowerIndex);
 
-      // Get the item
-      ArrayList<ItemDTO> itemDTOs = convertItemsToDTOs(getAllItems());
-      int itemIndex = modelView.promptForItemToBorrow(itemDTOs, scanner);
-      Item chosenItem = getAllItems().get(itemIndex);
+      handleCreateContract(borrower.getId(), scanner);
 
-      // Get the start and end day
-      int startDay = Integer.parseInt(modelView.promptForInfo("What is the start day of the contract?\n", scanner));
-      int endDay = Integer.parseInt(modelView.promptForInfo("What is the end day of the contract?\n", scanner));
+      // // Get the item
+      // ArrayList<ItemDTO> itemDTOs = convertItemsToDTOs(getAllItems());
+      // int itemIndex = modelView.promptForItemToBorrow(itemDTOs, scanner);
+      // Item chosenItem = getAllItems().get(itemIndex);
+
+      // // Get the start and end day
+      // int startDay = Integer.parseInt(modelView.promptForInfo("What is the start day of the contract?\n", scanner));
+      // int endDay = Integer.parseInt(modelView.promptForInfo("What is the end day of the contract?\n", scanner));
   
-      contractManager.add(chosenItem, borrower, chosenItem.getOwner(), startDay, endDay); 
+      // contractManager.add(chosenItem, borrower, chosenItem.getOwner(), startDay, endDay); 
     } catch (Exception e) {
       modelView.displayErrorMessage("An unexpected error occured: " + e.getMessage());
     }
