@@ -26,7 +26,7 @@ public class MemberDto {
 
   /**
    * Constructor for creating a MemberDto with all fields.
-   * 
+   *
    * @param id          the member's unique ID.
    * @param name        the member's name.
    * @param email       the member's email.

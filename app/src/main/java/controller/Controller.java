@@ -4,13 +4,13 @@ import java.util.ArrayList;
 import java.util.InputMismatchException;
 import java.util.Scanner;
 import java.util.stream.Collectors;
-import model.exceptions.MemberNotFoundException;
 import model.dto.ContractDto;
 import model.dto.ItemDto;
 import model.dto.MemberDto;
 import model.dto.SimpleInfoDto;
-import model.dto.VerboseInfoDto;
 import model.contract.ContractManager;
+import model.dto.VerboseInfoDto;
+import model.exceptions.MemberNotFoundException;
 import model.item.Item;
 import model.item.ItemCategory;
 import model.item.ItemManager;
@@ -22,9 +22,9 @@ import view.ModelView;
 /**
  * The {@link Controller} class is responsible for handling the coordination between the view and the model.
  * 
- * <p>This class interacts with various managers ({@link ContractManager}, {@link ItemManager}, and {@link MemberManager})
- * to process requests from the view and return appropriate data. The {@link Time} class is also included for time-related
- * functionalities.</p>
+ * <p>This class interacts with various managers ({@link ContractManager}, {@link ItemManager},
+ * and {@link MemberManager}) to process requests from the view and return appropriate data.
+ * The {@link Time} class is also included for time-related functionalities.</p>
  */
 public class Controller {
   Time time;
@@ -121,9 +121,9 @@ public class Controller {
    */
   public void handleCreateItem(Scanner scanner) {
     try {
-      ArrayList<MemberDto> MemberDtos = convertMembersToDTOs(getAllMembers());
+      ArrayList<MemberDto> memberDtos = convertMembersToDTOs(getAllMembers());
       modelView.displayMessage("Pick an owner of the item:\n");
-      int ownerIndex = promptUserForMemberSelection(MemberDtos, scanner);
+      int ownerIndex = promptUserForMemberSelection(memberDtos, scanner);
       Member owner = getAllMembers().get(ownerIndex);
 
       handleCreateItem(owner.getId(), scanner);

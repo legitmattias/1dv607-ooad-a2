@@ -23,7 +23,7 @@ public class SimpleInfoDto {
 
   /**
    * Constructor for creating a SimpleInfoDto with all fields.
-   * 
+   *
    * @param id            the member's unique ID.
    * @param name          the member's name.
    * @param email         the member's email.
