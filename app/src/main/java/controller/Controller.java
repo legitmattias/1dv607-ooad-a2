@@ -145,143 +145,40 @@ public class Controller {
       // Create the contract
       ArrayList<Member> membersToUpdate = contractManager.add(itemToBorrow, borrower, lender, startDay, endDay);
 
-      // Update the members with new credits 
+      // Update the members with new credits
       membersToUpdate.stream()
-        .forEach(member -> memberManager.update(member));
-      
+          .forEach(member -> memberManager.update(member));
+
       modelView.displayMessage("Contract was created successfully");
     } catch (Exception e) {
       modelView.displayErrorMessage("An unexpected error occured: " + e.getMessage());
     }
   }
 
-/**
- * Handles updating an item for a specific member.
- * 
- * <p>
- * This method prompts the user to update the details of an item owned by a specific member.
- * It first retrieves the items of the member, allows the user to select an item, and then
- * prompts for the new details (name, category, description). If left blank, the field is not updated.
- * </p>
- * 
- * @param memberId The ID of the member whose item is being updated.
- * @param scanner The {@link Scanner} object to capture user input.
- */
-public void handleUpdateItem(String memberId, Scanner scanner) {
-  try {
-      Member member = memberManager.getMemberById(memberId)
-          .orElseThrow(() -> new MemberNotFoundException("Member with ID " + memberId + " not found."));
-
-      // Retrieve the items and prompt the user to select one for updating
-      ArrayList<Item> ownedItems = itemManager.getItemsOfMember(member);
-      ArrayList<ItemDTO> itemDTOs = convertItemsToDTOs(ownedItems);
-      int itemIndex = modelView.promptForItemToBorrow(itemDTOs, scanner) - 1;
-
-      if (itemIndex < 0 || itemIndex >= ownedItems.size()) {
-          modelView.displayErrorMessage("Invalid item selection.");
-          return;
-      }
-
-      Item selectedItem = ownedItems.get(itemIndex);
-
-      // Prompt for updated fields
-      String[] updates = promptUserForUpdateItem(scanner);
-
-      // Validate and convert item category
-      ItemCategory updatedCategory = null;
-      if (!updates[2].isBlank()) {
-          try {
-              updatedCategory = ItemCategory.valueOf(updates[2].toUpperCase());
-          } catch (IllegalArgumentException e) {
-              modelView.displayErrorMessage("Invalid category.");
-              return;
-          }
-      }
-
-      // Call the method to update the item
-      updateItem(selectedItem, updates[0], updatedCategory, updates[1]);
-      modelView.displayMessage("Item was updated successfully.");
-
-  } catch (MemberNotFoundException e) {
-      modelView.displayErrorMessage("Member not found: " + e.getMessage());
-  } catch (Exception e) {
-      modelView.displayErrorMessage("An unexpected error occurred: " + e.getMessage());
-  }
-}
-
-/**
-* Handles updating an item for admin users.
-* 
-* <p>
-* This method allows an admin to update any item in the system. It first prompts the admin 
-* to select an item from the list of all items, and then asks for the new details 
-* (name, category, description). If left blank, the field is not updated.
-* </p>
-* 
-* @param scanner The {@link Scanner} object to capture user input.
-*/
-public void handleUpdateItem(Scanner scanner) {
-  try {
-      // Retrieve all items and prompt the admin to select one for updating
-      ArrayList<Item> allItems = getAllItems();
-      ArrayList<ItemDTO> itemDTOs = convertItemsToDTOs(allItems);
-      int itemIndex = modelView.promptForItemSelection(itemDTOs, scanner) - 1;
-
-      if (itemIndex < 0 || itemIndex >= allItems.size()) {
-          modelView.displayErrorMessage("Invalid item selection.");
-          return;
-      }
-
-      Item selectedItem = allItems.get(itemIndex);
-
-      // Prompt for updated fields
-      String[] updates = promptUserForUpdateItem(scanner);
-
-      // Validate and convert item category
-      ItemCategory updatedCategory = null;
-      if (!updates[2].isBlank()) {
-          try {
-              updatedCategory = ItemCategory.valueOf(updates[2].toUpperCase());
-          } catch (IllegalArgumentException e) {
-              modelView.displayErrorMessage("Invalid category.");
-              return;
-          }
-      }
-
-      // Call the method to update the item
-      updateItem(selectedItem, updates[0], updatedCategory, updates[1]);
-      modelView.displayMessage("Item was updated successfully.");
-
-  } catch (Exception e) {
-      modelView.displayErrorMessage("An unexpected error occurred: " + e.getMessage());
-  }
-}
-
   /**
    * Handles the process of updating a member's information based on user input.
-   * This method displays a menu allowing the user to update the member's name, 
-   * email, or phone number. The method will continue to prompt the user for 
+   * This method displays a menu allowing the user to update the member's name,
+   * email, or phone number. The method will continue to prompt the user for
    * updates until they choose to exit.
    *
-   * @param id The unique identifier of the member to be updated.
+   * @param id      The unique identifier of the member to be updated.
    * @param scanner The Scanner object used to receive input from the user.
    */
   public void handleUpdateMember(String id, Scanner scanner) {
     try {
-      String choiceUpdateMenu =
-      "1. Update name\n" +
-      "2. Update email\n" +
-      "3. Update phone number\n" +
-      "0. Exit\n";
-  
+      String choiceUpdateMenu = "1. Update name\n" +
+          "2. Update email\n" +
+          "3. Update phone number\n" +
+          "0. Exit\n";
+
       memberManager.getMemberById(id).ifPresent(member -> {
         boolean keepRunning = true;
-        while(keepRunning) {
+        while (keepRunning) {
           try {
-  
+
             String userInput = modelView.promptForInfo(choiceUpdateMenu, scanner);
             int choice = Integer.parseInt(userInput);
-  
+
             switch (choice) {
               case 1:
                 String newName = modelView.promptForInfo("Enter name:", scanner);
@@ -301,26 +198,27 @@ public void handleUpdateItem(Scanner scanner) {
               default:
                 modelView.displayErrorMessage("Please choose a valid option (0-3).");
             }
-          } catch(NumberFormatException e) {
+          } catch (NumberFormatException e) {
             modelView.displayErrorMessage("Invalid value.");
             scanner.next();
-          } catch(IllegalArgumentException e) {
+          } catch (IllegalArgumentException e) {
             modelView.displayErrorMessage("\n" + e.getMessage());
             scanner.next();
           }
         }
       });
-    } catch(Exception e) {
+    } catch (Exception e) {
       modelView.displayErrorMessage("An unexpected error occurred: " + e.getMessage());
     }
   }
 
   /**
    * Initiates the member selection process for updating a member's information.
-   * This method displays a list of all members and prompts the user to select 
-   * a member by their index. Once a member is selected, the method calls 
+   * This method displays a list of all members and prompts the user to select
+   * a member by their index. Once a member is selected, the method calls
    * {@link #handleUpdateMember(String, Scanner)} to handle the update process.
-   * The process will continue until a valid member is selected or the user chooses 
+   * The process will continue until a valid member is selected or the user
+   * chooses
    * to exit.
    *
    * @param scanner The Scanner object used for capturing user input.
@@ -332,29 +230,28 @@ public void handleUpdateItem(Scanner scanner) {
           ArrayList<Member> members = getAllMembers();
           ArrayList<MemberDTO> memberDTOs = convertMembersToDTOs(members);
           int userInput = modelView.promptForMemberSelection(memberDTOs, scanner);
-  
+
           if (userInput > members.size() || userInput < 0) {
             modelView.displayErrorMessage("Invalid selection. Please select a valid member.");
             continue;
           }
-  
+
           if (userInput == 0) {
             return;
           }
-  
+
           handleUpdateMember(members.get(userInput - 1).getId(), scanner);
-  
+
           return;
-        } catch(InputMismatchException e) {
+        } catch (InputMismatchException e) {
           modelView.displayErrorMessage("Please enter a valid number.");
           scanner.next();
         }
       }
-    } catch(Exception e) {
+    } catch (Exception e) {
       modelView.displayErrorMessage("An unexpected error occurred: " + e.getMessage());
     }
   }
-
 
   /**
    * Handles the creation from a contract, where the borrower is selected by the
@@ -409,7 +306,7 @@ public void handleUpdateItem(Scanner scanner) {
       Member member = memberManager.getMemberById(memberId)
           .orElseThrow(() -> new MemberNotFoundException("Member with ID " + memberId + " not found."));
 
-      // Retrieve the items and prompt the user to select one for updating.
+      // Retrieve the items and prompt the user to select one for updating
       ArrayList<Item> ownedItems = itemManager.getItemsOfMember(member);
       ArrayList<ItemDTO> itemDTOs = convertItemsToDTOs(ownedItems);
       int itemIndex = modelView.promptForItemSelection(itemDTOs, scanner) - 1;
@@ -421,11 +318,14 @@ public void handleUpdateItem(Scanner scanner) {
 
       Item selectedItem = ownedItems.get(itemIndex);
 
+      // Prompt for new name
       String newName = modelView.promptForInfo("Enter new name (leave blank to keep current): ", scanner);
+      // Prompt for new category
       ItemCategory newCategory = promptUserForItemCategory(scanner);
+      // Prompt for new description
       String newDescription = modelView.promptForInfo("Enter new description (leave blank to keep current): ", scanner);
 
-      // Call the method to update the item.
+      // Call the method to update the item
       updateItem(selectedItem, newName, newCategory, newDescription);
       modelView.displayMessage("Item was updated successfully.");
 
@@ -450,7 +350,7 @@ public void handleUpdateItem(Scanner scanner) {
    */
   public void handleUpdateItem(Scanner scanner) {
     try {
-      // Retrieve all items and prompt the admin to select one for updating.
+      // Retrieve all items and prompt the admin to select one for updating
       ArrayList<Item> allItems = getAllItems();
       ArrayList<ItemDTO> itemDTOs = convertItemsToDTOs(allItems);
       int itemIndex = modelView.promptForItemSelection(itemDTOs, scanner) - 1;
@@ -462,11 +362,14 @@ public void handleUpdateItem(Scanner scanner) {
 
       Item selectedItem = allItems.get(itemIndex);
 
+      // Prompt for new name
       String newName = modelView.promptForInfo("Enter new name (leave blank to keep current): ", scanner);
+      // Prompt for new category
       ItemCategory newCategory = promptUserForItemCategory(scanner);
+      // Prompt for new description
       String newDescription = modelView.promptForInfo("Enter new description (leave blank to keep current): ", scanner);
 
-      // Call the method to update the item.
+      // Call the method to update the item
       updateItem(selectedItem, newName, newCategory, newDescription);
       modelView.displayMessage("Item was updated successfully.");
 
