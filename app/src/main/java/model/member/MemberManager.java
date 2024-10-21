@@ -1,27 +1,18 @@
 package model.member;
 
+import java.util.Map;
 import java.util.ArrayList;
 import java.util.Optional;
 import java.util.stream.Collectors;
 import model.utils.IdGenerator;
 import model.database.MemberDataSource;
+import model.exceptions.MemberNotFoundException;
+import model.time.TimeObserver;
 
 /**
  * Manages a collection of {@link Member} objects, providing methods to add, update,
  * retrieve, and delete members. This class acts as a controller for member-related
  * operations, ensuring member uniqueness based on email and phone number.
- *
- * <p>
- * The {@link MemberManager} maintains a list of members and provides functionality
- * to create new members, retrieve existing members by their unique identifiers, 
- * and update or remove members as necessary. It also includes validation methods 
- * to ensure that no duplicate members are added.
- * </p>
- *
- * <p>
- * The current day is maintained to track when members were created and is used when 
- * creating new members.
- * </p>
  */
 public class MemberManager implements TimeObserver {
   private ArrayList<Member> members;
@@ -29,9 +20,11 @@ public class MemberManager implements TimeObserver {
   private int currentDay;
 
   /**
-   * Constructs a {@link MemberManager} instance with the specified current day.
+   * Constructs a {@link MemberManager} instance with the specified current day and 
+   * loads the members from the provided data source.
    *
    * @param currentDay the current day to be set for member creation.
+   * @param database the {@link MemberDataSource} used to load existing members.
    */
   public MemberManager(int currentDay, MemberDataSource database) {
     memberFactory = new MemberFactory(new IdGenerator());
@@ -57,9 +50,9 @@ public class MemberManager implements TimeObserver {
   }
 
   /**
-   * Retrieves a copy of the list of members.
+   * Retrieves a list of deep copies of all members.
    * 
-   * @return an {@link ArrayList} containing deep copies of the current members.
+   * @return a {@link ArrayList} of copied {@link Member} objects.
    */
   public ArrayList<Member> getMembers() {
     return members.stream()
@@ -68,11 +61,10 @@ public class MemberManager implements TimeObserver {
   }
 
   /**
-   * Retrieves a member by their unique identifier.
-   *
-   * @param id the unique identifier.
-   * @return an {@link Optional} containing a deep copy of the member if found,
-   *         or an empty {@link Optional} if no member with the given ID exists.
+   * Finds and retrieves a member by their unique identifier.
+   * 
+   * @param id the unique identifier of the member.
+   * @return an {@link Optional} containing the found member if it exists, or empty if not found.
    */
   public Optional<Member> getMemberById(String id) {
     return members.stream()
@@ -82,13 +74,14 @@ public class MemberManager implements TimeObserver {
   }
 
   /**
-   * Adds a new member to the list of members.
-   *
+   * Adds a new member to the member list, ensuring that the email and phone number are unique.
+   * 
    * @param name the name of the new member.
    * @param email the email address of the new member.
    * @param phonenumber the phone number of the new member.
+   * @throws IllegalArgumentException if the email or phone number are already taken.
    */
-  public void addMember(String name, String email, String phonenumber) {
+  public void add(String name, String email, String phonenumber) {
     validateMemberUniqueness(email, phonenumber);
 
     Member newMember = memberFactory.createMember(name, email, phonenumber, getCurrentDay());
@@ -97,24 +90,40 @@ public class MemberManager implements TimeObserver {
   }
 
   /**
-   * Updates the details of an existing member.
-   *
-   * @param newMemberData the {@link Member} object containing updated member details.
+   * Updates an existing member's details, ensuring the email and phone number are still unique.
+   * 
+   * @param newMemberData the {@link Member} object containing the updated member details.
+   * @throws MemberNotFoundException if the member is not found or the new email/phone are already taken.
    */
-  public void updateMember(Member newMemberData) {
-    validateMemberUniqueness(newMemberData.getEmail(), newMemberData.getPhoneNumber());
+  public void update(Member newMemberData) {
+    validateMemberUniqueness(newMemberData);
 
     findMember(newMemberData).ifPresentOrElse(
       memberToUpdate -> updateMemberFields(memberToUpdate, newMemberData),
-      () -> { throw new IllegalArgumentException("Member was not found"); });
+      () -> { throw new MemberNotFoundException("Member was not found"); });
   }
 
   /**
-   * Removes a member from the list of members.
-   *
-   * @param member the {@link Member} object to be removed.
+   * Updates the credits of members in the current list based on the provided list.
+   * 
+   * @param membersToUpdate a list of members with updated credit values.
+   * @throws NullPointerException if {@code membersToUpdate} is null.
    */
-  public void deleteMember(Member member) {
+  public void updateCredits(ArrayList<Member> membersToUpdate) {
+    Map<Member, Integer> updateMap = membersToUpdate.stream()
+      .collect(Collectors.toMap(member -> member, Member::getCredits));
+    
+    members.stream()
+      .filter(updateMap::containsKey)
+      .forEach(member -> member.setCredits(updateMap.get(member)));
+  }
+
+  /**
+   * Removes a member from the member list.
+   * 
+   * @param member the {@link Member} to remove.
+   */
+  public void delete(Member member) {
     members.remove(member);
   }
 
@@ -131,8 +140,24 @@ public class MemberManager implements TimeObserver {
     memberToUpdate.setCredits(newMemberData.getCredits());
   }
 
+  private void validateMemberUniqueness(Member newMemberData) {
+    ArrayList<String> errors = new ArrayList<String>();
+
+    if (isEmailTaken(newMemberData)) {
+      errors.add("Email is taken");
+    }
+
+    if (isPhoneNumberTaken(newMemberData)) {
+      errors.add("Phone number is taken");
+    }
+
+    if (!errors.isEmpty()) {
+      throw new IllegalArgumentException(String.join(", ", errors));
+    }
+  }
+
   private void validateMemberUniqueness(String email, String phonenumber) {
-    ArrayList<String> errors = new ArrayList<>();
+    ArrayList<String> errors = new ArrayList<String>();
 
     if (isEmailTaken(email)) {
       errors.add("Email is taken");
@@ -145,6 +170,20 @@ public class MemberManager implements TimeObserver {
     if (!errors.isEmpty()) {
       throw new IllegalArgumentException(String.join(", ", errors));
     }
+  }
+
+  private boolean isEmailTaken(Member newMemberData) {
+    return members
+      .stream()
+      .filter(member -> !member.equals(newMemberData))
+      .anyMatch(member -> member.getEmail().equals(newMemberData.getEmail()));
+  }
+
+  private boolean isPhoneNumberTaken(Member newMemberData) {
+    return members
+      .stream()
+      .filter(member -> !member.equals(newMemberData))
+      .anyMatch(member -> member.getPhoneNumber().equals(newMemberData.getPhoneNumber()));
   }
 
   private boolean isEmailTaken(String email) {

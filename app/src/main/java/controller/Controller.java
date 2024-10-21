@@ -27,11 +27,13 @@ public class Controller {
   MemberManager memberManager;
   ModelView modelView;
 
-  public Controller(MockDatabase database) {
-    time = new Time();
-    contractManager = new ContractManager(time.getDay(), database);
-    itemManager = new ItemManager(time.getDay(), database);
-    memberManager = new MemberManager(time.getDay(), database);
+  public Controller(ModelView modelView, ContractManager contractManager,
+    ItemManager itemManager, MemberManager memberManager, Time time) {
+    this.time = time;
+    this.modelView = modelView;
+    this.contractManager = contractManager;
+    this.itemManager = itemManager;
+    this.memberManager = memberManager;
   }
 
   public void initialize() {
