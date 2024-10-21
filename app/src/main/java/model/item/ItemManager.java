@@ -85,25 +85,40 @@ public class ItemManager implements TimeObserver {
   }
 
   /**
-     * Updates an existing item with new attributes.
-     *
-     * @param item the {@link Item} object to update.
-     * @param name the new name for the item (if not null/blank).
-     * @param category the new {@link ItemCategory} for the item (if provided).
-     * @param description the new description for the item (if not null/blank).
-     */
-    public void update(Item item, String name, ItemCategory category, String description) {
-      if (name != null && !name.isBlank()) {
-          item.setName(name);
-      }
-      if (category != null) {
-          item.setCategory(category);
-      }
-      if (description != null && !description.isBlank()) {
-          item.setDescription(description);
-      }
+   * Updates an existing {@link Item} with new attributes.
+   * 
+   * <p>
+   * This method updates the given {@link Item} object with the provided
+   * attributes (name, category, description, and costPerDay). If a field is not
+   * provided or is left blank (name, description), it retains the original
+   * value.
+   * </p>
+   * 
+   * @param item        The {@link Item} object to update.
+   * @param name        The new name for the item. If null or blank, the name is
+   *                    not updated.
+   * @param category    The new {@link ItemCategory} for the item. If null, the
+   *                    category is not updated.
+   * @param description The new description for the item. If null or blank, the
+   *                    description is not updated.
+   * @param costPerDay  The new cost per day for borrowing the item. If null, the
+   *                    costPerDay is not updated.
+   */
+  public void update(Item item, String name, ItemCategory category, String description, Integer costPerDay) {
+    if (name != null && !name.isBlank()) {
+      item.setName(name);
+    }
+    if (category != null) {
+      item.setCategory(category);
+    }
+    if (description != null && !description.isBlank()) {
+      item.setDescription(description);
+    }
+    if (costPerDay != null) {
+      item.setCostPerDay(costPerDay);
+    }
 
-      update(item);
+    update(item);
   }
 
   /**
