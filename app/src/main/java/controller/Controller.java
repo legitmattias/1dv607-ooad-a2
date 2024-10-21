@@ -39,6 +39,11 @@ public class Controller {
   public void initialize() {
   }
 
+  /**
+   * Handles a request from the user to create a new member.
+   *
+   * @param scanner Scanner for taking input.
+   */
   public void handleCreateMember(Scanner scanner) {
     try {
       String name = modelView.promptForInfo("Enter a name: ", scanner);
@@ -53,7 +58,7 @@ public class Controller {
   }
 
   /**
-   * Creates an item for the current member.
+   * Handles the request from the user to create a new item.
    *
    * @param memberId The ID of the current member
    * @param scanner Scanner for taking input
