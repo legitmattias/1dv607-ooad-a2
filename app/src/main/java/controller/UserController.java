@@ -5,7 +5,6 @@ import java.util.Scanner;
 
 import view.RoleSelectionView;
 import view.UserView;
-import model.database.MockDatabase;
 
 public class UserController {
   private RoleSelectionView roleSelectionView;
