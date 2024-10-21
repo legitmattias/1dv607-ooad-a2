@@ -69,61 +69,30 @@ public class Controller {
           () -> new MemberNotFoundException("Member with id " + memberId + " does not exist."));
 
       String itemName = modelView.promptForInfo("Enter the name of the item", scanner);
-
-      ItemCategory itemCategory;
-      boolean keeprunning = true;
-      while (keeprunning) {
-
-        String categoryMenu = "\nEnter the category of the item by writing the number in the list\n" +
-            "1: Tool\n" +
-            "2: Vehicle\n" +
-            "3: Game\n" +
-            "4: Toy\n" +
-            "5: Sport\n" +
-            "6: Other\n\n" +
-            "Press 0 to exit";
-
-        int userChoice = Integer.parseInt(modelView.promptForInfo(
-            categoryMenu,
-            scanner));
-
-        switch (userChoice) {
-          case 1:
-            itemCategory = ItemCategory.TOOL;
-            break;
-          case 2:
-            itemCategory = ItemCategory.VEHICLE;
-            break;
-          case 3:
-            itemCategory = ItemCategory.GAME;
-            break;
-          case 4:
-            itemCategory = ItemCategory.TOY;
-            break;
-          case 5:
-            itemCategory = ItemCategory.SPORT;
-            break;
-          case 6:
-            itemCategory = ItemCategory.OTHER;
-            break;
-          case 0:
-            keeprunning = false;
-            modelView.displayMessage("Exiting item creation...");
-            return; // Break out of handle function
-          default:
-            break;
-        }
+      ItemCategory itemCategory = promptForItemCategory(scanner);
+      if (itemCategory == null) {
+        modelView.displayMessage("Exiting item creation...");
+        return; // Exit if the user chose to exit
       }
 
       String itemDescription = modelView.promptForInfo(
-          "Enter the description of the item:\n", scanner);
+          "Enter the description of the item:", scanner);
 
-      int costPerDay = Integer.parseInt(
-          modelView.promptForInfo("Enter the daily cost of the item:\n", scanner));
+      int costPerDay;
+      try {
+        costPerDay = Integer.parseInt(modelView.promptForInfo("Enter the daily cost of the item:", scanner));
+      } catch (NumberFormatException e) {
+        modelView.displayErrorMessage("Invalid cost. Please enter a valid number.");
+        return; // Exit if the cost is invalid
+      }
 
       itemManager.add(itemName, itemCategory, itemDescription, costPerDay, currentMember);
+      modelView.displayMessage("Item successfully created!");
+
+    } catch (MemberNotFoundException e) {
+      modelView.displayErrorMessage("Member not found: " + e.getMessage());
     } catch (Exception e) {
-      modelView.displayErrorMessage("An unexpected error occured: " + e.getMessage());
+      modelView.displayErrorMessage("An unexpected error occurred: " + e.getMessage());
     }
   }
 
@@ -133,7 +102,7 @@ public class Controller {
       modelView.displayMessage("Pick an owner of the item:\n");
       int ownerIndex = promptUserForMemberSelection(memberDTOs, scanner);
       Member owner = getAllMembers().get(ownerIndex);
-  
+
       handleCreateItem(owner.getId(), scanner);
     } catch (Exception e) {
       modelView.displayErrorMessage("An unexpected error occured: " + e.getMessage());
@@ -141,10 +110,10 @@ public class Controller {
   }
 
   /**
-   * Handles the request to create a contract. 
+   * Handles the request to create a contract.
    *
    * @param memberId - The borrower's id.
-   * @param scanner - The scanner to use for input.
+   * @param scanner  - The scanner to use for input.
    */
   public void handleCreateContract(String memberId, Scanner scanner) {
     try {
@@ -161,22 +130,21 @@ public class Controller {
 
       // Get the member instance of borrower
       Member borrower = memberManager
-        .getMemberById(memberId)
-        .orElseThrow(
-          () -> new MemberNotFoundException("Member with id " + memberId + " does not exist."
-        )
-      );
+          .getMemberById(memberId)
+          .orElseThrow(
+              () -> new MemberNotFoundException("Member with id " + memberId + " does not exist."));
 
       // Get the chosen item from the array
       Item itemToBorrow = allItems.get(userChoice - 1);
 
-      int startDay = Integer.parseInt(modelView.promptForInfo("What day would you like to start borrowing the item?", scanner));
-      
-      int endDay = Integer.parseInt(modelView.promptForInfo("What day would you like to stop borrowing the item?", scanner));
+      int startDay = Integer
+          .parseInt(modelView.promptForInfo("What day would you like to start borrowing the item?", scanner));
+
+      int endDay = Integer
+          .parseInt(modelView.promptForInfo("What day would you like to stop borrowing the item?", scanner));
 
       // Get the member instance of lender
       Member lender = itemToBorrow.getOwner();
-
 
       // Create the contract
       contractManager.add(itemToBorrow, borrower, lender, startDay, endDay);
@@ -186,20 +154,23 @@ public class Controller {
     }
   }
 
-/**
- * Handles updating an item for a specific member.
- * 
- * <p>
- * This method prompts the user to update the details of an item owned by a specific member.
- * It first retrieves the items of the member, allows the user to select an item, and then
- * prompts for the new details (name, category, description). If left blank, the field is not updated.
- * </p>
- * 
- * @param memberId The ID of the member whose item is being updated.
- * @param scanner The {@link Scanner} object to capture user input.
- */
-public void handleUpdateItem(String memberId, Scanner scanner) {
-  try {
+  /**
+   * Handles updating an item for a specific member.
+   * 
+   * <p>
+   * This method prompts the user to update the details of an item owned by a
+   * specific member.
+   * It first retrieves the items of the member, allows the user to select an
+   * item, and then
+   * prompts for the new details (name, category, description). If left blank, the
+   * field is not updated.
+   * </p>
+   * 
+   * @param memberId The ID of the member whose item is being updated.
+   * @param scanner  The {@link Scanner} object to capture user input.
+   */
+  public void handleUpdateItem(String memberId, Scanner scanner) {
+    try {
       Member member = memberManager.getMemberById(memberId)
           .orElseThrow(() -> new MemberNotFoundException("Member with ID " + memberId + " not found."));
 
@@ -209,8 +180,8 @@ public void handleUpdateItem(String memberId, Scanner scanner) {
       int itemIndex = modelView.promptForItemToBorrow(itemDTOs, scanner) - 1;
 
       if (itemIndex < 0 || itemIndex >= ownedItems.size()) {
-          modelView.displayErrorMessage("Invalid item selection.");
-          return;
+        modelView.displayErrorMessage("Invalid item selection.");
+        return;
       }
 
       Item selectedItem = ownedItems.get(itemIndex);
@@ -221,46 +192,48 @@ public void handleUpdateItem(String memberId, Scanner scanner) {
       // Validate and convert item category
       ItemCategory updatedCategory = null;
       if (!updates[2].isBlank()) {
-          try {
-              updatedCategory = ItemCategory.valueOf(updates[2].toUpperCase());
-          } catch (IllegalArgumentException e) {
-              modelView.displayErrorMessage("Invalid category.");
-              return;
-          }
+        try {
+          updatedCategory = ItemCategory.valueOf(updates[2].toUpperCase());
+        } catch (IllegalArgumentException e) {
+          modelView.displayErrorMessage("Invalid category.");
+          return;
+        }
       }
 
       // Call the method to update the item
       updateItem(selectedItem, updates[0], updatedCategory, updates[1]);
       modelView.displayMessage("Item was updated successfully.");
 
-  } catch (MemberNotFoundException e) {
+    } catch (MemberNotFoundException e) {
       modelView.displayErrorMessage("Member not found: " + e.getMessage());
-  } catch (Exception e) {
+    } catch (Exception e) {
       modelView.displayErrorMessage("An unexpected error occurred: " + e.getMessage());
+    }
   }
-}
 
-/**
-* Handles updating an item for admin users.
-* 
-* <p>
-* This method allows an admin to update any item in the system. It first prompts the admin 
-* to select an item from the list of all items, and then asks for the new details 
-* (name, category, description). If left blank, the field is not updated.
-* </p>
-* 
-* @param scanner The {@link Scanner} object to capture user input.
-*/
-public void handleUpdateItem(Scanner scanner) {
-  try {
+  /**
+   * Handles updating an item for admin users.
+   * 
+   * <p>
+   * This method allows an admin to update any item in the system. It first
+   * prompts the admin
+   * to select an item from the list of all items, and then asks for the new
+   * details
+   * (name, category, description). If left blank, the field is not updated.
+   * </p>
+   * 
+   * @param scanner The {@link Scanner} object to capture user input.
+   */
+  public void handleUpdateItem(Scanner scanner) {
+    try {
       // Retrieve all items and prompt the admin to select one for updating
       ArrayList<Item> allItems = getAllItems();
       ArrayList<ItemDTO> itemDTOs = convertItemsToDTOs(allItems);
       int itemIndex = modelView.promptForItemSelection(itemDTOs, scanner) - 1;
 
       if (itemIndex < 0 || itemIndex >= allItems.size()) {
-          modelView.displayErrorMessage("Invalid item selection.");
-          return;
+        modelView.displayErrorMessage("Invalid item selection.");
+        return;
       }
 
       Item selectedItem = allItems.get(itemIndex);
@@ -271,22 +244,22 @@ public void handleUpdateItem(Scanner scanner) {
       // Validate and convert item category
       ItemCategory updatedCategory = null;
       if (!updates[2].isBlank()) {
-          try {
-              updatedCategory = ItemCategory.valueOf(updates[2].toUpperCase());
-          } catch (IllegalArgumentException e) {
-              modelView.displayErrorMessage("Invalid category.");
-              return;
-          }
+        try {
+          updatedCategory = ItemCategory.valueOf(updates[2].toUpperCase());
+        } catch (IllegalArgumentException e) {
+          modelView.displayErrorMessage("Invalid category.");
+          return;
+        }
       }
 
       // Call the method to update the item
       updateItem(selectedItem, updates[0], updatedCategory, updates[1]);
       modelView.displayMessage("Item was updated successfully.");
 
-  } catch (Exception e) {
+    } catch (Exception e) {
       modelView.displayErrorMessage("An unexpected error occurred: " + e.getMessage());
+    }
   }
-}
 
   /**
    * Handles the request to retrieve and display full information about a member.
@@ -321,13 +294,14 @@ public void handleUpdateItem(Scanner scanner) {
   }
 
   /**
-   * Handles the creation from a contract, where the borrower is selected by the user.
+   * Handles the creation from a contract, where the borrower is selected by the
+   * user.
    *
    * @param scanner the {@link Scanner} to capture user input.
    */
   public void handleCreateContract(Scanner scanner) {
     try {
-      
+
       // Get the borrower
       ArrayList<MemberDTO> memberDTOs = convertMembersToDTOs(getAllMembers());
       modelView.displayMessage("Pick a borrower");
@@ -342,10 +316,13 @@ public void handleUpdateItem(Scanner scanner) {
       // Item chosenItem = getAllItems().get(itemIndex);
 
       // // Get the start and end day
-      // int startDay = Integer.parseInt(modelView.promptForInfo("What is the start day of the contract?\n", scanner));
-      // int endDay = Integer.parseInt(modelView.promptForInfo("What is the end day of the contract?\n", scanner));
-  
-      // contractManager.add(chosenItem, borrower, chosenItem.getOwner(), startDay, endDay); 
+      // int startDay = Integer.parseInt(modelView.promptForInfo("What is the start
+      // day of the contract?\n", scanner));
+      // int endDay = Integer.parseInt(modelView.promptForInfo("What is the end day of
+      // the contract?\n", scanner));
+
+      // contractManager.add(chosenItem, borrower, chosenItem.getOwner(), startDay,
+      // endDay);
     } catch (Exception e) {
       modelView.displayErrorMessage("An unexpected error occured: " + e.getMessage());
     }
@@ -394,13 +371,11 @@ public void handleUpdateItem(Scanner scanner) {
   public void handleAdvanceDay(Scanner scanner) {
     try {
       int numberOfDays = Integer.parseInt(
-      modelView.promptForInfo(
-        "How many days would you like to advance?\n",
-        scanner
-      )
-    );
-    time.advanceDay(numberOfDays);
-    modelView.displayMessage("Days successfully incremented to " + time.getDay()); 
+          modelView.promptForInfo(
+              "How many days would you like to advance?\n",
+              scanner));
+      time.advanceDay(numberOfDays);
+      modelView.displayMessage("Days successfully incremented to " + time.getDay());
     } catch (Exception e) {
       modelView.displayErrorMessage("An unexpected error occured: " + e.getMessage());
     }
@@ -646,8 +621,7 @@ public void handleUpdateItem(Scanner scanner) {
             item.getCategory(),
             item.getDescription(),
             item.getCreationDay(),
-            item.getCostPerDay()
-          ))
+            item.getCostPerDay()))
         .collect(Collectors.toCollection(ArrayList::new));
     return itemDTOs;
   }
@@ -687,22 +661,84 @@ public void handleUpdateItem(Scanner scanner) {
   }
 
   /**
- * Prompts the user for updated item details (name, description, category).
- * If a field is left blank, it will not update that field.
- *
- * @param scanner the {@link Scanner} object to capture user input.
- * @return an array containing updated details: [name, category, description].
- */
-private String[] promptUserForUpdateItem(Scanner scanner) {
-  String[] updates = new String[3];
+   * Prompts the user to choose an item category.
+   *
+   * @param scanner Scanner for taking input
+   * @return The chosen ItemCategory, or null if the user chooses to exit
+   */
+  private ItemCategory promptForItemCategory(Scanner scanner) {
+    ItemCategory itemCategory = ItemCategory.OTHER;
+    boolean keepRunning = true;
 
-  updates[0] = modelView.promptForInfo("Enter new name (leave blank to keep current): ", scanner);
-  updates[1] = modelView.promptForInfo("Enter new description (leave blank to keep current): ", scanner);
-  updates[2] = modelView.promptForInfo("Enter new item category (leave blank to keep current): ", scanner);
+    while (keepRunning) {
+      String categoryMenu = "\nEnter the category of the item by writing the number in the list\n" +
+          "1: Tool\n" +
+          "2: Vehicle\n" +
+          "3: Game\n" +
+          "4: Toy\n" +
+          "5: Sport\n" +
+          "6: Other\n\n" +
+          "Press 0 to exit";
 
-  return updates;
-}
+      int userChoice;
+      try {
+        userChoice = Integer.parseInt(modelView.promptForInfo(categoryMenu, scanner));
+      } catch (NumberFormatException e) {
+        modelView.displayMessage("Invalid input. Please enter a number.\n");
+        continue; // Go back to the beginning of the loop
+      }
 
+      switch (userChoice) {
+        case 1:
+          itemCategory = ItemCategory.TOOL;
+          keepRunning = false;
+          break;
+        case 2:
+          itemCategory = ItemCategory.VEHICLE;
+          keepRunning = false;
+          break;
+        case 3:
+          itemCategory = ItemCategory.GAME;
+          keepRunning = false;
+          break;
+        case 4:
+          itemCategory = ItemCategory.TOY;
+          keepRunning = false;
+          break;
+        case 5:
+          itemCategory = ItemCategory.SPORT;
+          keepRunning = false;
+          break;
+        case 6:
+          itemCategory = ItemCategory.OTHER;
+          keepRunning = false;
+          break;
+        case 0:
+          return null; // User chose to exit
+        default:
+          modelView.displayMessage("Invalid choice. Please try again.\n");
+          break;
+      }
+    }
+    return itemCategory;
+  }
+
+  /**
+   * Prompts the user for updated item details (name, description, category).
+   * If a field is left blank, it will not update that field.
+   *
+   * @param scanner the {@link Scanner} object to capture user input.
+   * @return an array containing updated details: [name, category, description].
+   */
+  private String[] promptUserForUpdateItem(Scanner scanner) {
+    String[] updates = new String[3];
+
+    updates[0] = modelView.promptForInfo("Enter new name (leave blank to keep current): ", scanner);
+    updates[1] = modelView.promptForInfo("Enter new description (leave blank to keep current): ", scanner);
+    updates[2] = modelView.promptForInfo("Enter new item category (leave blank to keep current): ", scanner);
+
+    return updates;
+  }
 
   /**
    * Processes the deletion of a selected member after user confirmation.
