@@ -79,9 +79,11 @@ public class Controller {
         return; // Exit if the cost is invalid
       }
 
-      itemManager.add(itemName, itemCategory, itemDescription, costPerDay, currentMember);
-      modelView.displayMessage("Item successfully created!");
+      Member updatedMember = itemManager.add(itemName, itemCategory, itemDescription, costPerDay, currentMember);
+      // Update member with credit reward
+      memberManager.update(updatedMember);
 
+      modelView.displayMessage("Item successfully created!");
     } catch (MemberNotFoundException e) {
       modelView.displayErrorMessage("Member not found: " + e.getMessage());
     } catch (Exception e) {
@@ -89,6 +91,11 @@ public class Controller {
     }
   }
 
+  /**
+   * Handles the request to create new item.
+   *
+   * @param scanner The {@link Scanner} object to capture user input.
+   */
   public void handleCreateItem(Scanner scanner) {
     try {
       ArrayList<MemberDTO> memberDTOs = convertMembersToDTOs(getAllMembers());
@@ -111,11 +118,9 @@ public class Controller {
   public void handleCreateContract(String memberId, Scanner scanner) {
     try {
       ArrayList<Item> allItems = getAllItems();
-
       ArrayList<ItemDTO> itemDTOs = convertItemsToDTOs(allItems);
 
       int userChoice = modelView.promptForItemToBorrow(itemDTOs, scanner);
-
       // If the user chooses 0, break.
       if (userChoice == 0) {
         return;
@@ -133,8 +138,11 @@ public class Controller {
       int startDay = Integer
           .parseInt(modelView.promptForInfo("What day would you like to start borrowing the item?", scanner));
 
-      int endDay = Integer
-          .parseInt(modelView.promptForInfo("What day would you like to stop borrowing the item?", scanner));
+      int amountOfDays = Integer
+          .parseInt(modelView.promptForInfo("How many days would you like to borrow the item?", scanner));
+      
+      // -1 to include the first day
+      int endDay = startDay + amountOfDays - 1;
 
       // Get the member instance of lender
       Member lender = itemToBorrow.getOwner();
@@ -147,6 +155,42 @@ public class Controller {
           .forEach(member -> memberManager.update(member));
 
       modelView.displayMessage("Contract was created successfully");
+    } catch (Exception e) {
+      modelView.displayErrorMessage("An unexpected error occured: " + e.getMessage());
+    }
+  }
+
+  /**
+   * Handles the creation from a contract, where the borrower is selected by the
+   * user.
+   *
+   * @param scanner the {@link Scanner} to capture user input.
+   */
+  public void handleCreateContract(Scanner scanner) {
+    try {
+
+      // Get the borrower
+      ArrayList<MemberDTO> memberDTOs = convertMembersToDTOs(getAllMembers());
+      modelView.displayMessage("Pick a borrower");
+      int borrowerIndex = promptUserForMemberSelection(memberDTOs, scanner);
+      Member borrower = getAllMembers().get(borrowerIndex);
+
+      // Call other handleCreateContract method with extracted borrower id.
+      handleCreateContract(borrower.getId(), scanner);
+
+      // // Get the item
+      // ArrayList<ItemDTO> itemDTOs = convertItemsToDTOs(getAllItems());
+      // int itemIndex = modelView.promptForItemToBorrow(itemDTOs, scanner);
+      // Item chosenItem = getAllItems().get(itemIndex);
+
+      // // Get the start and end day
+      // int startDay = Integer.parseInt(modelView.promptForInfo("What is the start
+      // day of the contract?\n", scanner));
+      // int endDay = Integer.parseInt(modelView.promptForInfo("What is the end day of
+      // the contract?\n", scanner));
+
+      // contractManager.add(chosenItem, borrower, chosenItem.getOwner(), startDay,
+      // endDay);
     } catch (Exception e) {
       modelView.displayErrorMessage("An unexpected error occured: " + e.getMessage());
     }
@@ -279,41 +323,6 @@ public class Controller {
       }
     } catch (Exception e) {
       modelView.displayErrorMessage("An unexpected error occurred: " + e.getMessage());
-    }
-  }
-
-  /**
-   * Handles the creation from a contract, where the borrower is selected by the
-   * user.
-   *
-   * @param scanner the {@link Scanner} to capture user input.
-   */
-  public void handleCreateContract(Scanner scanner) {
-    try {
-
-      // Get the borrower
-      ArrayList<MemberDTO> memberDTOs = convertMembersToDTOs(getAllMembers());
-      modelView.displayMessage("Pick a borrower");
-      int borrowerIndex = promptUserForMemberSelection(memberDTOs, scanner);
-      Member borrower = getAllMembers().get(borrowerIndex);
-
-      handleCreateContract(borrower.getId(), scanner);
-
-      // // Get the item
-      // ArrayList<ItemDTO> itemDTOs = convertItemsToDTOs(getAllItems());
-      // int itemIndex = modelView.promptForItemToBorrow(itemDTOs, scanner);
-      // Item chosenItem = getAllItems().get(itemIndex);
-
-      // // Get the start and end day
-      // int startDay = Integer.parseInt(modelView.promptForInfo("What is the start
-      // day of the contract?\n", scanner));
-      // int endDay = Integer.parseInt(modelView.promptForInfo("What is the end day of
-      // the contract?\n", scanner));
-
-      // contractManager.add(chosenItem, borrower, chosenItem.getOwner(), startDay,
-      // endDay);
-    } catch (Exception e) {
-      modelView.displayErrorMessage("An unexpected error occured: " + e.getMessage());
     }
   }
 
