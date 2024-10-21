@@ -5,22 +5,23 @@ import java.util.Scanner;
 
 import view.RoleSelectionView;
 import view.UserView;
+import model.database.MockDatabase;
 
 public class UserController {
   private RoleSelectionView roleSelectionView;
   private Controller controller;
   private UserView userView;
 
-  public UserController() {
-    roleSelectionView = new RoleSelectionView();
-    controller = new Controller();
-    userView = new UserView();
+  public UserController(Controller controller, MockDatabase database, UserView userView, RoleSelectionView roleSelectionView) {
+    this.roleSelectionView = roleSelectionView;
+    this.controller = controller;
+    this.userView = userView;
   }
 
-  public void start(Scanner scanner) {
+  public void start(Scanner scanner, String memberId) {
     UserRole userRole = roleSelectionMenu(scanner);
 
-    handleMenu(scanner, userRole);
+    handleMenu(scanner, userRole, memberId);
   }
 
   private UserRole roleSelectionMenu(Scanner scanner) {
@@ -46,13 +47,13 @@ public class UserController {
     }
   }
 
-  private void handleMenu(Scanner scanner, UserRole userRole) {
+  private void handleMenu(Scanner scanner, UserRole userRole, String memberId) {
     switch (userRole) {
       case ADMIN:
         handleAdminMenu(scanner);
         break;
       case MEMBER:
-        handleMemberMenu(scanner);
+        handleMemberMenu(scanner, memberId);
         break;
       default:
         break;
@@ -81,16 +82,16 @@ public class UserController {
     
         switch (userChoice) {
           case 1:
-            controller.handleAdvanceDay();
+            controller.handleAdvanceDay(scanner);
             break;
           case 2:
-            controller.handleCreateMember();
+            controller.handleCreateMember(scanner);
             break;
           case 3:
-            controller.handleDeleteMember();
+            controller.handleDeleteMember(scanner);
             break;
           case 4:
-            controller.handleCreateItem();
+            controller.handleCreateItem(scanner);
             break;
           case 5:
             controller.handleCreateContract();
@@ -118,16 +119,15 @@ public class UserController {
     }
   }
 
-  private void handleMemberMenu(Scanner scanner) {
+  private void handleMemberMenu(Scanner scanner, String memberId) {
     String memberSelection =
       "\nMember menu:\n" +
-      "1. Create member\n" +
-      "2. Delete member\n" +
-      "3. Create item\n" +
-      "4. Create contract\n" +
-      "5. View full Member information\n" +
-      "6. View simple member information\n" +
-      "7. View verbose member information\n" +
+      "1. Delete member\n" +
+      "2. Create item\n" +
+      "3. Create contract\n" +
+      "4. View full Member information\n" +
+      "5. View simple member information\n" +
+      "6. View verbose member information\n" +
       "0. Exit\n" +
       "\nEnter choice: ";
 
@@ -139,24 +139,21 @@ public class UserController {
     
         switch (userChoice) {
           case 1:
-            controller.handleCreateMember();
+            controller.handleDeleteMember(memberId, scanner);
             break;
           case 2:
-            controller.handleDeleteMember();
+            controller.handleCreateItem(memberId, scanner);
             break;
           case 3:
-            controller.handleCreateItem();
+            controller.handleCreateContract(memberId, scanner);
             break;
           case 4:
-            controller.handleCreateContract();
+            controller.handleFullMemberInfo(scanner);
             break;
           case 5:
-            controller.handleFullMemberInfo();
-            break;
-          case 6:
             controller.handleSimpleMemberInfo();
             break;
-          case 7:
+          case 6:
             controller.handleVerboseMemberInfo();
             break;
           case 0:
