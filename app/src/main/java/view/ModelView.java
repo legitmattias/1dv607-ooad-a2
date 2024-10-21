@@ -2,16 +2,14 @@ package view;
 
 import java.util.ArrayList;
 import java.util.Scanner;
-
 import model.dto.ContractDTO;
 import model.dto.ItemDTO;
 import model.dto.MemberDTO;
 import model.dto.SimpleInfoDTO;
 import model.dto.VerboseInfoDTO;
 
-
 /**
- * Represents a ModelView
+ * Represents a ModelView.
  */
 public class ModelView {
 
@@ -32,7 +30,7 @@ public class ModelView {
   /**
    * Presents the properties of a MemberDTO object to the user.
    *
-   * @param info
+   * @param info The MemberDTO Info object.
    */
   public void presentFullMemberInfo(MemberDTO info) {
     System.out.println("ID: " + info.getId());
@@ -44,9 +42,9 @@ public class ModelView {
   }
 
   /**
-   * Formats and presents simple member information to the user
+   * Formats and presents simple member information to the user.
    *
-   * @param simpleInfoList An array of SimpleInfoDTO
+   * @param simpleInfoList An array of SimpleInfoDTO.
    */
   public void presentSimpleMemberInfo(ArrayList<SimpleInfoDTO> simpleInfoList) {
     int counter = 1;
@@ -62,9 +60,9 @@ public class ModelView {
   }
 
   /**
-   * Formats and presents verbose member information to the user
+   * Formats and presents verbose member information to the user.
    *
-   * @param verboseInfoList
+   * @param verboseInfoList The list of VerboseInfoDTOs.
    */
   public void presentVerboseMemberInfo(ArrayList<VerboseInfoDTO> verboseInfoList) {
     int counter = 1;
@@ -81,6 +79,15 @@ public class ModelView {
     }
   }
 
+  /**
+ * Displays detailed information for each item in the provided list of {@link ItemDTO} objects.
+ * 
+ * <p>This method iterates through the list of items and prints the name, category,
+ * and description of each item. It also displays information about the item's
+ * current active contract, including the borrower's name, start day, and end day.</p>
+ * 
+ * @param items the list of {@link ItemDTO} objects to be displayed in verbose format.
+ */
   private void listItemsInVerbose(ArrayList<ItemDTO> items) {
     for (ItemDTO item : items) {
       System.out.println("    Item name: " + item.getName());
@@ -98,8 +105,8 @@ public class ModelView {
   /**
    * Prints out all members and returns an index.
    *
-   * @param members A list of members
-   * @returns An integer representing the chosen member
+   * @param members A list of members.
+   * @returns An integer representing the chosen member.
    */
   public int promptForMemberSelection(ArrayList<MemberDTO> members, Scanner scanner) {
     int counter = 1;
@@ -116,10 +123,10 @@ public class ModelView {
   }
 
   /**
-   * Returns an integer representing the chosen item index. 
+   * Returns an integer representing the chosen item index.
    * List starts counting at 1.
    *
-   * @param items An ArrayList of ItemDTO's
+   * @param items   An ArrayList of ItemDTO's
    * @param scanner A scanner used for input.
    * @return
    */
@@ -153,7 +160,7 @@ public class ModelView {
   /**
    * Prompts the user with a question about what member that should be deleted.
    *
-   * @param members
+   * @param members - The list of MemberDTOs.
    * @return An integer representing the index of the member to be deleted.
    */
   public int promptForMemberDeletion(ArrayList<MemberDTO> members, Scanner scanner) {
@@ -207,7 +214,7 @@ public class ModelView {
   }
 
   /**
-   * Displays a message to the user
+   * Displays a message to the user.
    *
    * @param message The message to display.
    */
@@ -216,9 +223,9 @@ public class ModelView {
   }
 
   /**
-   * Displays an error message to the user
+   * Displays an error message to the user.
    *
-   * @param message The message to be displayed
+   * @param message The message to be displayed.
    */
   public void displayErrorMessage(String message) {
     System.out.println(message);

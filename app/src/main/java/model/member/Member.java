@@ -3,15 +3,23 @@ package model.member;
 import java.util.Objects;
 
 /**
- * Represents a member in the system with associated attributes such as ID, name, email,
+ * Represents a member in the system with associated attributes such as ID,
+ * name, email,
  * phone number, credits, and the day of creation.
  * 
- * <p>This class provides functionality to create a member, retrieve member attributes,
- * and compare member instances based on their unique identifiers.</p>
+ * <p>
+ * This class provides functionality to create a member, retrieve member
+ * attributes,
+ * and compare member instances based on their unique identifiers.
+ * </p>
  *
- * <p>Each member is uniquely identified by their ID, and equality checks are performed
- * based on this ID. The class also implements hash code generation based on the ID,
- * making it suitable for use in collections such as hash tables.</p>
+ * <p>
+ * Each member is uniquely identified by their ID, and equality checks are
+ * performed
+ * based on this ID. The class also implements hash code generation based on the
+ * ID,
+ * making it suitable for use in collections such as hash tables.
+ * </p>
  */
 public class Member {
   private String id;
@@ -39,7 +47,8 @@ public class Member {
   }
 
   /**
-   * Constructs a new {@link Member} as a copy of the specified {@link Member} instance.
+   * Constructs a new {@link Member} as a copy of the specified {@link Member}
+   * instance.
    *
    * @param other the {@link Member} instance to copy from.
    */
@@ -54,9 +63,13 @@ public class Member {
   /**
    * {@inheritDoc}
    * 
-   * <p>This method compares this {@link Member} object to the specified object for equality.
-   * It checks whether the specified object is an instance of the {@link Member} class
-   * and compares their unique identifiers to determine if they are equal.</p>
+   * <p>
+   * This method compares this {@link Member} object to the specified object for
+   * equality.
+   * It checks whether the specified object is an instance of the {@link Member}
+   * class
+   * and compares their unique identifiers to determine if they are equal.
+   * </p>
    */
   @Override
   public boolean equals(Object object) {
@@ -75,8 +88,11 @@ public class Member {
   /**
    * {@inheritdoc}
    *
-   * <p>This method returns a hash code value for this {@link Member} object.
-   * The hash code is computed based on the unique identifier of the {@link Member}. </p>
+   * <p>
+   * This method returns a hash code value for this {@link Member} object.
+   * The hash code is computed based on the unique identifier of the
+   * {@link Member}.
+   * </p>
    */
   @Override
   public int hashCode() {

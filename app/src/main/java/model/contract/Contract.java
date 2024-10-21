@@ -16,17 +16,18 @@ public class Contract {
   /**
    * Creates an instance of Contract
    *
-   * @param id - An unique identifier
-   * @param item - The item the contract should involve
-   * @param borrower - The member that borrows the item
-   * @param lender - The member that lends the item
-   * @param startDay - The first day of the contract period
-   * @param endDay - The last day the contract is active
+   * @param id -      An unique identifier
+   * @param item      - The item the contract should involve
+   * @param borrower  - The member that borrows the item
+   * @param lender    - The member that lends the item
+   * @param startDay  - The first day of the contract period
+   * @param endDay    - The last day the contract is active
    * @param totalCost - Total cost of the rental
-   * @param status - Archived, Active, or Future
+   * @param status    - Archived, Active, or Future
    * @throws Exception - If the borrower does not have enough credits
    */
-  public Contract (String id, Item item, Member borrower, Member lender, int startDay, int endDay, int totalCost, ContractStatus status) {
+  public Contract(String id, Item item, Member borrower, Member lender, int startDay, int endDay, int totalCost,
+      ContractStatus status) {
     this.id = id;
     this.item = item;
     this.borrower = borrower;
@@ -40,9 +41,9 @@ public class Contract {
   /**
    * Creates a copy of another Contract instance
    *
-   * @param other - The contract to copy. 
+   * @param other - The contract to copy.
    */
-  public Contract (Contract other) {
+  public Contract(Contract other) {
     this.id = other.getId();
     this.item = other.getItem();
     this.borrower = other.getBorrower();
@@ -69,7 +70,7 @@ public class Contract {
   public Member getBorrower() {
     return this.borrower;
   }
-  
+
   public Member getLender() {
     return this.lender;
   }

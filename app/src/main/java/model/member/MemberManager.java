@@ -10,8 +10,10 @@ import model.time.TimeObserver;
 import model.utils.IdGenerator;
 
 /**
- * Manages a collection of {@link Member} objects, providing methods to add, update,
- * retrieve, and delete members. This class acts as a controller for member-related
+ * Manages a collection of {@link Member} objects, providing methods to add,
+ * update,
+ * retrieve, and delete members. This class acts as a controller for
+ * member-related
  * operations, ensuring member uniqueness based on email and phone number.
  */
 public class MemberManager implements TimeObserver {
@@ -20,11 +22,12 @@ public class MemberManager implements TimeObserver {
   private int currentDay;
 
   /**
-   * Constructs a {@link MemberManager} instance with the specified current day and 
+   * Constructs a {@link MemberManager} instance with the specified current day
+   * and
    * loads the members from the provided data source.
    *
    * @param currentDay the current day to be set for member creation.
-   * @param database the {@link MemberDataSource} used to load existing members.
+   * @param database   the {@link MemberDataSource} used to load existing members.
    */
   public MemberManager(int currentDay, MemberDataSource database) {
     memberFactory = new MemberFactory(new IdGenerator());
@@ -56,21 +59,22 @@ public class MemberManager implements TimeObserver {
    */
   public ArrayList<Member> getMembers() {
     return members.stream()
-      .map(Member::new)
-      .collect(Collectors.toCollection(ArrayList::new));
+        .map(Member::new)
+        .collect(Collectors.toCollection(ArrayList::new));
   }
 
   /**
    * Finds and retrieves a member by their unique identifier.
    *
    * @param id the unique identifier of the member.
-   * @return an {@link Optional} containing the found member if it exists, or empty if not found.
+   * @return an {@link Optional} containing the found member if it exists, or
+   *         empty if not found.
    */
   public Optional<Member> getMemberById(String id) {
     return members.stream()
-      .filter(member -> id.equals(member.getId()))
-      .findFirst()
-      .map(Member::new);
+        .filter(member -> id.equals(member.getId()))
+        .findFirst()
+        .map(Member::new);
   }
 
   /**
@@ -79,7 +83,8 @@ public class MemberManager implements TimeObserver {
    * @param name the name of the new member.
    * @param email the email address of the new member.
    * @param phonenumber the phone number of the new member.
-   * @throws IllegalArgumentException if the email or phone number are already taken.
+   * @throws IllegalArgumentException if the email or phone number are already
+   *                                  taken.
    */
   public void add(String name, String email, String phonenumber) {
     validateMemberUniqueness(email, phonenumber);
@@ -132,8 +137,8 @@ public class MemberManager implements TimeObserver {
 
   private Optional<Member> findMember(Member member) {
     return members.stream()
-      .filter(currentMember -> currentMember.equals(member))
-      .findFirst();
+        .filter(currentMember -> currentMember.equals(member))
+        .findFirst();
   }
 
   private void updateMemberFields(Member memberToUpdate, Member newMemberData) {
@@ -177,14 +182,14 @@ public class MemberManager implements TimeObserver {
 
   private boolean isPhoneNumberTaken(Member newMemberData) {
     return members
-      .stream()
-      .filter(member -> !member.equals(newMemberData))
-      .anyMatch(member -> member.getPhoneNumber().equals(newMemberData.getPhoneNumber()));
+        .stream()
+        .filter(member -> !member.equals(newMemberData))
+        .anyMatch(member -> member.getPhoneNumber().equals(newMemberData.getPhoneNumber()));
   }
 
   private boolean isPhonenumberTaken(String phonenumber) {
     return members.stream()
-      .anyMatch(member -> phonenumber.equals(member.getPhoneNumber()));
+        .anyMatch(member -> phonenumber.equals(member.getPhoneNumber()));
   }
 
   private boolean isEmailTaken(Member newMemberData) {

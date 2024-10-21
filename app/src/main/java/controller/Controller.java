@@ -140,7 +140,7 @@ public class Controller {
 
       int amountOfDays = Integer
           .parseInt(modelView.promptForInfo("How many days would you like to borrow the item?", scanner));
-      
+
       // -1 to include the first day
       int endDay = startDay + amountOfDays - 1;
 

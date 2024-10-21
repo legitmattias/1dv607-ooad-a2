@@ -5,5 +5,5 @@ import java.util.ArrayList;
 import model.member.Member;
 
 public interface MemberDataSource {
-  public ArrayList<Member> loadMembers ();
+  public ArrayList<Member> loadMembers();
 }

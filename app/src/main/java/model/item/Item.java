@@ -30,13 +30,13 @@ public class Item {
   /**
    * Constructs a new {@link Item} with the specified details.
    *
-   * @param id the unique identifier for the item.
-   * @param name the name of the item.
-   * @param category the category of the item.
+   * @param id          the unique identifier for the item.
+   * @param name        the name of the item.
+   * @param category    the category of the item.
    * @param description a brief description of the item.
    * @param creationDay the day the item was created.
-   * @param costPerDay the cost per day for borrowing the item.
-   * @param owner the owner of the item.
+   * @param costPerDay  the cost per day for borrowing the item.
+   * @param owner       the owner of the item.
    */
   public Item(String id, String name, ItemCategory category, String description, int creationDay, int costPerDay,
       Member owner) {
@@ -50,7 +50,8 @@ public class Item {
   }
 
   /**
-   * Constructs a new {@link Item} as a copy of the specified {@link Item} instance.
+   * Constructs a new {@link Item} as a copy of the specified {@link Item}
+   * instance.
    *
    * @param other the {@link Item} instance to copy from.
    */
@@ -67,8 +68,12 @@ public class Item {
   /**
    * {@inheritDoc}
    * 
-   * <p>This method compares this {@link Item} object to the specified object for equality.
-   * It checks whether the specified object is an instance of the {@link Item} class and compares their unique identifiers to determine if they are equal.</p>
+   * <p>
+   * This method compares this {@link Item} object to the specified object for
+   * equality.
+   * It checks whether the specified object is an instance of the {@link Item}
+   * class and compares their unique identifiers to determine if they are equal.
+   * </p>
    */
   @Override
   public boolean equals(Object object) {
@@ -87,8 +92,10 @@ public class Item {
   /**
    * {@inheritDoc}
    *
-   * <p>This method returns a hash code value for this {@link Item} object.
-   * The hash code is computed based on the unique identifier of the {@link Item}. </p>
+   * <p>
+   * This method returns a hash code value for this {@link Item} object.
+   * The hash code is computed based on the unique identifier of the {@link Item}.
+   * </p>
    */
   @Override
   public int hashCode() {
