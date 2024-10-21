@@ -126,10 +126,10 @@ public class Controller {
    *
    * @param memberId the ID of the member to be deleted.
    */
-  public void handleDeleteMember(String memberId) {
+  public void handleDeleteMember(String memberId, Scanner scanner) {
     try {
       // Attempt to delete the member with the given ID.
-      deleteCurrentUser(memberId);
+      deleteCurrentUser(memberId, scanner);
 
       // Inform the view that the member was deleted successfully.
       modelView.displayMessage("Member with ID " + memberId + " was successfully deleted.");
@@ -165,10 +165,9 @@ public class Controller {
 
       // Delete the selected member.
       Member selectedMember = allMembers.get(memberIndex);
-      deleteMember(selectedMember);
 
-      // Notify the user of success.
-      modelView.displayMessage("Member " + selectedMember.getName() + " was successfully deleted.");
+      // Ask for confirmation before deleting the member.
+      processMemberDeletion(selectedMember, scanner);
 
     } catch (MemberNotFoundException e) {
       modelView.displayErrorMessage("Member not found: " + e.getMessage());
@@ -301,12 +300,12 @@ public class Controller {
    * @throws MemberNotFoundException if the member with the specified ID is not
    *                                 found.
    */
-  private void deleteCurrentUser(String memberId) {
+  private void deleteCurrentUser(String memberId, Scanner scanner) {
     Member memberToDelete = memberManager.getMemberById(memberId)
         .orElseThrow(() -> new MemberNotFoundException("Member with ID " + memberId + " not found"));
 
-    // Call the MemberManager to delete the member.
-    memberManager.delete(memberToDelete);
+    // Ask for confirmation before deleting the member.
+    processMemberDeletion(memberToDelete, scanner);
   }
 
   /**
@@ -371,5 +370,31 @@ public class Controller {
     }
 
     return userChoice - 1; // Adjust for 0-based index.
+  }
+
+  /**
+   * Processes the deletion of a selected member after user confirmation.
+   *
+   * <p>
+   * This method handles asking for confirmation from the user and deleting the
+   * member if confirmed.
+   * It also displays appropriate success or cancellation messages.
+   * </p>
+   *
+   * @param member  the {@link Member} to be deleted.
+   * @param scanner the {@link Scanner} to capture user input for confirmation.
+   */
+  private void processMemberDeletion(Member member, Scanner scanner) {
+    // Ask for confirmation before deleting the member.
+    boolean isConfirmed = modelView.confirmMemberDeletion(scanner);
+
+    if (isConfirmed) {
+      // Delete the member if confirmed.
+      deleteMember(member);
+      modelView.displayMessage("Member " + member.getName() + " was successfully deleted.");
+    } else {
+      // Deletion canceled.
+      modelView.displayMessage("Deletion canceled.");
+    }
   }
 }
