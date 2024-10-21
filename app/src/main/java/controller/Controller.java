@@ -32,9 +32,6 @@ public class Controller {
     this.memberManager = memberManager;
   }
 
-  public void initialize() {
-  }
-
   /**
    * Handles a request from the user to create a new member.
    *
