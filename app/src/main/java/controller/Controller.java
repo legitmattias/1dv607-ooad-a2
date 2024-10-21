@@ -207,7 +207,7 @@ public class Controller {
       Member member = memberManager.getMemberById(memberId)
           .orElseThrow(() -> new MemberNotFoundException("Member with ID " + memberId + " not found."));
 
-      // Retrieve the items and prompt the user to select one for updating
+      // Retrieve the items and prompt the user to select one for updating.
       ArrayList<Item> ownedItems = itemManager.getItemsOfMember(member);
       ArrayList<ItemDTO> itemDTOs = convertItemsToDTOs(ownedItems);
       int itemIndex = modelView.promptForItemSelection(itemDTOs, scanner) - 1;
@@ -219,14 +219,11 @@ public class Controller {
 
       Item selectedItem = ownedItems.get(itemIndex);
 
-      // Prompt for new name
       String newName = modelView.promptForInfo("Enter new name (leave blank to keep current): ", scanner);
-      // Prompt for new category
       ItemCategory newCategory = promptUserForItemCategory(scanner);
-      // Prompt for new description
       String newDescription = modelView.promptForInfo("Enter new description (leave blank to keep current): ", scanner);
 
-      // Call the method to update the item
+      // Call the method to update the item.
       updateItem(selectedItem, newName, newCategory, newDescription);
       modelView.displayMessage("Item was updated successfully.");
 
@@ -251,7 +248,7 @@ public class Controller {
    */
   public void handleUpdateItem(Scanner scanner) {
     try {
-      // Retrieve all items and prompt the admin to select one for updating
+      // Retrieve all items and prompt the admin to select one for updating.
       ArrayList<Item> allItems = getAllItems();
       ArrayList<ItemDTO> itemDTOs = convertItemsToDTOs(allItems);
       int itemIndex = modelView.promptForItemSelection(itemDTOs, scanner) - 1;
@@ -263,14 +260,11 @@ public class Controller {
 
       Item selectedItem = allItems.get(itemIndex);
 
-      // Prompt for new name
       String newName = modelView.promptForInfo("Enter new name (leave blank to keep current): ", scanner);
-      // Prompt for new category
       ItemCategory newCategory = promptUserForItemCategory(scanner);
-      // Prompt for new description
       String newDescription = modelView.promptForInfo("Enter new description (leave blank to keep current): ", scanner);
 
-      // Call the method to update the item
+      // Call the method to update the item.
       updateItem(selectedItem, newName, newCategory, newDescription);
       modelView.displayMessage("Item was updated successfully.");
 
