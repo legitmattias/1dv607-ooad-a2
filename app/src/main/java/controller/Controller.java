@@ -58,7 +58,7 @@ public class Controller {
       while (keeprunning) {
 
         String categoryMenu = 
-        "\nEnter the category of the item\n" +
+        "\nEnter the category of the item by writing the number in the list\n" +
         "1: Tool\n" + 
         "2: Vehicle\n" + 
         "3: Game\n" + 
