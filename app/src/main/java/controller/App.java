@@ -21,12 +21,6 @@ public class App {
    * @param args command line arguments.
    */
   public static void main(String[] args) {
-    // adapt to start the application in your way
-    // model.Simple m = new model.Simple();
-    // Simple c = new Simple();
-    // view.Simple v = new view.Simple();
-
-    // c.doSomethingSimple(m, v);
     try (Scanner scanner = new Scanner(System.in, "UTF-8")) {
       Time time = new Time();
       String mockMemberId = "W4FGF7";
