@@ -32,9 +32,6 @@ public class Controller {
     this.memberManager = memberManager;
   }
 
-  public void initialize() {
-  }
-
   /**
    * Handles a request from the user to create a new member.
    *
@@ -152,6 +149,38 @@ public class Controller {
       modelView.displayMessage("Contract was created successfully");
     } catch (Exception e) {
       modelView.displayErrorMessage("An unexpected error occured: " + e.getMessage());
+    }
+  }
+
+  /**
+   * Handles the request to retrieve full information about a member by their ID.
+   * 
+   * <p>
+   * This method retrieves a list of all members, prompts the user to select a
+   * member,
+   * and then presents the full information for the selected member.
+   * </p>
+   * 
+   * @param scanner The {@link Scanner} object to capture user input.
+   */
+  public void handleFullMemberInfo(Scanner scanner) {
+    try {
+      // Retrieve all members from the manager.
+      ArrayList<Member> allMembers = getAllMembers();
+  
+      ArrayList<MemberDTO> memberDTOs = convertMembersToDTOs(allMembers);
+      int userChoice = modelView.promptForMemberSelection(memberDTOs, scanner);
+
+      if (userChoice == 0) {
+        return;
+      }
+
+      MemberDTO selectedMember = memberDTOs.get(userChoice - 1); // Convert 1-based index to 0-based.
+
+      modelView.presentFullMemberInfo(selectedMember);
+
+    } catch (Exception e) {
+      modelView.displayErrorMessage("An unexpected error occurred: " + e.getMessage());
     }
   }
 
