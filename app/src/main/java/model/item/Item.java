@@ -1,7 +1,7 @@
 package model.item;
 
-import model.member.Member;
 import java.util.Objects;
+import model.member.Member;
 
 /**
  * Represents an item in the system with associated attributes such as ID, name,

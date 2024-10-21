@@ -73,14 +73,14 @@ public class ItemDto {
    */
   @Override
   public String toString() {
-    return "ItemDto{" +
-        "id='" + id + '\'' +
-        ", name='" + name + '\'' +
-        ", category=" + category +
-        ", description='" + description + '\'' +
-        ", creationDay=" + creationDay +
-        ", costPerDay=" + costPerDay +
-        ", activeContract=" + activeContract +
-        '}';
+    return "ItemDto{"
+        + "id='" + id + '\''
+        + ", name='" + name + '\''
+        + ", category=" + category
+        + ", description='" + description + '\''
+        + ", creationDay=" + creationDay
+        + ", costPerDay=" + costPerDay
+        + ", activeContract=" + activeContract
+        + '}';
   }
 }

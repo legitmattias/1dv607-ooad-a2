@@ -4,9 +4,9 @@ import java.util.ArrayList;
 
 import model.item.Item;
 import model.item.ItemCategory;
-import model.member.Member;
 import model.contract.Contract;
 import model.contract.ContractStatus;
+import model.member.Member;
 
 /**
  * MockDatabase simulates a database by storing {@link Item}, {@link Member},

@@ -74,14 +74,14 @@ public class VerboseInfoDto {
    */
   @Override
   public String toString() {
-    return "VerboseInfoDto{" +
-        "id='" + id + '\'' +
-        ", name='" + name + '\'' +
-        ", email='" + email + '\'' +
-        ", phonenumber='" + phonenumber + '\'' +
-        ", credits=" + credits +
-        ", creationDay=" + creationDay +
-        ", items=" + items +
-        '}';
+    return "VerboseInfoDto{"
+        + "id='" + id + '\''
+        + ", name='" + name + '\''
+        + ", email='" + email + '\''
+        + ", phonenumber='" + phonenumber + '\''
+        + ", credits=" + credits
+        + ", creationDay=" + creationDay
+        + ", items=" + items
+        + '}';
   }
 }

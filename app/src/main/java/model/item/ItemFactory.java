@@ -1,7 +1,7 @@
 package model.item;
 
-import model.utils.IdGenerator;
 import model.member.Member;
+import model.utils.IdGenerator;
 
 /**
  * Factory class responsible for creating instances of {@link Item}.
