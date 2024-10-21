@@ -94,10 +94,10 @@ public class UserController {
             controller.handleCreateItem(scanner);
             break;
           case 5:
-            controller.handleCreateContract();
+            controller.handleCreateContract(scanner);
             break;
           case 6:
-            controller.handleFullMemberInfo();
+            controller.handleFullMemberInfo(scanner);
             break;
           case 7:
             controller.handleSimpleMemberInfo();
@@ -140,7 +140,7 @@ public class UserController {
         switch (userChoice) {
           case 1:
             controller.handleDeleteMember(memberId, scanner);
-            break;
+            return;
           case 2:
             controller.handleCreateItem(memberId, scanner);
             break;

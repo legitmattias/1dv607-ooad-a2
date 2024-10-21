@@ -3,8 +3,10 @@ package model.database;
 import java.util.ArrayList;
 
 import model.item.Item;
+import model.item.ItemCategory;
 import model.member.Member;
 import model.contract.Contract;
+import model.contract.ContractStatus;
 
 /**
  * MockDatabase simulates a database by storing {@link Item}, {@link Member}, and {@link Contract}
@@ -67,8 +69,24 @@ public class MockDatabase implements ItemDataSource, MemberDataSource, ContractD
    * This method simulates adding data to a database, useful for testing or demonstration purposes.
    */
   private void addMockData() {
-    items = new ArrayList<>();
-    members = new ArrayList<>();
-    contracts = new ArrayList<>();
+    Member member1 = new Member("W4FGF7", "Alexander Karlsson", "alexander.karlsson@gmail.com", "0704567184", 0);
+    Member member1Copy = new Member(member1);
+    members.add(member1);
+
+    Member member2 = new Member("KFL458", "Sven Svensson", "sven.svensson@gmail.com", "0704442123", 0);
+    Member member2Copy = new Member(member2);
+    members.add(member2);
+
+    Item item1 = new Item("ITE001", "Super Mario Bros", ItemCategory.GAME, "Ett klassiskt plattformer spel.", 0, 100, member1Copy);
+    Item item1Copy = new Item(item1);
+    items.add(item1);
+
+    Item item2 = new Item("ITE002", "Hammare", ItemCategory.TOOL, "Ett redskap som man kan slå hårt med. (Undvik fingrar)", 0, 100, member2Copy);
+    // Item item2Copy = new Item(item2);
+    items.add(item2);
+
+    Contract contract1 = new Contract("CON001", item1Copy, member1Copy, member2Copy, 0, 1, 100, ContractStatus.ACTIVE);
+    contracts.add(contract1);
+
   }
 }
