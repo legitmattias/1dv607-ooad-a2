@@ -142,16 +142,7 @@ public class Controller {
     try {
       ArrayList<Item> allItems = getAllItems();
 
-      ArrayList<ItemDTO> itemDTOs = allItems.stream()
-        .map(item -> new ItemDTO(
-            item.getId(),
-            item.getName(),
-            item.getCategory(),
-            item.getDescription(),
-            item.getCreationDay(),
-            item.getCostPerDay()
-          ))
-        .collect(Collectors.toCollection(ArrayList::new));
+      ArrayList<ItemDTO> itemDTOs = convertItemsToDTOs(allItems);
 
       int userChoice = modelView.promptForItemToBorrow(itemDTOs, scanner);
 
@@ -216,6 +207,30 @@ public class Controller {
 
     } catch (Exception e) {
       modelView.displayErrorMessage("An unexpected error occurred: " + e.getMessage());
+    }
+  }
+
+  public void handleCreateContract(Scanner scanner) {
+    try {
+      
+      // Get the borrower
+      ArrayList<MemberDTO> memberDTOs = convertMembersToDTOs(getAllMembers());
+      modelView.displayMessage("Pick a borrower");
+      int borrowerIndex = promptUserForMemberSelection(memberDTOs, scanner);
+      Member borrower = getAllMembers().get(borrowerIndex);
+
+      // Get the item
+      ArrayList<ItemDTO> itemDTOs = convertItemsToDTOs(getAllItems());
+      int itemIndex = modelView.promptForItemToBorrow(itemDTOs, scanner);
+      Item chosenItem = getAllItems().get(itemIndex);
+
+      // Get the start and end day
+      int startDay = Integer.parseInt(modelView.promptForInfo("What is the start day of the contract?\n", scanner));
+      int endDay = Integer.parseInt(modelView.promptForInfo("What is the end day of the contract?\n", scanner));
+  
+      contractManager.add(chosenItem, borrower, chosenItem.getOwner(), startDay, endDay); 
+    } catch (Exception e) {
+      modelView.displayErrorMessage("An unexpected error occured: " + e.getMessage());
     }
   }
 
@@ -498,6 +513,20 @@ public class Controller {
             member.getCredits(),
             member.getCreationDay()))
         .collect(Collectors.toCollection(ArrayList::new));
+  }
+
+  private ArrayList<ItemDTO> convertItemsToDTOs(ArrayList<Item> allItems) {
+    ArrayList<ItemDTO> itemDTOs = allItems.stream()
+        .map(item -> new ItemDTO(
+            item.getId(),
+            item.getName(),
+            item.getCategory(),
+            item.getDescription(),
+            item.getCreationDay(),
+            item.getCostPerDay()
+          ))
+        .collect(Collectors.toCollection(ArrayList::new));
+    return itemDTOs;
   }
 
   /**
