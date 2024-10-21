@@ -62,6 +62,7 @@ public class Controller {
    */
   public void handleCreateMember(Scanner scanner) {
     try {
+      scanner.nextLine();
       String name = modelView.promptForInfo("Enter a name: ", scanner);
       String email = modelView.promptForInfo("Enter an email: ", scanner);
       String phoneNumber = modelView.promptForInfo("Enter a phone number: ", scanner);
