@@ -77,7 +77,9 @@ public class ContractManager implements TimeObserver {
       determineContractStatus(startDay, endDay)
     ));
 
-    transferCredits(borrower, lender, totalCost);
+    if (!borrower.equals(lender)) {
+      transferCredits(borrower, lender, totalCost);
+    }
 
     ArrayList<Member> updatedMembers = new ArrayList<Member>();
     updatedMembers.add(lender);
