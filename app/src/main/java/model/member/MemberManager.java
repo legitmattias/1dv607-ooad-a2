@@ -6,6 +6,7 @@ import java.util.Optional;
 import java.util.stream.Collectors;
 import model.utils.IdGenerator;
 import model.database.MemberDataSource;
+import model.exceptions.MemberNotFoundException;
 import model.time.TimeObserver;
 
 /**
@@ -92,14 +93,14 @@ public class MemberManager implements TimeObserver {
    * Updates an existing member's details, ensuring the email and phone number are still unique.
    * 
    * @param newMemberData the {@link Member} object containing the updated member details.
-   * @throws IllegalArgumentException if the member is not found or the new email/phone are already taken.
+   * @throws MemberNotFoundException if the member is not found or the new email/phone are already taken.
    */
   public void update(Member newMemberData) {
     validateMemberUniqueness(newMemberData);
 
     findMember(newMemberData).ifPresentOrElse(
       memberToUpdate -> updateMemberFields(memberToUpdate, newMemberData),
-      () -> { throw new IllegalArgumentException("Member was not found"); });
+      () -> { throw new MemberNotFoundException("Member was not found"); });
   }
 
   /**
