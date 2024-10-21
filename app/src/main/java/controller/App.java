@@ -41,7 +41,7 @@ public class App {
       RoleSelectionView roleSelectionView = new RoleSelectionView();
 
       Controller controller = new Controller(modelView, contractManager, itemManager, memberManager, time);
-      UserController userController = new UserController(controller, mockDatabase, userView, roleSelectionView);
+      UserController userController = new UserController(controller, userView, roleSelectionView);
 
       userController.start(scanner, mockMemberId);
     }
