@@ -12,7 +12,7 @@ public class UserController {
   private Controller controller;
   private UserView userView;
 
-  public UserController(Controller controller, MockDatabase database, UserView userView, RoleSelectionView roleSelectionView) {
+  public UserController(Controller controller, UserView userView, RoleSelectionView roleSelectionView) {
     this.roleSelectionView = roleSelectionView;
     this.controller = controller;
     this.userView = userView;
