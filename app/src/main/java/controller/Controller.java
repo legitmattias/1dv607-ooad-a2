@@ -28,7 +28,7 @@ public class Controller {
   ModelView modelView;
 
   public Controller(ModelView modelView, ContractManager contractManager,
-    ItemManager itemManager, MemberManager memberManager, Time time) {
+      ItemManager itemManager, MemberManager memberManager, Time time) {
     this.time = time;
     this.modelView = modelView;
     this.contractManager = contractManager;
@@ -49,7 +49,7 @@ public class Controller {
       String name = modelView.promptForInfo("Enter a name: ", scanner);
       String email = modelView.promptForInfo("Enter an email: ", scanner);
       String phoneNumber = modelView.promptForInfo("Enter a phone number: ", scanner);
-  
+
       memberManager.add(name, email, phoneNumber);
       modelView.displayMessage("\nMember was successfully created.");
     } catch (Exception e) {
@@ -58,45 +58,74 @@ public class Controller {
   }
 
   /**
- * Handles the request from the user to create a new item.
- *
- * @param memberId The ID of the current member
- * @param scanner  Scanner for taking input
- */
-public void handleCreateItem(String memberId, Scanner scanner) {
-  try {
+   * Handles the request from the user to create a new item.
+   *
+   * @param memberId The ID of the current member
+   * @param scanner  Scanner for taking input
+   */
+  public void handleCreateItem(String memberId, Scanner scanner) {
+    try {
       Member currentMember = memberManager.getMemberById(memberId).orElseThrow(
-          () -> new MemberNotFoundException("Member with id " + memberId + " does not exist.")
-      );
+          () -> new MemberNotFoundException("Member with id " + memberId + " does not exist."));
 
       String itemName = modelView.promptForInfo("Enter the name of the item", scanner);
-      ItemCategory itemCategory = promptUserForItemCategory(scanner);
-      if (itemCategory == null) {
-          modelView.displayMessage("Exiting item creation...");
-          return; // Exit if the user chose to exit
+
+      ItemCategory itemCategory;
+      boolean keeprunning = true;
+      while (keeprunning) {
+
+        String categoryMenu = "\nEnter the category of the item by writing the number in the list\n" +
+            "1: Tool\n" +
+            "2: Vehicle\n" +
+            "3: Game\n" +
+            "4: Toy\n" +
+            "5: Sport\n" +
+            "6: Other\n\n" +
+            "Press 0 to exit";
+
+        int userChoice = Integer.parseInt(modelView.promptForInfo(
+            categoryMenu,
+            scanner));
+
+        switch (userChoice) {
+          case 1:
+            itemCategory = ItemCategory.TOOL;
+            break;
+          case 2:
+            itemCategory = ItemCategory.VEHICLE;
+            break;
+          case 3:
+            itemCategory = ItemCategory.GAME;
+            break;
+          case 4:
+            itemCategory = ItemCategory.TOY;
+            break;
+          case 5:
+            itemCategory = ItemCategory.SPORT;
+            break;
+          case 6:
+            itemCategory = ItemCategory.OTHER;
+            break;
+          case 0:
+            keeprunning = false;
+            modelView.displayMessage("Exiting item creation...");
+            return; // Break out of handle function
+          default:
+            break;
+        }
       }
 
       String itemDescription = modelView.promptForInfo(
-          "Enter the description of the item:", scanner);
+          "Enter the description of the item:\n", scanner);
 
-      int costPerDay;
-      try {
-          costPerDay = Integer.parseInt(modelView.promptForInfo("Enter the daily cost of the item:", scanner));
-      } catch (Exception e) {
-          modelView.displayErrorMessage("Invalid cost. Please enter a valid number.");
-          return; // Exit if the cost is invalid
-      }
+      int costPerDay = Integer.parseInt(
+          modelView.promptForInfo("Enter the daily cost of the item:\n", scanner));
 
       itemManager.add(itemName, itemCategory, itemDescription, costPerDay, currentMember);
-      modelView.displayMessage("Item successfully created!");
-
-  } catch (MemberNotFoundException e) {
-      modelView.displayErrorMessage("Member not found: " + e.getMessage());
-  } catch (Exception e) {
-      modelView.displayErrorMessage("An unexpected error occurred: " + e.getMessage());
+    } catch (Exception e) {
+      modelView.displayErrorMessage("An unexpected error occured: " + e.getMessage());
+    }
   }
-}
-
 
   public void handleCreateItem(Scanner scanner) {
     try {
@@ -156,6 +185,108 @@ public void handleCreateItem(String memberId, Scanner scanner) {
       modelView.displayErrorMessage("An unexpected error occured: " + e.getMessage());
     }
   }
+
+/**
+ * Handles updating an item for a specific member.
+ * 
+ * <p>
+ * This method prompts the user to update the details of an item owned by a specific member.
+ * It first retrieves the items of the member, allows the user to select an item, and then
+ * prompts for the new details (name, category, description). If left blank, the field is not updated.
+ * </p>
+ * 
+ * @param memberId The ID of the member whose item is being updated.
+ * @param scanner The {@link Scanner} object to capture user input.
+ */
+public void handleUpdateItem(String memberId, Scanner scanner) {
+  try {
+      Member member = memberManager.getMemberById(memberId)
+          .orElseThrow(() -> new MemberNotFoundException("Member with ID " + memberId + " not found."));
+
+      // Retrieve the items and prompt the user to select one for updating
+      ArrayList<Item> ownedItems = itemManager.getItemsOfMember(member);
+      ArrayList<ItemDTO> itemDTOs = convertItemsToDTOs(ownedItems);
+      int itemIndex = modelView.promptForItemToBorrow(itemDTOs, scanner) - 1;
+
+      if (itemIndex < 0 || itemIndex >= ownedItems.size()) {
+          modelView.displayErrorMessage("Invalid item selection.");
+          return;
+      }
+
+      Item selectedItem = ownedItems.get(itemIndex);
+
+      // Prompt for updated fields
+      String[] updates = promptUserForUpdateItem(scanner);
+
+      // Validate and convert item category
+      ItemCategory updatedCategory = null;
+      if (!updates[2].isBlank()) {
+          try {
+              updatedCategory = ItemCategory.valueOf(updates[2].toUpperCase());
+          } catch (IllegalArgumentException e) {
+              modelView.displayErrorMessage("Invalid category.");
+              return;
+          }
+      }
+
+      // Call the method to update the item
+      updateItem(selectedItem, updates[0], updatedCategory, updates[1]);
+      modelView.displayMessage("Item was updated successfully.");
+
+  } catch (MemberNotFoundException e) {
+      modelView.displayErrorMessage("Member not found: " + e.getMessage());
+  } catch (Exception e) {
+      modelView.displayErrorMessage("An unexpected error occurred: " + e.getMessage());
+  }
+}
+
+/**
+* Handles updating an item for admin users.
+* 
+* <p>
+* This method allows an admin to update any item in the system. It first prompts the admin 
+* to select an item from the list of all items, and then asks for the new details 
+* (name, category, description). If left blank, the field is not updated.
+* </p>
+* 
+* @param scanner The {@link Scanner} object to capture user input.
+*/
+public void handleUpdateItem(Scanner scanner) {
+  try {
+      // Retrieve all items and prompt the admin to select one for updating
+      ArrayList<Item> allItems = getAllItems();
+      ArrayList<ItemDTO> itemDTOs = convertItemsToDTOs(allItems);
+      int itemIndex = modelView.promptForItemSelection(itemDTOs, scanner) - 1;
+
+      if (itemIndex < 0 || itemIndex >= allItems.size()) {
+          modelView.displayErrorMessage("Invalid item selection.");
+          return;
+      }
+
+      Item selectedItem = allItems.get(itemIndex);
+
+      // Prompt for updated fields
+      String[] updates = promptUserForUpdateItem(scanner);
+
+      // Validate and convert item category
+      ItemCategory updatedCategory = null;
+      if (!updates[2].isBlank()) {
+          try {
+              updatedCategory = ItemCategory.valueOf(updates[2].toUpperCase());
+          } catch (IllegalArgumentException e) {
+              modelView.displayErrorMessage("Invalid category.");
+              return;
+          }
+      }
+
+      // Call the method to update the item
+      updateItem(selectedItem, updates[0], updatedCategory, updates[1]);
+      modelView.displayMessage("Item was updated successfully.");
+
+  } catch (Exception e) {
+      modelView.displayErrorMessage("An unexpected error occurred: " + e.getMessage());
+  }
+}
 
   /**
    * Handles the request to retrieve and display full information about a member.
@@ -346,6 +477,12 @@ public void handleCreateItem(String memberId, Scanner scanner) {
   }
 
   private void createMember() {
+  }
+
+  private void updateItem(Item item, String name, ItemCategory category, String description) {
+    // Pass the item and the updated attributes to the ItemManager for validation
+    // and updating.
+    itemManager.update(item, name, category, description);
   }
 
   /**
@@ -550,68 +687,22 @@ public void handleCreateItem(String memberId, Scanner scanner) {
   }
 
   /**
-  * Prompts the user to choose an item category.
-  *
-  * @param scanner Scanner for taking input
-  * @return The chosen ItemCategory, or null if the user chooses to exit
-  */
-  private ItemCategory promptUserForItemCategory(Scanner scanner) {
-    ItemCategory itemCategory = ItemCategory.OTHER;
-    boolean keepRunning = true;
+ * Prompts the user for updated item details (name, description, category).
+ * If a field is left blank, it will not update that field.
+ *
+ * @param scanner the {@link Scanner} object to capture user input.
+ * @return an array containing updated details: [name, category, description].
+ */
+private String[] promptUserForUpdateItem(Scanner scanner) {
+  String[] updates = new String[3];
 
-    while (keepRunning) {
-        String categoryMenu =
-            "\nEnter the category of the item by writing the number in the list\n" +
-            "1: Tool\n" +
-            "2: Vehicle\n" +
-            "3: Game\n" +
-            "4: Toy\n" +
-            "5: Sport\n" +
-            "6: Other\n\n" +
-            "Press 0 to exit";
+  updates[0] = modelView.promptForInfo("Enter new name (leave blank to keep current): ", scanner);
+  updates[1] = modelView.promptForInfo("Enter new description (leave blank to keep current): ", scanner);
+  updates[2] = modelView.promptForInfo("Enter new item category (leave blank to keep current): ", scanner);
 
-        int userChoice;
-        try {
-            userChoice = Integer.parseInt(modelView.promptForInfo(categoryMenu, scanner));
-        } catch (NumberFormatException e) {
-            modelView.displayMessage("Invalid input. Please enter a number.\n");
-            continue; // Go back to the beginning of the loop
-        }
+  return updates;
+}
 
-        switch (userChoice) {
-            case 1:
-                itemCategory = ItemCategory.TOOL;
-                keepRunning = false;
-                break;
-            case 2:
-                itemCategory = ItemCategory.VEHICLE;
-                keepRunning = false;
-                break;
-            case 3:
-                itemCategory = ItemCategory.GAME;
-                keepRunning = false;
-                break;
-            case 4:
-                itemCategory = ItemCategory.TOY;
-                keepRunning = false;
-                break;
-            case 5:
-                itemCategory = ItemCategory.SPORT;
-                keepRunning = false;
-                break;
-            case 6:
-                itemCategory = ItemCategory.OTHER;
-                keepRunning = false;
-                break;
-            case 0:
-                return null; // User chose to exit
-            default:
-                modelView.displayMessage("Invalid choice. Please try again.\n");
-                break;
-        }
-    }
-    return itemCategory;
-  }
 
   /**
    * Processes the deletion of a selected member after user confirmation.
