@@ -62,6 +62,7 @@ public class Controller {
    */
   public void handleCreateMember(Scanner scanner) {
     try {
+      scanner.nextLine();
       String name = modelView.promptForInfo("Enter a name: ", scanner);
       String email = modelView.promptForInfo("Enter an email: ", scanner);
       String phoneNumber = modelView.promptForInfo("Enter a phone number: ", scanner);
@@ -638,12 +639,15 @@ public class Controller {
                 item.getCostPerDay());
 
             // Retrieve the active contract, if any, and set it on the ItemDto.
-            contractManager.getActiveContractOfItem(item).ifPresent(contract -> {
+            contractManager.getActiveContractOfItem(item).ifPresentOrElse(contract -> {
               ContractDto contractDto = new ContractDto(
                   contract.getBorrower().getName(),
                   contract.getStartDay(),
                   contract.getEndDay());
               itemDto.setActiveContract(contractDto);
+            }, () -> {
+              // Handle the case when there is no active contract.
+              itemDto.setActiveContract(null);
             });
 
             // Add the item to the VerboseInfoDto.
@@ -654,6 +658,7 @@ public class Controller {
         })
         .collect(Collectors.toCollection(ArrayList::new));
   }
+
 
   /**
    * Retrieves all members from the {@link MemberManager}.
