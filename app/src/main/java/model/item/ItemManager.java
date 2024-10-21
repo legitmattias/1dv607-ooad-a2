@@ -46,7 +46,6 @@ public class ItemManager implements TimeObserver {
     loadData(database);
   }
 
-
   private void loadData(ItemDataSource database) {
     items = database.loadItems();
   }
@@ -60,7 +59,7 @@ public class ItemManager implements TimeObserver {
    * @param costPerDay  the cost per day to borrow the item.
    * @param owner       the owner of the item.
    */
-  public Member addItem(String name, ItemCategory category, String description, int costPerDay, Member owner) {
+  public Member add(String name, ItemCategory category, String description, int costPerDay, Member owner) {
 
     Item newItem = itemFactory.createItem(name, category, description, getCurrentDay(), costPerDay, owner);
 
@@ -74,7 +73,7 @@ public class ItemManager implements TimeObserver {
    *
    * @param updatedItem the {@link Item} object containing updated item details.
    */
-  public void updateItem(Item updatedItem) {
+  public void update(Item updatedItem) {
 
     findItem(updatedItem).ifPresentOrElse(
         itemToUpdate -> updateItemFields(itemToUpdate, updatedItem),
@@ -123,7 +122,7 @@ public class ItemManager implements TimeObserver {
    *
    * @param item the item to delete.
    */
-  public void deleteItem(Item item) {
+  public void delete(Item item) {
     items.remove(item);
   }
 
