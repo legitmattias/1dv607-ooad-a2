@@ -764,6 +764,20 @@ public void handleUpdateItem(Scanner scanner) {
         .collect(Collectors.toCollection(ArrayList::new));
   }
 
+  /**
+   * Converts a list of {@link Item} objects to a list of {@link ItemDTO} objects.
+   * 
+   * <p>
+   * This method iterates over the provided list of {@link Item} objects, and
+   * for each item, creates an {@link ItemDTO} object containing the necessary
+   * fields to represent the item in the view. The resulting {@link ArrayList} of
+   * {@link ItemDTO}s is returned for use in the view or other operations.
+   * </p>
+   * 
+   * @param allItems The list of {@link Item} objects to be converted.
+   * @return An {@link ArrayList} of {@link ItemDTO} objects representing the
+   *         items.
+   */
   private ArrayList<ItemDTO> convertItemsToDTOs(ArrayList<Item> allItems) {
     ArrayList<ItemDTO> itemDTOs = allItems.stream()
         .map(item -> new ItemDTO(
