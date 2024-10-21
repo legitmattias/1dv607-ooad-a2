@@ -147,7 +147,12 @@ public class Controller {
       Member lender = itemToBorrow.getOwner();
 
       // Create the contract
-      contractManager.add(itemToBorrow, borrower, lender, startDay, endDay);
+      ArrayList<Member> membersToUpdate = contractManager.add(itemToBorrow, borrower, lender, startDay, endDay);
+
+      // Update the members with new credits 
+      membersToUpdate.stream()
+        .forEach(member -> memberManager.update(member));
+      
       modelView.displayMessage("Contract was created successfully");
     } catch (Exception e) {
       modelView.displayErrorMessage("An unexpected error occured: " + e.getMessage());
