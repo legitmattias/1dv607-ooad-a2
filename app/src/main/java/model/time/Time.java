@@ -2,6 +2,8 @@ package model.time;
 
 import java.util.ArrayList;
 
+import model.exceptions.InvalidDayException;
+
 public class Time {
   private int day;
   private ArrayList<TimeObserver> timeObservers;
@@ -23,9 +25,13 @@ public class Time {
    * Increments a number of days.
    *
    * @param increment Amount of days to increment with.
+   * @throws InvalidDayException
    */
   public void advanceDay(int increment) {
     day += increment;
+    if (day < 0) {
+      throw new InvalidDayException("Current day can not be less than 0.");
+    }
     notifyObservers();
   }
 
