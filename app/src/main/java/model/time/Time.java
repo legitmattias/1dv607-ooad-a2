@@ -1,13 +1,26 @@
 package model.time;
 
 import java.util.ArrayList;
-
 import model.exceptions.InvalidDayException;
 
+/**
+ * The {@link Time} class manages the progression of time in the system by
+ * keeping track of the current day and notifying all registered 
+ * {@link TimeObserver} instances whenever the day advances.
+ *
+ * <p>
+ * This class provides mechanisms to advance the current day and manage a list
+ * of observers that are notified whenever the day changes.
+ * </p>
+ */
 public class Time {
   private int day;
   private ArrayList<TimeObserver> timeObservers;
 
+  /**
+   * Constructs a new {@link Time} instance with the day initialized to 0 and an
+   * empty list of {@link TimeObserver} objects.
+   */
   public Time() {
     day = 0;
     timeObservers = new ArrayList<TimeObserver>();
@@ -36,7 +49,7 @@ public class Time {
   }
 
   /**
-   * Returns the current day
+   * Returns the current day.
    *
    * @return The current day
    */
@@ -47,7 +60,7 @@ public class Time {
   /**
    * Adds an observer to the list of observers.
    *
-   * @param observer
+   * @param observer The TimeObserver.
    */
   public void addObserver(TimeObserver observer) {
     timeObservers.add(observer);
@@ -56,7 +69,7 @@ public class Time {
   /**
    * Removes an observer from the list of observers.
    *
-   * @param observer
+   * @param observer The TimeObserver.
    */
   public void removeObserver(TimeObserver observer) {
     timeObservers.remove(observer);

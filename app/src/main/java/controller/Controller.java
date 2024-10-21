@@ -141,9 +141,9 @@ public class Controller {
   public void handleCreateContract(String memberId, Scanner scanner) {
     try {
       ArrayList<Item> allItems = getAllItems();
-      ArrayList<ItemDto> ItemDtos = convertItemsToDTOs(allItems);
+      ArrayList<ItemDto> itemDtos = convertItemsToDTOs(allItems);
 
-      int userChoice = modelView.promptForItemToBorrow(ItemDtos, scanner);
+      int userChoice = modelView.promptForItemToBorrow(itemDtos, scanner);
       // If the user chooses 0, break.
       if (userChoice == 0) {
         return;
@@ -193,9 +193,9 @@ public class Controller {
     try {
 
       // Get the borrower
-      ArrayList<MemberDto> MemberDtos = convertMembersToDTOs(getAllMembers());
+      ArrayList<MemberDto> memberDtos = convertMembersToDTOs(getAllMembers());
       modelView.displayMessage("Pick a borrower");
-      int borrowerIndex = promptUserForMemberSelection(MemberDtos, scanner);
+      int borrowerIndex = promptUserForMemberSelection(memberDtos, scanner);
       Member borrower = getAllMembers().get(borrowerIndex);
 
       // Call other handleCreateContract method with extracted borrower id.
@@ -235,14 +235,14 @@ public class Controller {
       // Retrieve all members from the manager.
       ArrayList<Member> allMembers = getAllMembers();
 
-      ArrayList<MemberDto> MemberDtos = convertMembersToDTOs(allMembers);
-      int userChoice = modelView.promptForMemberSelection(MemberDtos, scanner);
+      ArrayList<MemberDto> memberDtos = convertMembersToDTOs(allMembers);
+      int userChoice = modelView.promptForMemberSelection(memberDtos, scanner);
 
       if (userChoice == 0) {
         return;
       }
 
-      MemberDto selectedMember = MemberDtos.get(userChoice - 1); // Convert 1-based index to 0-based.
+      MemberDto selectedMember = memberDtos.get(userChoice - 1); // Convert 1-based index to 0-based.
 
       modelView.presentFullMemberInfo(selectedMember);
 
@@ -324,8 +324,8 @@ public class Controller {
       while (true) {
         try {
           ArrayList<Member> members = getAllMembers();
-          ArrayList<MemberDto> MemberDtos = convertMembersToDTOs(members);
-          int userInput = modelView.promptForMemberSelection(MemberDtos, scanner);
+          ArrayList<MemberDto> memberDtos = convertMembersToDTOs(members);
+          int userInput = modelView.promptForMemberSelection(memberDtos, scanner);
 
           if (userInput > members.size() || userInput < 0) {
             modelView.displayErrorMessage("Invalid selection. Please select a valid member.");
@@ -369,8 +369,8 @@ public class Controller {
 
       // Retrieve the items and prompt the user to select one for updating.
       ArrayList<Item> ownedItems = itemManager.getItemsOfMember(member);
-      ArrayList<ItemDto> ItemDtos = convertItemsToDTOs(ownedItems);
-      int itemIndex = modelView.promptForItemSelection(ItemDtos, scanner) - 1;
+      ArrayList<ItemDto> itemDtos = convertItemsToDTOs(ownedItems);
+      int itemIndex = modelView.promptForItemSelection(itemDtos, scanner) - 1;
 
       if (itemIndex < 0 || itemIndex >= ownedItems.size()) {
         modelView.displayErrorMessage("Invalid item selection.");
@@ -413,8 +413,8 @@ public class Controller {
     try {
       // Retrieve all items and prompt the admin to select one for updating.
       ArrayList<Item> allItems = getAllItems();
-      ArrayList<ItemDto> ItemDtos = convertItemsToDTOs(allItems);
-      int itemIndex = modelView.promptForItemSelection(ItemDtos, scanner) - 1;
+      ArrayList<ItemDto> itemDtos = convertItemsToDTOs(allItems);
+      int itemIndex = modelView.promptForItemSelection(itemDtos, scanner) - 1;
 
       if (itemIndex < 0 || itemIndex >= allItems.size()) {
         modelView.displayErrorMessage("Invalid item selection.");
@@ -446,10 +446,10 @@ public class Controller {
   public void handleSimpleMemberInfo() {
     try {
       // Fetch the list of SimpleInfoDtos by calling the private method.
-      ArrayList<SimpleInfoDto> SimpleInfoDtos = getSimpleMemberInfo();
+      ArrayList<SimpleInfoDto> simpleInfoDtos = getSimpleMemberInfo();
 
       // Pass the DTOs to the view for presentation.
-      modelView.presentSimpleMemberInfo(SimpleInfoDtos);
+      modelView.presentSimpleMemberInfo(simpleInfoDtos);
 
     } catch (Exception e) {
       modelView.displayErrorMessage("An unexpected error occurred: " + e.getMessage());
@@ -464,10 +464,10 @@ public class Controller {
   public void handleVerboseMemberInfo() {
     try {
       // Fetch the list of VerboseInfoDtos by calling the private method.
-      ArrayList<VerboseInfoDto> VerboseInfoDtos = getVerboseMemberInfo();
+      ArrayList<VerboseInfoDto> verboseInfoDtos = getVerboseMemberInfo();
 
       // Pass the DTOs to the view for presentation.
-      modelView.presentVerboseMemberInfo(VerboseInfoDtos);
+      modelView.presentVerboseMemberInfo(verboseInfoDtos);
 
     } catch (Exception e) {
       modelView.displayErrorMessage("An unexpected error occurred: " + e.getMessage());
@@ -533,10 +533,10 @@ public class Controller {
       ArrayList<Member> allMembers = getAllMembers();
 
       // Convert members to MemberDtos.
-      ArrayList<MemberDto> MemberDtos = convertMembersToDTOs(allMembers);
+      ArrayList<MemberDto> memberDtos = convertMembersToDTOs(allMembers);
 
       // Prompt the user for a member selection.
-      int memberIndex = promptUserForMemberSelection(MemberDtos, scanner);
+      int memberIndex = promptUserForMemberSelection(memberDtos, scanner);
 
       if (memberIndex == -1) {
         // User canceled the operation.
@@ -616,7 +616,7 @@ public class Controller {
     return getAllMembers().stream()
         .map(member -> {
           // Create the VerboseInfoDto for the member.
-          VerboseInfoDto VerboseInfoDto = new VerboseInfoDto(
+          VerboseInfoDto verboseInfoDto = new VerboseInfoDto(
               member.getId(),
               member.getName(),
               member.getEmail(),
@@ -629,7 +629,7 @@ public class Controller {
 
           // For each owned item, create an ItemDto and check for an active contract.
           for (Item item : ownedItems) {
-            ItemDto ItemDto = new ItemDto(
+            ItemDto itemDto = new ItemDto(
                 item.getId(),
                 item.getName(),
                 item.getCategory(),
@@ -639,18 +639,18 @@ public class Controller {
 
             // Retrieve the active contract, if any, and set it on the ItemDto.
             contractManager.getActiveContractOfItem(item).ifPresent(contract -> {
-              ContractDto ContractDto = new ContractDto(
+              ContractDto contractDto = new ContractDto(
                   contract.getBorrower().getName(),
                   contract.getStartDay(),
                   contract.getEndDay());
-              ItemDto.setActiveContract(ContractDto);
+              itemDto.setActiveContract(contractDto);
             });
 
             // Add the item to the VerboseInfoDto.
-            VerboseInfoDto.getItems().add(ItemDto);
+            verboseInfoDto.getItems().add(itemDto);
           }
 
-          return VerboseInfoDto;
+          return verboseInfoDto;
         })
         .collect(Collectors.toCollection(ArrayList::new));
   }
@@ -749,7 +749,7 @@ public class Controller {
    *         items.
    */
   private ArrayList<ItemDto> convertItemsToDTOs(ArrayList<Item> allItems) {
-    ArrayList<ItemDto> ItemDtos = allItems.stream()
+    ArrayList<ItemDto> itemDtos = allItems.stream()
         .map(item -> new ItemDto(
             item.getId(),
             item.getName(),
@@ -758,31 +758,31 @@ public class Controller {
             item.getCreationDay(),
             item.getCostPerDay()))
         .collect(Collectors.toCollection(ArrayList::new));
-    return ItemDtos;
+    return itemDtos;
   }
 
   /**
    * Prompts the user to select a member from the provided list of
    * {@link MemberDto}s.
    *
-   * @param MemberDtos the list of {@link MemberDto} objects to display for
+   * @param memberDtos the list of {@link MemberDto} objects to display for
    *                   selection.
    * @param scanner    the {@link Scanner} to capture user input.
    * @return the index of the selected member in the list, or -1 if the selection
    *         is invalid.
    */
-  private int promptUserForMemberSelection(ArrayList<MemberDto> MemberDtos, Scanner scanner) {
+  private int promptUserForMemberSelection(ArrayList<MemberDto> memberDtos, Scanner scanner) {
     int userChoice = -1;
 
     // Loop until a valid choice is made.
-    while (userChoice < 0 || userChoice > MemberDtos.size()) {
+    while (userChoice < 0 || userChoice > memberDtos.size()) {
       try {
-        userChoice = modelView.promptForMemberSelection(MemberDtos, scanner);
+        userChoice = modelView.promptForMemberSelection(memberDtos, scanner);
 
         if (userChoice == 0) {
           // User chose to cancel.
           return -1;
-        } else if (userChoice < 0 || userChoice > MemberDtos.size()) {
+        } else if (userChoice < 0 || userChoice > memberDtos.size()) {
           throw new InputMismatchException("Invalid choice. Please select a valid option.");
         }
 
