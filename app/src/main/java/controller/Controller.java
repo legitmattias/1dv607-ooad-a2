@@ -495,15 +495,18 @@ public class Controller {
     }
   }
 
-  private void createItem() {
-  }
-
-  private void createContract() {
-  }
-
-  private void createMember() {
-  }
-
+  /**
+   * Updates the details of the specified {@link Item} with the provided
+   * attributes.
+   * 
+   * @param item        The {@link Item} to be updated.
+   * @param name        The new name for the {@link Item}, or null/empty if not
+   *                    updated.
+   * @param category    The new {@link ItemCategory} for the {@link Item}, or null
+   *                    if not updated.
+   * @param description The new description for the {@link Item}, or null/empty if
+   *                    not updated.
+   */
   private void updateItem(Item item, String name, ItemCategory category, String description) {
     // Pass the item and the updated attributes to the ItemManager for validation
     // and updating.
