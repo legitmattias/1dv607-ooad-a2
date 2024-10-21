@@ -36,14 +36,24 @@ public class Controller {
   public void initialize() {
   }
 
-  public void handleCreateMember() {
+  public void handleCreateMember(Scanner scanner) {
+    try {
+      String name = modelView.promptForInfo("Enter a name: ", scanner);
+      String email = modelView.promptForInfo("Enter an email: ", scanner);
+      String phoneNumber = modelView.promptForInfo("Enter a phone number: ", scanner);
+  
+      memberManager.add(name, email, phoneNumber);
+      modelView.displayMessage("\nMember was successfully created.");
+    } catch (Exception e) {
+      modelView.displayErrorMessage("An unexpected error occured: " + e.getMessage());
+    }
   }
 
   /**
    * Creates an item for the current member.
    *
-   * @param memberId
-   * @param scanner
+   * @param memberId The ID of the current member
+   * @param scanner Scanner for taking input
    */
   public void handleCreateItem(String memberId, Scanner scanner) {
     try {
@@ -108,9 +118,7 @@ public class Controller {
           modelView.promptForInfo("Enter the daily cost of the item:\n", scanner)
         );
 
-      itemManager.addItem(itemName, itemCategory, itemDescription, costPerDay, currentMember);
-
-
+      itemManager.add(itemName, itemCategory, itemDescription, costPerDay, currentMember);
     } catch (Exception e) {
       modelView.displayErrorMessage("An unexpected error occured: " + e.getMessage());
     }
