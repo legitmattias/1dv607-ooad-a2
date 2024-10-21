@@ -69,7 +69,7 @@ public class Controller {
           () -> new MemberNotFoundException("Member with id " + memberId + " does not exist."));
 
       String itemName = modelView.promptForInfo("Enter the name of the item", scanner);
-      ItemCategory itemCategory = promptForItemCategory(scanner);
+      ItemCategory itemCategory = promptUserForItemCategory(scanner);
       if (itemCategory == null) {
         modelView.displayMessage("Exiting item creation...");
         return; // Exit if the user chose to exit
@@ -666,7 +666,7 @@ public class Controller {
    * @param scanner Scanner for taking input
    * @return The chosen ItemCategory, or null if the user chooses to exit
    */
-  private ItemCategory promptForItemCategory(Scanner scanner) {
+  private ItemCategory promptUserForItemCategory(Scanner scanner) {
     ItemCategory itemCategory = ItemCategory.OTHER;
     boolean keepRunning = true;
 
