@@ -2,11 +2,11 @@ package view;
 
 import java.util.ArrayList;
 import java.util.Scanner;
-import model.dto.ContractDTO;
-import model.dto.ItemDTO;
-import model.dto.MemberDTO;
-import model.dto.SimpleInfoDTO;
-import model.dto.VerboseInfoDTO;
+import model.dto.ContractDto;
+import model.dto.ItemDto;
+import model.dto.MemberDto;
+import model.dto.SimpleInfoDto;
+import model.dto.VerboseInfoDto;
 
 /**
  * Represents a ModelView.
@@ -28,11 +28,11 @@ public class ModelView {
   }
 
   /**
-   * Presents the properties of a MemberDTO object to the user.
+   * Presents the properties of a MemberDto object to the user.
    *
-   * @param info The MemberDTO Info object.
+   * @param info The MemberDto Info object.
    */
-  public void presentFullMemberInfo(MemberDTO info) {
+  public void presentFullMemberInfo(MemberDto info) {
     System.out.println("ID: " + info.getId());
     System.out.println("Name: " + info.getName());
     System.out.println("Email" + info.getEmail());
@@ -44,11 +44,11 @@ public class ModelView {
   /**
    * Formats and presents simple member information to the user.
    *
-   * @param simpleInfoList An array of SimpleInfoDTO.
+   * @param simpleInfoList An array of SimpleInfoDto.
    */
-  public void presentSimpleMemberInfo(ArrayList<SimpleInfoDTO> simpleInfoList) {
+  public void presentSimpleMemberInfo(ArrayList<SimpleInfoDto> simpleInfoList) {
     int counter = 1;
-    for (SimpleInfoDTO info : simpleInfoList) {
+    for (SimpleInfoDto info : simpleInfoList) {
       System.out.println(counter);
       System.out.println("    Name: " + info.getName());
       System.out.println("    Email: " + info.getEmail());
@@ -62,11 +62,11 @@ public class ModelView {
   /**
    * Formats and presents verbose member information to the user.
    *
-   * @param verboseInfoList The list of VerboseInfoDTOs.
+   * @param verboseInfoList The list of VerboseInfoDtos.
    */
-  public void presentVerboseMemberInfo(ArrayList<VerboseInfoDTO> verboseInfoList) {
+  public void presentVerboseMemberInfo(ArrayList<VerboseInfoDto> verboseInfoList) {
     int counter = 1;
-    for (VerboseInfoDTO info : verboseInfoList) {
+    for (VerboseInfoDto info : verboseInfoList) {
       System.out.println(counter);
       System.out.println("  Name: " + info.getName());
       System.out.println("  Email: " + info.getEmail());
@@ -80,21 +80,21 @@ public class ModelView {
   }
 
   /**
- * Displays detailed information for each item in the provided list of {@link ItemDTO} objects.
+ * Displays detailed information for each item in the provided list of {@link ItemDto} objects.
  * 
  * <p>This method iterates through the list of items and prints the name, category,
  * and description of each item. It also displays information about the item's
  * current active contract, including the borrower's name, start day, and end day.</p>
  * 
- * @param items the list of {@link ItemDTO} objects to be displayed in verbose format.
+ * @param items the list of {@link ItemDto} objects to be displayed in verbose format.
  */
-  private void listItemsInVerbose(ArrayList<ItemDTO> items) {
-    for (ItemDTO item : items) {
+  private void listItemsInVerbose(ArrayList<ItemDto> items) {
+    for (ItemDto item : items) {
       System.out.println("    Item name: " + item.getName());
       System.out.println("    Item category: " + item.getCategory());
       System.out.println("    Description: " + item.getDescription());
 
-      ContractDTO contract = item.getActiveContract();
+      ContractDto contract = item.getActiveContract();
       System.out.println("    Current contract:");
       System.out.println("        Borrower name: " + contract.getBorrowerName());
       System.out.println("        Start day: " + contract.getStartDay());
@@ -108,9 +108,9 @@ public class ModelView {
    * @param members A list of members.
    * @returns An integer representing the chosen member.
    */
-  public int promptForMemberSelection(ArrayList<MemberDTO> members, Scanner scanner) {
+  public int promptForMemberSelection(ArrayList<MemberDto> members, Scanner scanner) {
     int counter = 1;
-    for (MemberDTO member : members) {
+    for (MemberDto member : members) {
       System.out.println(counter + ":");
       System.out.println("  Name: " + member.getName());
       System.out.println("  Email: " + member.getEmail());
@@ -126,13 +126,13 @@ public class ModelView {
    * Returns an integer representing the chosen item index.
    * List starts counting at 1.
    *
-   * @param items   An ArrayList of ItemDTO's
+   * @param items   An ArrayList of ItemDto's
    * @param scanner A scanner used for input.
    * @return
    */
-  public int promptForItemSelection(ArrayList<ItemDTO> items, Scanner scanner) {
+  public int promptForItemSelection(ArrayList<ItemDto> items, Scanner scanner) {
     int counter = 1;
-    for (ItemDTO item : items) {
+    for (ItemDto item : items) {
       System.out.println(counter + ":");
       System.out.println("  Name: " + item.getName());
       System.out.println("  Category: " + item.getCategory());
@@ -160,14 +160,14 @@ public class ModelView {
   /**
    * Prompts the user with a question about what member that should be deleted.
    *
-   * @param members - The list of MemberDTOs.
+   * @param members - The list of MemberDtos.
    * @return An integer representing the index of the member to be deleted.
    */
-  public int promptForMemberDeletion(ArrayList<MemberDTO> members, Scanner scanner) {
+  public int promptForMemberDeletion(ArrayList<MemberDto> members, Scanner scanner) {
     System.out.println("What member would you like to delete?");
     int counter = 1;
 
-    for (MemberDTO member : members) {
+    for (MemberDto member : members) {
       System.out.println(counter + ":");
       System.out.println("    Name: " + member.getName());
       System.out.println("    Email: " + member.getEmail());
@@ -193,13 +193,13 @@ public class ModelView {
    * Prompts a question to the user about what item the user owuld like to borrow.
    * Displays a list of all items.
    *
-   * @param items A list of ItemDTO's
+   * @param items A list of ItemDto's
    * @return An integer representing the index of the item to borrow.
    */
-  public int promptForItemToBorrow(ArrayList<ItemDTO> items, Scanner scanner) {
+  public int promptForItemToBorrow(ArrayList<ItemDto> items, Scanner scanner) {
     System.out.println("What item would you like to borrow?");
     int counter = 1;
-    for (ItemDTO item : items) {
+    for (ItemDto item : items) {
       System.out.println(counter + ": ");
       System.out.println("    Name: " + item.getName());
       System.out.println("    Description: " + item.getDescription());

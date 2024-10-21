@@ -1,21 +1,31 @@
 package controller;
 
 import java.util.ArrayList;
-import java.util.stream.Collectors;
 import java.util.InputMismatchException;
 import java.util.Scanner;
-
+import java.util.stream.Collectors;
+import model.exceptions.MemberNotFoundException;
+import model.dto.ContractDto;
+import model.dto.ItemDto;
+import model.dto.MemberDto;
+import model.dto.SimpleInfoDto;
+import model.dto.VerboseInfoDto;
 import model.contract.ContractManager;
-import model.item.ItemManager;
 import model.item.Item;
 import model.item.ItemCategory;
-import model.member.MemberManager;
+import model.item.ItemManager;
 import model.member.Member;
+import model.member.MemberManager;
 import model.time.Time;
-import model.dto.*;
-import model.exceptions.*;
 import view.ModelView;
 
+/**
+ * The {@link Controller} class is responsible for handling the coordination between the view and the model.
+ * 
+ * <p>This class interacts with various managers ({@link ContractManager}, {@link ItemManager}, and {@link MemberManager})
+ * to process requests from the view and return appropriate data. The {@link Time} class is also included for time-related
+ * functionalities.</p>
+ */
 public class Controller {
   Time time;
   ContractManager contractManager;
@@ -23,6 +33,19 @@ public class Controller {
   MemberManager memberManager;
   ModelView modelView;
 
+  /**
+   * Constructs a new {@link Controller} instance with the specified view, managers, and time.
+   * 
+   * <p>This constructor initializes the controller with the provided {@link ModelView}, {@link ContractManager},
+   * {@link ItemManager}, {@link MemberManager}, and {@link Time} instances, allowing the controller to handle
+   * business logic, data manipulation, and communication between the view and model.</p>
+   *
+   * @param modelView the {@link ModelView} instance to interact with the user interface.
+   * @param contractManager the {@link ContractManager} responsible for managing contract-related operations.
+   * @param itemManager the {@link ItemManager} responsible for managing item-related operations.
+   * @param memberManager the {@link MemberManager} responsible for managing member-related operations.
+   * @param time the {@link Time} instance for handling time-related operations.
+   */
   public Controller(ModelView modelView, ContractManager contractManager,
       ItemManager itemManager, MemberManager memberManager, Time time) {
     this.time = time;
@@ -98,9 +121,9 @@ public class Controller {
    */
   public void handleCreateItem(Scanner scanner) {
     try {
-      ArrayList<MemberDTO> memberDTOs = convertMembersToDTOs(getAllMembers());
+      ArrayList<MemberDto> MemberDtos = convertMembersToDTOs(getAllMembers());
       modelView.displayMessage("Pick an owner of the item:\n");
-      int ownerIndex = promptUserForMemberSelection(memberDTOs, scanner);
+      int ownerIndex = promptUserForMemberSelection(MemberDtos, scanner);
       Member owner = getAllMembers().get(ownerIndex);
 
       handleCreateItem(owner.getId(), scanner);
@@ -118,9 +141,9 @@ public class Controller {
   public void handleCreateContract(String memberId, Scanner scanner) {
     try {
       ArrayList<Item> allItems = getAllItems();
-      ArrayList<ItemDTO> itemDTOs = convertItemsToDTOs(allItems);
+      ArrayList<ItemDto> ItemDtos = convertItemsToDTOs(allItems);
 
-      int userChoice = modelView.promptForItemToBorrow(itemDTOs, scanner);
+      int userChoice = modelView.promptForItemToBorrow(ItemDtos, scanner);
       // If the user chooses 0, break.
       if (userChoice == 0) {
         return;
@@ -170,17 +193,17 @@ public class Controller {
     try {
 
       // Get the borrower
-      ArrayList<MemberDTO> memberDTOs = convertMembersToDTOs(getAllMembers());
+      ArrayList<MemberDto> MemberDtos = convertMembersToDTOs(getAllMembers());
       modelView.displayMessage("Pick a borrower");
-      int borrowerIndex = promptUserForMemberSelection(memberDTOs, scanner);
+      int borrowerIndex = promptUserForMemberSelection(MemberDtos, scanner);
       Member borrower = getAllMembers().get(borrowerIndex);
 
       // Call other handleCreateContract method with extracted borrower id.
       handleCreateContract(borrower.getId(), scanner);
 
       // // Get the item
-      // ArrayList<ItemDTO> itemDTOs = convertItemsToDTOs(getAllItems());
-      // int itemIndex = modelView.promptForItemToBorrow(itemDTOs, scanner);
+      // ArrayList<ItemDto> ItemDtos = convertItemsToDTOs(getAllItems());
+      // int itemIndex = modelView.promptForItemToBorrow(ItemDtos, scanner);
       // Item chosenItem = getAllItems().get(itemIndex);
 
       // // Get the start and end day
@@ -212,14 +235,14 @@ public class Controller {
       // Retrieve all members from the manager.
       ArrayList<Member> allMembers = getAllMembers();
 
-      ArrayList<MemberDTO> memberDTOs = convertMembersToDTOs(allMembers);
-      int userChoice = modelView.promptForMemberSelection(memberDTOs, scanner);
+      ArrayList<MemberDto> MemberDtos = convertMembersToDTOs(allMembers);
+      int userChoice = modelView.promptForMemberSelection(MemberDtos, scanner);
 
       if (userChoice == 0) {
         return;
       }
 
-      MemberDTO selectedMember = memberDTOs.get(userChoice - 1); // Convert 1-based index to 0-based.
+      MemberDto selectedMember = MemberDtos.get(userChoice - 1); // Convert 1-based index to 0-based.
 
       modelView.presentFullMemberInfo(selectedMember);
 
@@ -301,8 +324,8 @@ public class Controller {
       while (true) {
         try {
           ArrayList<Member> members = getAllMembers();
-          ArrayList<MemberDTO> memberDTOs = convertMembersToDTOs(members);
-          int userInput = modelView.promptForMemberSelection(memberDTOs, scanner);
+          ArrayList<MemberDto> MemberDtos = convertMembersToDTOs(members);
+          int userInput = modelView.promptForMemberSelection(MemberDtos, scanner);
 
           if (userInput > members.size() || userInput < 0) {
             modelView.displayErrorMessage("Invalid selection. Please select a valid member.");
@@ -346,8 +369,8 @@ public class Controller {
 
       // Retrieve the items and prompt the user to select one for updating.
       ArrayList<Item> ownedItems = itemManager.getItemsOfMember(member);
-      ArrayList<ItemDTO> itemDTOs = convertItemsToDTOs(ownedItems);
-      int itemIndex = modelView.promptForItemSelection(itemDTOs, scanner) - 1;
+      ArrayList<ItemDto> ItemDtos = convertItemsToDTOs(ownedItems);
+      int itemIndex = modelView.promptForItemSelection(ItemDtos, scanner) - 1;
 
       if (itemIndex < 0 || itemIndex >= ownedItems.size()) {
         modelView.displayErrorMessage("Invalid item selection.");
@@ -390,8 +413,8 @@ public class Controller {
     try {
       // Retrieve all items and prompt the admin to select one for updating.
       ArrayList<Item> allItems = getAllItems();
-      ArrayList<ItemDTO> itemDTOs = convertItemsToDTOs(allItems);
-      int itemIndex = modelView.promptForItemSelection(itemDTOs, scanner) - 1;
+      ArrayList<ItemDto> ItemDtos = convertItemsToDTOs(allItems);
+      int itemIndex = modelView.promptForItemSelection(ItemDtos, scanner) - 1;
 
       if (itemIndex < 0 || itemIndex >= allItems.size()) {
         modelView.displayErrorMessage("Invalid item selection.");
@@ -422,11 +445,11 @@ public class Controller {
    */
   public void handleSimpleMemberInfo() {
     try {
-      // Fetch the list of SimpleInfoDTOs by calling the private method.
-      ArrayList<SimpleInfoDTO> simpleInfoDTOs = getSimpleMemberInfo();
+      // Fetch the list of SimpleInfoDtos by calling the private method.
+      ArrayList<SimpleInfoDto> SimpleInfoDtos = getSimpleMemberInfo();
 
       // Pass the DTOs to the view for presentation.
-      modelView.presentSimpleMemberInfo(simpleInfoDTOs);
+      modelView.presentSimpleMemberInfo(SimpleInfoDtos);
 
     } catch (Exception e) {
       modelView.displayErrorMessage("An unexpected error occurred: " + e.getMessage());
@@ -440,11 +463,11 @@ public class Controller {
    */
   public void handleVerboseMemberInfo() {
     try {
-      // Fetch the list of VerboseInfoDTOs by calling the private method.
-      ArrayList<VerboseInfoDTO> verboseInfoDTOs = getVerboseMemberInfo();
+      // Fetch the list of VerboseInfoDtos by calling the private method.
+      ArrayList<VerboseInfoDto> VerboseInfoDtos = getVerboseMemberInfo();
 
       // Pass the DTOs to the view for presentation.
-      modelView.presentVerboseMemberInfo(verboseInfoDTOs);
+      modelView.presentVerboseMemberInfo(VerboseInfoDtos);
 
     } catch (Exception e) {
       modelView.displayErrorMessage("An unexpected error occurred: " + e.getMessage());
@@ -509,11 +532,11 @@ public class Controller {
       // Retrieve all members from the manager.
       ArrayList<Member> allMembers = getAllMembers();
 
-      // Convert members to MemberDTOs.
-      ArrayList<MemberDTO> memberDTOs = convertMembersToDTOs(allMembers);
+      // Convert members to MemberDtos.
+      ArrayList<MemberDto> MemberDtos = convertMembersToDTOs(allMembers);
 
       // Prompt the user for a member selection.
-      int memberIndex = promptUserForMemberSelection(memberDTOs, scanner);
+      int memberIndex = promptUserForMemberSelection(MemberDtos, scanner);
 
       if (memberIndex == -1) {
         // User canceled the operation.
@@ -560,16 +583,16 @@ public class Controller {
 
   /**
    * Retrieves the simple information of all members and returns an ArrayList of
-   * SimpleInfoDTOs.
+   * SimpleInfoDtos.
    *
-   * @return an ArrayList of SimpleInfoDTO objects containing the basic member
+   * @return an ArrayList of SimpleInfoDto objects containing the basic member
    *         information.
    */
-  private ArrayList<SimpleInfoDTO> getSimpleMemberInfo() {
+  private ArrayList<SimpleInfoDto> getSimpleMemberInfo() {
 
-    // Retrieve all members and convert to SimpleInfoDTOs.
+    // Retrieve all members and convert to SimpleInfoDtos.
     return getAllMembers().stream()
-        .map(member -> new SimpleInfoDTO(
+        .map(member -> new SimpleInfoDto(
             member.getId(),
             member.getName(),
             member.getEmail(),
@@ -582,18 +605,18 @@ public class Controller {
   /**
    * Retrieves the verbose information of all members, including owned items and
    * active contracts.
-   * Returns an ArrayList of VerboseInfoDTO objects.
+   * Returns an ArrayList of VerboseInfoDto objects.
    *
-   * @return an ArrayList of VerboseInfoDTO objects containing detailed member
+   * @return an ArrayList of VerboseInfoDto objects containing detailed member
    *         information.
    */
-  private ArrayList<VerboseInfoDTO> getVerboseMemberInfo() {
+  private ArrayList<VerboseInfoDto> getVerboseMemberInfo() {
 
-    // Retrieve all members and convert to VerboseInfoDTOs.
+    // Retrieve all members and convert to VerboseInfoDtos.
     return getAllMembers().stream()
         .map(member -> {
-          // Create the VerboseInfoDTO for the member.
-          VerboseInfoDTO verboseInfoDTO = new VerboseInfoDTO(
+          // Create the VerboseInfoDto for the member.
+          VerboseInfoDto VerboseInfoDto = new VerboseInfoDto(
               member.getId(),
               member.getName(),
               member.getEmail(),
@@ -604,9 +627,9 @@ public class Controller {
           // Retrieve the member's owned items.
           ArrayList<Item> ownedItems = itemManager.getItemsOfMember(member);
 
-          // For each owned item, create an ItemDTO and check for an active contract.
+          // For each owned item, create an ItemDto and check for an active contract.
           for (Item item : ownedItems) {
-            ItemDTO itemDTO = new ItemDTO(
+            ItemDto ItemDto = new ItemDto(
                 item.getId(),
                 item.getName(),
                 item.getCategory(),
@@ -614,20 +637,20 @@ public class Controller {
                 item.getCreationDay(),
                 item.getCostPerDay());
 
-            // Retrieve the active contract, if any, and set it on the ItemDTO.
+            // Retrieve the active contract, if any, and set it on the ItemDto.
             contractManager.getActiveContractOfItem(item).ifPresent(contract -> {
-              ContractDTO contractDTO = new ContractDTO(
+              ContractDto ContractDto = new ContractDto(
                   contract.getBorrower().getName(),
                   contract.getStartDay(),
                   contract.getEndDay());
-              itemDTO.setActiveContract(contractDTO);
+              ItemDto.setActiveContract(ContractDto);
             });
 
-            // Add the item to the VerboseInfoDTO.
-            verboseInfoDTO.getItems().add(itemDTO);
+            // Add the item to the VerboseInfoDto.
+            VerboseInfoDto.getItems().add(ItemDto);
           }
 
-          return verboseInfoDTO;
+          return VerboseInfoDto;
         })
         .collect(Collectors.toCollection(ArrayList::new));
   }
@@ -693,15 +716,15 @@ public class Controller {
   }
 
   /**
-   * Converts a list of {@link Member} objects to a list of {@link MemberDTO}
+   * Converts a list of {@link Member} objects to a list of {@link MemberDto}
    * objects.
    *
    * @param allMembers the list of {@link Member} objects to be converted.
-   * @return an {@link ArrayList} of {@link MemberDTO} objects.
+   * @return an {@link ArrayList} of {@link MemberDto} objects.
    */
-  private ArrayList<MemberDTO> convertMembersToDTOs(ArrayList<Member> allMembers) {
+  private ArrayList<MemberDto> convertMembersToDTOs(ArrayList<Member> allMembers) {
     return allMembers.stream()
-        .map(member -> new MemberDTO(
+        .map(member -> new MemberDto(
             member.getId(),
             member.getName(),
             member.getEmail(),
@@ -712,22 +735,22 @@ public class Controller {
   }
 
   /**
-   * Converts a list of {@link Item} objects to a list of {@link ItemDTO} objects.
+   * Converts a list of {@link Item} objects to a list of {@link ItemDto} objects.
    * 
    * <p>
    * This method iterates over the provided list of {@link Item} objects, and
-   * for each item, creates an {@link ItemDTO} object containing the necessary
+   * for each item, creates an {@link ItemDto} object containing the necessary
    * fields to represent the item in the view. The resulting {@link ArrayList} of
-   * {@link ItemDTO}s is returned for use in the view or other operations.
+   * {@link ItemDto}s is returned for use in the view or other operations.
    * </p>
    * 
    * @param allItems The list of {@link Item} objects to be converted.
-   * @return An {@link ArrayList} of {@link ItemDTO} objects representing the
+   * @return An {@link ArrayList} of {@link ItemDto} objects representing the
    *         items.
    */
-  private ArrayList<ItemDTO> convertItemsToDTOs(ArrayList<Item> allItems) {
-    ArrayList<ItemDTO> itemDTOs = allItems.stream()
-        .map(item -> new ItemDTO(
+  private ArrayList<ItemDto> convertItemsToDTOs(ArrayList<Item> allItems) {
+    ArrayList<ItemDto> ItemDtos = allItems.stream()
+        .map(item -> new ItemDto(
             item.getId(),
             item.getName(),
             item.getCategory(),
@@ -735,31 +758,31 @@ public class Controller {
             item.getCreationDay(),
             item.getCostPerDay()))
         .collect(Collectors.toCollection(ArrayList::new));
-    return itemDTOs;
+    return ItemDtos;
   }
 
   /**
    * Prompts the user to select a member from the provided list of
-   * {@link MemberDTO}s.
+   * {@link MemberDto}s.
    *
-   * @param memberDTOs the list of {@link MemberDTO} objects to display for
+   * @param MemberDtos the list of {@link MemberDto} objects to display for
    *                   selection.
    * @param scanner    the {@link Scanner} to capture user input.
    * @return the index of the selected member in the list, or -1 if the selection
    *         is invalid.
    */
-  private int promptUserForMemberSelection(ArrayList<MemberDTO> memberDTOs, Scanner scanner) {
+  private int promptUserForMemberSelection(ArrayList<MemberDto> MemberDtos, Scanner scanner) {
     int userChoice = -1;
 
     // Loop until a valid choice is made.
-    while (userChoice < 0 || userChoice > memberDTOs.size()) {
+    while (userChoice < 0 || userChoice > MemberDtos.size()) {
       try {
-        userChoice = modelView.promptForMemberSelection(memberDTOs, scanner);
+        userChoice = modelView.promptForMemberSelection(MemberDtos, scanner);
 
         if (userChoice == 0) {
           // User chose to cancel.
           return -1;
-        } else if (userChoice < 0 || userChoice > memberDTOs.size()) {
+        } else if (userChoice < 0 || userChoice > MemberDtos.size()) {
           throw new InputMismatchException("Invalid choice. Please select a valid option.");
         }
 

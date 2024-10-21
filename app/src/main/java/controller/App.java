@@ -1,5 +1,6 @@
 package controller;
 
+import java.util.Scanner;
 import model.contract.ContractManager;
 import model.database.MockDatabase;
 import model.item.ItemManager;
@@ -9,15 +10,13 @@ import view.ModelView;
 import view.RoleSelectionView;
 import view.UserView;
 
-import java.util.Scanner;
-
 /**
  * Responsible for staring the application.
  */
 public class App {
   /**
    * Application starting point.
-   * 
+   *
    * @param args command line arguments.
    */
   public static void main(String[] args) {

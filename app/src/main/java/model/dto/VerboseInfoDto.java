@@ -2,17 +2,17 @@ package model.dto;
 
 import java.util.ArrayList;
 
-public class VerboseInfoDTO {
+public class VerboseInfoDto {
   private String id;
   private String name;
   private String email;
   private String phonenumber;
   private int credits;
   private int creationDay;
-  private ArrayList<ItemDTO> items;
+  private ArrayList<ItemDto> items;
 
   /**
-   * Constructor to create a new {@link VerboseInfoDTO} instance.
+   * Constructor to create a new {@link VerboseInfoDto} instance.
    *
    * @param id          the unique identifier for the member.
    * @param name        the name of the member.
@@ -21,7 +21,7 @@ public class VerboseInfoDTO {
    * @param credits     the current credits of the member.
    * @param creationDay the day the member was created.
    */
-  public VerboseInfoDTO(String id, String name, String email, String phonenumber, int credits, int creationDay) {
+  public VerboseInfoDto(String id, String name, String email, String phonenumber, int credits, int creationDay) {
     this.id = id;
     this.name = name;
     this.email = email;
@@ -56,13 +56,13 @@ public class VerboseInfoDTO {
     return creationDay;
   }
 
-  public ArrayList<ItemDTO> getItems() {
+  public ArrayList<ItemDto> getItems() {
     return items;
   }
 
   // Add an item to the member's list.
-  public void addItem(ItemDTO itemDTO) {
-    items.add(itemDTO);
+  public void addItem(ItemDto ItemDto) {
+    items.add(ItemDto);
   }
 
   /**
@@ -74,7 +74,7 @@ public class VerboseInfoDTO {
    */
   @Override
   public String toString() {
-    return "VerboseInfoDTO{" +
+    return "VerboseInfoDto{" +
         "id='" + id + '\'' +
         ", name='" + name + '\'' +
         ", email='" + email + '\'' +

@@ -8,7 +8,7 @@ package model.dto;
  * name, email, and number of owned items.
  * </p>
  */
-public class SimpleInfoDTO {
+public class SimpleInfoDto {
   private String id;
   private String name;
   private String email;
@@ -16,13 +16,13 @@ public class SimpleInfoDTO {
   private int numberOfItems;
 
   /**
-   * Default constructor for creating a blank SimpleInfoDTO.
+   * Default constructor for creating a blank SimpleInfoDto.
    */
-  public SimpleInfoDTO() {
+  public SimpleInfoDto() {
   }
 
   /**
-   * Constructor for creating a SimpleInfoDTO with all fields.
+   * Constructor for creating a SimpleInfoDto with all fields.
    * 
    * @param id            the member's unique ID.
    * @param name          the member's name.
@@ -30,7 +30,7 @@ public class SimpleInfoDTO {
    * @param credits       the member's credits.
    * @param numberOfItems the number of items the member owns.
    */
-  public SimpleInfoDTO(String id, String name, String email, int credits, int numberOfItems) {
+  public SimpleInfoDto(String id, String name, String email, int credits, int numberOfItems) {
     this.id = id;
     this.name = name;
     this.email = email;
@@ -88,7 +88,7 @@ public class SimpleInfoDTO {
    */
   @Override
   public String toString() {
-    return "SimpleInfoDTO{" +
+    return "SimpleInfoDto{" +
         "id='" + id + '\'' +
         ", name='" + name + '\'' +
         ", email='" + email + '\'' +
