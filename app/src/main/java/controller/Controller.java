@@ -80,10 +80,10 @@ public class Controller {
       }
 
       Member updatedMember = itemManager.add(itemName, itemCategory, itemDescription, costPerDay, currentMember);
-      modelView.displayMessage("Item successfully created!");
-
       // Update member with credit reward
       memberManager.update(updatedMember);
+
+      modelView.displayMessage("Item successfully created!");
     } catch (MemberNotFoundException e) {
       modelView.displayErrorMessage("Member not found: " + e.getMessage());
     } catch (Exception e) {
