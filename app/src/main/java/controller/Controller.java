@@ -127,6 +127,65 @@ public class Controller {
     }
   }
 
+  public void handleCreateItem(Scanner scanner) {
+    try {
+      ArrayList<MemberDTO> memberDTOs = convertMembersToDTOs(getAllMembers());
+      modelView.displayMessage("Pick an owner of the item:\n");
+      int ownerIndex = promptUserForMemberSelection(memberDTOs, scanner);
+      Member owner = getAllMembers().get(ownerIndex);
+  
+      handleCreateItem(owner.getId(), scanner);
+    } catch (Exception e) {
+      modelView.displayErrorMessage("An unexpected error occured: " + e.getMessage());
+    }
+  }
+
+  /**
+   * Handles the request to create a contract. 
+   *
+   * @param memberId - The borrower's id.
+   * @param scanner - The scanner to use for input.
+   */
+  public void handleCreateContract(String memberId, Scanner scanner) {
+    try {
+      ArrayList<Item> allItems = getAllItems();
+
+      ArrayList<ItemDTO> itemDTOs = convertItemsToDTOs(allItems);
+
+      int userChoice = modelView.promptForItemToBorrow(itemDTOs, scanner);
+
+      // If the user chooses 0, break.
+      if (userChoice == 0) {
+        return;
+      }
+
+      // Get the member instance of borrower
+      Member borrower = memberManager
+        .getMemberById(memberId)
+        .orElseThrow(
+          () -> new MemberNotFoundException("Member with id " + memberId + " does not exist."
+        )
+      );
+
+      // Get the chosen item from the array
+      Item itemToBorrow = allItems.get(userChoice - 1);
+
+      int startDay = Integer.parseInt(modelView.promptForInfo("What day would you like to start borrowing the item?", scanner));
+      
+      int endDay = Integer.parseInt(modelView.promptForInfo("What day would you like to stop borrowing the item?", scanner));
+
+      // Get the member instance of lender
+      Member lender = itemToBorrow.getOwner();
+
+
+      // Create the contract
+      contractManager.add(itemToBorrow, borrower, lender, startDay, endDay);
+      modelView.displayMessage("Contract was created successfully");
+    } catch (Exception e) {
+      modelView.displayErrorMessage("An unexpected error occured: " + e.getMessage());
+    }
+  }
+
 /**
  * Handles updating an item for a specific member.
  * 
@@ -262,6 +321,37 @@ public void handleUpdateItem(Scanner scanner) {
   }
 
   /**
+   * Handles the creation from a contract, where the borrower is selected by the user.
+   *
+   * @param scanner the {@link Scanner} to capture user input.
+   */
+  public void handleCreateContract(Scanner scanner) {
+    try {
+      
+      // Get the borrower
+      ArrayList<MemberDTO> memberDTOs = convertMembersToDTOs(getAllMembers());
+      modelView.displayMessage("Pick a borrower");
+      int borrowerIndex = promptUserForMemberSelection(memberDTOs, scanner);
+      Member borrower = getAllMembers().get(borrowerIndex);
+
+      handleCreateContract(borrower.getId(), scanner);
+
+      // // Get the item
+      // ArrayList<ItemDTO> itemDTOs = convertItemsToDTOs(getAllItems());
+      // int itemIndex = modelView.promptForItemToBorrow(itemDTOs, scanner);
+      // Item chosenItem = getAllItems().get(itemIndex);
+
+      // // Get the start and end day
+      // int startDay = Integer.parseInt(modelView.promptForInfo("What is the start day of the contract?\n", scanner));
+      // int endDay = Integer.parseInt(modelView.promptForInfo("What is the end day of the contract?\n", scanner));
+  
+      // contractManager.add(chosenItem, borrower, chosenItem.getOwner(), startDay, endDay); 
+    } catch (Exception e) {
+      modelView.displayErrorMessage("An unexpected error occured: " + e.getMessage());
+    }
+  }
+
+  /**
    * Handles the request to retrieve and display simple information about all
    * members.
    */
@@ -296,7 +386,24 @@ public void handleUpdateItem(Scanner scanner) {
     }
   }
 
-  public void handleAdvanceDay() {
+  /**
+   * Handles the request from the suer to advance day.
+   *
+   * @param scanner the {@link Scanner} to capture user input.
+   */
+  public void handleAdvanceDay(Scanner scanner) {
+    try {
+      int numberOfDays = Integer.parseInt(
+      modelView.promptForInfo(
+        "How many days would you like to advance?\n",
+        scanner
+      )
+    );
+    time.advanceDay(numberOfDays);
+    modelView.displayMessage("Days successfully incremented to " + time.getDay()); 
+    } catch (Exception e) {
+      modelView.displayErrorMessage("An unexpected error occured: " + e.getMessage());
+    }
   }
 
   /**
@@ -529,6 +636,20 @@ public void handleUpdateItem(Scanner scanner) {
             member.getCredits(),
             member.getCreationDay()))
         .collect(Collectors.toCollection(ArrayList::new));
+  }
+
+  private ArrayList<ItemDTO> convertItemsToDTOs(ArrayList<Item> allItems) {
+    ArrayList<ItemDTO> itemDTOs = allItems.stream()
+        .map(item -> new ItemDTO(
+            item.getId(),
+            item.getName(),
+            item.getCategory(),
+            item.getDescription(),
+            item.getCreationDay(),
+            item.getCostPerDay()
+          ))
+        .collect(Collectors.toCollection(ArrayList::new));
+    return itemDTOs;
   }
 
   /**
