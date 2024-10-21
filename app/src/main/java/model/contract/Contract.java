@@ -3,6 +3,22 @@ package model.contract;
 import model.item.Item;
 import model.member.Member;
 
+/**
+ * Represents a contract between two members, where one member borrows an item
+ * from another for a specified period. A contract includes details about the
+ * item being borrowed, the borrower, the lender, the cost of the contract, and
+ * the start and end dates of the contract.
+ *
+ * <p>Each contract has a {@link ContractStatus} to indicate whether it is 
+ * active, archived, or set for the future. The contract tracks the start and 
+ * end days for the rental period, and handles the financial transaction 
+ * between borrower and lender, where credits are transferred based on the 
+ * duration and cost of the contract.</p>
+ *
+ * <p>This class supports cloning to enable copying of contracts when needed. 
+ * Contracts are also time-sensitive, and their status is updated when time 
+ * advances through the {@link ContractManager}.</p>
+ */
 public class Contract {
   private String id;
   private Item item;
@@ -14,9 +30,9 @@ public class Contract {
   private ContractStatus status;
 
   /**
-   * Creates an instance of Contract
+   * Creates an instance of Contract.
    *
-   * @param id -      An unique identifier
+   * @param id        - A unique identifier
    * @param item      - The item the contract should involve
    * @param borrower  - The member that borrows the item
    * @param lender    - The member that lends the item
@@ -39,7 +55,7 @@ public class Contract {
   }
 
   /**
-   * Creates a copy of another Contract instance
+   * Creates a copy of another Contract instance.
    *
    * @param other - The contract to copy.
    */
@@ -56,7 +72,7 @@ public class Contract {
 
   /**
    * Returns the id of the contract.
-   * 
+   *
    * @return The id property
    */
   public String getId() {

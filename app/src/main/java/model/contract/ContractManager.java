@@ -3,18 +3,35 @@ package model.contract;
 import java.util.ArrayList;
 import java.util.Optional;
 import java.util.stream.Collectors;
-
 import model.database.ContractDataSource;
 import model.item.Item;
 import model.member.Member;
 import model.time.TimeObserver;
 import model.utils.IdGenerator;
 
+/**
+ * Manages the lifecycle of {@link Contract} objects, including creating, updating,
+ * and retrieving contracts. The {@link ContractManager} also ensures proper 
+ * validation for contract creation and credit transfer between members.
+ *
+ * <p>This class implements {@link TimeObserver} to monitor changes in time and 
+ * update contract statuses accordingly. It ensures that contracts are created 
+ * with valid start and end dates and manages the transfer of credits between 
+ * borrowers and lenders when a contract is created.</p>
+ */
 public class ContractManager implements TimeObserver {
+
   private ArrayList<Contract> contracts;
   private ContractFactory contractFactory;
   private int currentDay;
 
+  /**
+   * Constructs a new {@link ContractManager} with the specified current day
+   * and contract data source.
+   *
+   * @param currentDay The current day to be set for contract management.
+   * @param database The data source to load existing contracts from.
+   */
   public ContractManager(int currentDay, ContractDataSource database) {
     this.contractFactory = new ContractFactory(new IdGenerator());
     setCurrentDay(currentDay);
@@ -22,10 +39,10 @@ public class ContractManager implements TimeObserver {
   }
 
   /**
-   * Sets current day to a new value.
+   * Sets the current day for contract management.
    *
-   * @param currentDay The new current day value.
-   * @throws IllegalArgumentException If the current day is a negative number.
+   * @param currentDay The current day value.
+   * @throws IllegalArgumentException If the current day is negative.
    */
   private void setCurrentDay(int currentDay) {
     if (currentDay < 0) {
@@ -35,23 +52,25 @@ public class ContractManager implements TimeObserver {
   }
 
   /**
-   * Loads contracts from the data source and adds them to the contracts array.
+   * Loads contracts from the specified data source.
    *
-   * @param source The data source to load contracts from.
+   * @param source The data source from which to load contracts.
    */
   private void loadData(ContractDataSource source) {
     contracts = source.loadContracts();
   }
 
   /**
-   * Creates a contract and adds it to the array of contracts.
-   * After adding, return the members with updated credits.
+   * Creates a new contract, validates the details, and transfers credits 
+   * between borrower and lender.
    *
-   * @param item     - The item the contract should cover
-   * @param borrower - The member that borrows the item
-   * @param lender   - The member that lends the item
-   * @param startDay - The day which the contract starts being active
-   * @param endDay   - The last day the contract is active
+   * @param item     The item covered by the contract.
+   * @param borrower The member borrowing the item.
+   * @param lender   The member lending the item.
+   * @param startDay The contract start day.
+   * @param endDay   The contract end day.
+   * @return A list containing the updated {@link Member} objects for both lender and borrower.
+   * @throws IllegalArgumentException If the contract details are invalid.
    */
   public ArrayList<Member> add(
       Item item,
@@ -79,24 +98,31 @@ public class ContractManager implements TimeObserver {
       transferCredits(borrower, lender, totalCost);
     }
 
-    ArrayList<Member> updatedMembers = new ArrayList<Member>();
+    ArrayList<Member> updatedMembers = new ArrayList<>();
     updatedMembers.add(lender);
     updatedMembers.add(borrower);
     return updatedMembers;
   }
 
+  /**
+   * Calculates the total cost for a contract.
+   *
+   * @param startDay The contract start day.
+   * @param endDay The contract end day.
+   * @param costPerDay The cost per day to borrow the item.
+   * @return The total cost of the contract.
+   */
   private int calculateTotalCost(int startDay, int endDay, int costPerDay) {
-    int totalDays = endDay - startDay + 1; // Add one to include the first day
+    int totalDays = endDay - startDay + 1;
     return totalDays * costPerDay;
   }
 
   /**
-   * Validates that the borrower has enough credits to borrow item.
+   * Validates that the borrower has enough credits for the contract.
    *
-   * @param credits
-   * @param totalCost
-   * @throws IllegalArgumentException If the borrower does not have enough
-   *                                  credits.
+   * @param credits The borrower's available credits.
+   * @param totalCost The total cost of the contract.
+   * @throws IllegalArgumentException If the borrower has insufficient credits.
    */
   private void validateBorrowerCredits(int credits, int totalCost) {
     if (credits < totalCost) {
@@ -105,47 +131,45 @@ public class ContractManager implements TimeObserver {
   }
 
   /**
-   * Validates that the end day is the same day or after the start day.
+   * Validates the start and end day arguments for the contract.
    *
-   * @param startDay
-   * @param endDay
-   * @throws IllegalArgumentException If the entered days interferes with each
-   *                                  other.
+   * @param startDay The contract start day.
+   * @param endDay The contract end day.
+   * @throws IllegalArgumentException If the date arguments are invalid.
    */
   private void validateDayArguments(int startDay, int endDay) {
     if (startDay > endDay) {
-      throw new IllegalArgumentException("The start day can not be after the end day.");
+      throw new IllegalArgumentException("The start day cannot be after the end day.");
     }
-
     if (startDay < currentDay || endDay < currentDay) {
-      throw new IllegalArgumentException("Start day or end day can not be before the current day.");
+      throw new IllegalArgumentException("Start or end day cannot be before the current day.");
     }
   }
 
   /**
-   * 
-   * @param item
-   * @param startDay
-   * @param endDay
+   * Validates that the item is available for the specified time period.
+   *
+   * @param item The item to check.
+   * @param startDay The contract start day.
+   * @param endDay The contract end day.
+   * @throws IllegalArgumentException If the item is unavailable during the time period.
    */
   private void validateItemAvailability(Item item, int startDay, int endDay) {
-    // Includes all contracts, even the archived contracts
-    getContractsOfItem(item).stream()
-        .forEach(contract -> {
-          if (startDay > contract.getStartDay() || startDay < contract.getEndDay()) {
-            throw new IllegalArgumentException("The item is occupied during this time period.");
-          } else if (endDay > contract.getStartDay() || endDay < contract.getEndDay()) {
-            throw new IllegalArgumentException("The item is occupied during this time period.");
-          }
-        });
+    getContractsOfItem(item).forEach(contract -> {
+      if (startDay > contract.getStartDay() || startDay < contract.getEndDay()) {
+        throw new IllegalArgumentException("The item is occupied during this time period.");
+      } else if (endDay > contract.getStartDay() || endDay < contract.getEndDay()) {
+        throw new IllegalArgumentException("The item is occupied during this time period.");
+      }
+    });
   }
 
   /**
-   * Transfers the total amount of credits from the borrower to the lender.
+   * Transfers credits between the borrower and lender.
    *
-   * @param borrower
-   * @param lender
-   * @param totalCost
+   * @param borrower The borrower transferring credits.
+   * @param lender The lender receiving credits.
+   * @param totalCost The total amount of credits transferred.
    */
   private void transferCredits(Member borrower, Member lender, int totalCost) {
     int borrowerCurrentCredits = borrower.getCredits();
@@ -156,10 +180,10 @@ public class ContractManager implements TimeObserver {
   }
 
   /**
-   * Returns all contracts of an item.
+   * Retrieves all contracts associated with a specific item.
    *
-   * @param item The item involved in the returned contracts
-   * @return An ArrayList containing all contracts of the item.
+   * @param item The item to search for contracts.
+   * @return A list of contracts for the specified item.
    */
   private ArrayList<Contract> getContractsOfItem(Item item) {
     return contracts.stream()
@@ -168,23 +192,23 @@ public class ContractManager implements TimeObserver {
   }
 
   /**
-   * Returns a contract with an id property matching the argument
+   * Retrieves a contract by its ID.
    *
-   * @param id
-   * @return The contract with the passed id
+   * @param id The ID of the contract to retrieve.
+   * @return An {@link Optional} containing the contract if found, or empty if not found.
    */
   public Optional<Contract> getContractById(String id) {
     return contracts.stream()
         .filter(contract -> id.equals(contract.getId()))
         .findFirst()
-        .map(contract -> new Contract(contract));
+        .map(Contract::new);
   }
 
   /**
-   * Returns the active contract of the item
+   * Retrieves the active contract for an item.
    *
-   * @param item
-   * @return The active contract of the item
+   * @param item The item to search for active contracts.
+   * @return An {@link Optional} containing the active contract if found, or empty if not found.
    */
   public Optional<Contract> getActiveContractOfItem(Item item) {
     return contracts.stream()
@@ -193,10 +217,10 @@ public class ContractManager implements TimeObserver {
   }
 
   /**
-   * Returns an ArrayList containing the archived contracts
+   * Retrieves archived contracts for an item.
    *
-   * @param item
-   * @return The archived contracts of the item
+   * @param item The item to search for archived contracts.
+   * @return A list of archived contracts for the specified item.
    */
   public ArrayList<Contract> getArchivedContractsOfItem(Item item) {
     return contracts.stream()
@@ -205,10 +229,10 @@ public class ContractManager implements TimeObserver {
   }
 
   /**
-   * Returns an ArrayList containing the future contracts
+   * Retrieves future contracts for an item.
    *
-   * @param item
-   * @return The future contracts of the item
+   * @param item The item to search for future contracts.
+   * @return A list of future contracts for the specified item.
    */
   public ArrayList<Contract> getFutureContractsOfItem(Item item) {
     return contracts.stream()
@@ -217,7 +241,7 @@ public class ContractManager implements TimeObserver {
   }
 
   /**
-   * Updates the status of all contracts
+   * Updates the status of all contracts based on the current day.
    */
   private void updateStatusOfContracts() {
     for (Contract contract : contracts) {
@@ -225,32 +249,33 @@ public class ContractManager implements TimeObserver {
       int endDay = contract.getEndDay();
 
       ContractStatus newStatus = determineContractStatus(startDay, endDay);
-
       contract.setStatus(newStatus);
     }
   }
 
   /**
-   * Returns the status of the contract
+   * Determines the status of a contract based on the current day.
    *
-   * @return The status of the contract
+   * @param startDay The contract start day.
+   * @param endDay The contract end day.
+   * @return The status of the contract based on the current day.
    */
   private ContractStatus determineContractStatus(int startDay, int endDay) {
-    ContractStatus currentStatus;
     if (this.currentDay < startDay) {
-      currentStatus = ContractStatus.FUTURE;
+      return ContractStatus.FUTURE;
     } else if (this.currentDay > endDay) {
-      currentStatus = ContractStatus.ARCHIVED;
+      return ContractStatus.ARCHIVED;
     } else {
-      currentStatus = ContractStatus.ACTIVE;
+      return ContractStatus.ACTIVE;
     }
-
-    return currentStatus;
   }
 
   /**
-   * {@inheritDoc}
+   * Updates contract statuses when the day advances.
+   *
+   * @param day The current day after advancement.
    */
+  @Override
   public void onDayAdvance(int day) {
     setCurrentDay(day);
     updateStatusOfContracts();

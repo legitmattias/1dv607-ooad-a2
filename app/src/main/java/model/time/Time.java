@@ -38,7 +38,7 @@ public class Time {
    * Increments a number of days.
    *
    * @param increment Amount of days to increment with.
-   * @throws InvalidDayException
+   * @throws InvalidDayException Thrown if day is not valid.
    */
   public void advanceDay(int increment) {
     day += increment;
