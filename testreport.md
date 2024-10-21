@@ -1,2 +1,23 @@
 # Stuff Lending Test Report
-Document the results of your final system test below. You find instructions on the course homepage.
+
+**Test Report**  
+**Date**: 2024-10-21  
+**Environment**: Ubuntu 24.04.1 LTS, openjdk 17.0.2  
+**Performed by**:  Mattias Ubbesen, Alex Lindström, Alex Söderberg.
+
+| Test case | Result | Note                         |
+|-----------|--------|------------------------------|
+| 5.1       | ok     |                              |
+| 1.1       | ok     |   Number used: 070-12345678  |
+| 1.2       | ok     |   Number used: 070-12345678 and 070-87654321  |
+| 1.3       | ok     |   Number used: 070-12345678  |
+| 2.1       | ok     |      |
+| 2.2       | ok     |      |
+| 2.3       | ok     |      |
+| 3.1       | ok     |      |
+| 3.2       | ok     |      |
+| 3.3       | ok     |      |
+| 3.4       | ok     |      |
+| 3.5       | ok     |      |
+| 3.6       | ok     |      |
+| 4.1       | ok     |      |
