@@ -91,6 +91,11 @@ public class Controller {
     }
   }
 
+  /**
+   * Handles the request to create new item.
+   *
+   * @param scanner The {@link Scanner} object to capture user input.
+   */
   public void handleCreateItem(Scanner scanner) {
     try {
       ArrayList<MemberDTO> memberDTOs = convertMembersToDTOs(getAllMembers());
