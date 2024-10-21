@@ -268,6 +268,7 @@ public class Controller {
       int borrowerIndex = promptUserForMemberSelection(memberDTOs, scanner);
       Member borrower = getAllMembers().get(borrowerIndex);
 
+      // Call other handleCreateContract method with extracted borrower id.
       handleCreateContract(borrower.getId(), scanner);
 
       // // Get the item
