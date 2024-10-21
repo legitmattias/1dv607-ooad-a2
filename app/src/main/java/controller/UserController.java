@@ -5,23 +5,51 @@ import java.util.Scanner;
 import view.RoleSelectionView;
 import view.UserView;
 
+/**
+ * The {@code UserController} class manages the user interface and interactions
+ * for both admin and member roles. It handles the selection of user roles,
+ * displays the corresponding menus, and delegates the execution of commands
+ * based on the user's input.
+ */
 public class UserController {
+
   private RoleSelectionView roleSelectionView;
   private Controller controller;
   private UserView userView;
 
+  /**
+   * Constructs a {@code UserController} with the specified views and controller.
+   *
+   * @param controller        The main {@link Controller} for handling system
+   *                          logic.
+   * @param userView          The {@link UserView} for displaying user messages.
+   * @param roleSelectionView The {@link RoleSelectionView} for selecting user
+   *                          roles.
+   */
   public UserController(Controller controller, UserView userView, RoleSelectionView roleSelectionView) {
     this.roleSelectionView = roleSelectionView;
     this.controller = controller;
     this.userView = userView;
   }
 
+  /**
+   * Starts the user interface, prompts the user to select a role, and handles
+   * the menu based on the selected role.
+   *
+   * @param scanner  The {@link Scanner} object to capture user input.
+   * @param memberId The ID of the member (if applicable).
+   */
   public void start(Scanner scanner, String memberId) {
     UserRole userRole = roleSelectionMenu(scanner);
-
     handleMenu(scanner, userRole, memberId);
   }
 
+  /**
+   * Displays the role selection menu and captures the user's choice.
+   *
+   * @param scanner The {@link Scanner} object to capture user input.
+   * @return The {@link UserRole} selected by the user.
+   */
   private UserRole roleSelectionMenu(Scanner scanner) {
     String roleSelection = "\nSelect your role:\n"
         + "1. Admin\n"
@@ -32,7 +60,6 @@ public class UserController {
     while (true) {
       try {
         UserRole userSelectedRole = roleSelectionView.promptMenuSelection(scanner, roleSelection);
-
         return userSelectedRole;
       } catch (InputMismatchException e) {
         scanner.nextLine();
@@ -44,6 +71,14 @@ public class UserController {
     }
   }
 
+  /**
+   * Displays the appropriate menu based on the selected {@link UserRole} and
+   * delegates actions to the controller.
+   *
+   * @param scanner  The {@link Scanner} object to capture user input.
+   * @param userRole The selected {@link UserRole}.
+   * @param memberId The ID of the member (for member-specific actions).
+   */
   private void handleMenu(Scanner scanner, UserRole userRole, String memberId) {
     switch (userRole) {
       case ADMIN:
@@ -57,6 +92,11 @@ public class UserController {
     }
   }
 
+  /**
+   * Displays the admin menu and processes admin-specific actions.
+   *
+   * @param scanner The {@link Scanner} object to capture user input.
+   */
   private void handleAdminMenu(Scanner scanner) {
     String adminSelection = "\nAdmin menu:\n"
         + "1. Advance day\n"
@@ -109,12 +149,17 @@ public class UserController {
         }
       } catch (InputMismatchException e) {
         scanner.nextLine();
-
         userView.displayErrorMessage("\nInvalid input.");
       }
     }
   }
 
+  /**
+   * Displays the member menu and processes member-specific actions.
+   *
+   * @param scanner  The {@link Scanner} object to capture user input.
+   * @param memberId The ID of the member for member-specific actions.
+   */
   private void handleMemberMenu(Scanner scanner, String memberId) {
     String memberSelection = "\nMember menu:\n"
         + "1. Delete member\n"
@@ -159,7 +204,6 @@ public class UserController {
         }
       } catch (InputMismatchException e) {
         scanner.nextLine();
-
         userView.displayErrorMessage("\nInvalid input.");
       }
     }

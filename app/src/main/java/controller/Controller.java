@@ -4,11 +4,11 @@ import java.util.ArrayList;
 import java.util.InputMismatchException;
 import java.util.Scanner;
 import java.util.stream.Collectors;
+import model.contract.ContractManager;
 import model.dto.ContractDto;
 import model.dto.ItemDto;
 import model.dto.MemberDto;
 import model.dto.SimpleInfoDto;
-import model.contract.ContractManager;
 import model.dto.VerboseInfoDto;
 import model.exceptions.MemberNotFoundException;
 import model.item.Item;
@@ -140,7 +140,7 @@ public class Controller {
    */
   public void handleCreateItem(Scanner scanner) {
     try {
-      ArrayList<MemberDto> memberDtos = convertMembersToDTOs(getAllMembers());
+      ArrayList<MemberDto> memberDtos = convertMembersToDtos(getAllMembers());
       modelView.displayMessage("Pick an owner of the item:\n");
       int ownerIndex = promptUserForMemberSelection(memberDtos, scanner);
       Member owner = getAllMembers().get(ownerIndex);
@@ -160,7 +160,7 @@ public class Controller {
   public void handleCreateContract(String memberId, Scanner scanner) {
     try {
       ArrayList<Item> allItems = getAllItems();
-      ArrayList<ItemDto> itemDtos = convertItemsToDTOs(allItems);
+      ArrayList<ItemDto> itemDtos = convertItemsToDtos(allItems);
 
       // Prompt the user to select an item to borrow.
       int userChoice = modelView.promptForItemToBorrow(itemDtos, scanner);
@@ -222,7 +222,7 @@ public class Controller {
     try {
 
       // Get the borrower
-      ArrayList<MemberDto> memberDtos = convertMembersToDTOs(getAllMembers());
+      ArrayList<MemberDto> memberDtos = convertMembersToDtos(getAllMembers());
       modelView.displayMessage("Pick a borrower");
       int borrowerIndex = promptUserForMemberSelection(memberDtos, scanner);
       Member borrower = getAllMembers().get(borrowerIndex);
@@ -256,7 +256,7 @@ public class Controller {
    * member,
    * and then presents the full information for the selected member.
    * </p>
-   * 
+   *
    * @param scanner The {@link Scanner} object to capture user input.
    */
   public void handleFullMemberInfo(Scanner scanner) {
@@ -264,7 +264,7 @@ public class Controller {
       // Retrieve all members from the manager.
       ArrayList<Member> allMembers = getAllMembers();
 
-      ArrayList<MemberDto> memberDtos = convertMembersToDTOs(allMembers);
+      ArrayList<MemberDto> memberDtos = convertMembersToDtos(allMembers);
       int userChoice = modelView.promptForMemberSelection(memberDtos, scanner);
 
       if (userChoice == 0) {
@@ -291,10 +291,10 @@ public class Controller {
    */
   public void handleUpdateMember(String id, Scanner scanner) {
     try {
-      String choiceUpdateMenu = "1. Update name\n" +
-          "2. Update email\n" +
-          "3. Update phone number\n" +
-          "0. Exit\n";
+      String choiceUpdateMenu = "1. Update name\n"
+          + "2. Update email\n"
+          + "3. Update phone number\n"
+          + "0. Exit\n";
 
       memberManager.getMemberById(id).ifPresent(member -> {
         boolean keepRunning = true;
@@ -353,7 +353,7 @@ public class Controller {
       while (true) {
         try {
           ArrayList<Member> members = getAllMembers();
-          ArrayList<MemberDto> memberDtos = convertMembersToDTOs(members);
+          ArrayList<MemberDto> memberDtos = convertMembersToDtos(members);
           int userInput = modelView.promptForMemberSelection(memberDtos, scanner);
 
           if (userInput > members.size() || userInput < 0) {
@@ -387,7 +387,7 @@ public class Controller {
    * to select an item, and then prompts for the new details (name, category,
    * description, costPerDay). If left blank, the field is not updated.
    * </p>
-   * 
+   *
    * @param memberId The ID of the member whose item is being updated.
    * @param scanner  The {@link Scanner} object to capture user input.
    */
@@ -398,7 +398,7 @@ public class Controller {
 
       // Retrieve the items and prompt the user to select one for updating.
       ArrayList<Item> ownedItems = itemManager.getItemsOfMember(member);
-      ArrayList<ItemDto> itemDtos = convertItemsToDTOs(ownedItems);
+      ArrayList<ItemDto> itemDtos = convertItemsToDtos(ownedItems);
       int itemIndex = modelView.promptForItemSelection(itemDtos, scanner) - 1;
 
       if (itemIndex < 0 || itemIndex >= ownedItems.size()) {
@@ -428,21 +428,21 @@ public class Controller {
 
   /**
    * Handles updating an item for admin users.
-   * 
+   *
    * <p>
    * This method allows an admin to update any item in the system. It first
    * prompts the admin to select an item from the list of all items, and then
    * asks for the new details (name, category, description, costPerDay). If left
    * blank, the field is not updated.
    * </p>
-   * 
+   *
    * @param scanner The {@link Scanner} object to capture user input.
    */
   public void handleUpdateItem(Scanner scanner) {
     try {
       // Retrieve all items and prompt the admin to select one for updating.
       ArrayList<Item> allItems = getAllItems();
-      ArrayList<ItemDto> itemDtos = convertItemsToDTOs(allItems);
+      ArrayList<ItemDto> itemDtos = convertItemsToDtos(allItems);
       int itemIndex = modelView.promptForItemSelection(itemDtos, scanner) - 1;
 
       if (itemIndex < 0 || itemIndex >= allItems.size()) {
@@ -562,7 +562,7 @@ public class Controller {
       ArrayList<Member> allMembers = getAllMembers();
 
       // Convert members to MemberDtos.
-      ArrayList<MemberDto> memberDtos = convertMembersToDTOs(allMembers);
+      ArrayList<MemberDto> memberDtos = convertMembersToDtos(allMembers);
 
       // Prompt the user for a member selection.
       int memberIndex = promptUserForMemberSelection(memberDtos, scanner);
@@ -595,7 +595,7 @@ public class Controller {
    * it will update that specific field; if not, it will retain the current value.
    * The {@link ItemManager} validates and applies the changes.
    * </p>
-   * 
+   *
    * @param item        The {@link Item} object to be updated.
    * @param name        The new name for the item. If null or blank, the name is
    *                    not updated.
@@ -754,7 +754,7 @@ public class Controller {
    * @param allMembers the list of {@link Member} objects to be converted.
    * @return an {@link ArrayList} of {@link MemberDto} objects.
    */
-  private ArrayList<MemberDto> convertMembersToDTOs(ArrayList<Member> allMembers) {
+  private ArrayList<MemberDto> convertMembersToDtos(ArrayList<Member> allMembers) {
     return allMembers.stream()
         .map(member -> new MemberDto(
             member.getId(),
@@ -768,19 +768,19 @@ public class Controller {
 
   /**
    * Converts a list of {@link Item} objects to a list of {@link ItemDto} objects.
-   * 
+   *
    * <p>
    * This method iterates over the provided list of {@link Item} objects, and
    * for each item, creates an {@link ItemDto} object containing the necessary
    * fields to represent the item in the view. The resulting {@link ArrayList} of
    * {@link ItemDto}s is returned for use in the view or other operations.
    * </p>
-   * 
+   *
    * @param allItems The list of {@link Item} objects to be converted.
    * @return An {@link ArrayList} of {@link ItemDto} objects representing the
    *         items.
    */
-  private ArrayList<ItemDto> convertItemsToDTOs(ArrayList<Item> allItems) {
+  private ArrayList<ItemDto> convertItemsToDtos(ArrayList<Item> allItems) {
     ArrayList<ItemDto> itemDtos = allItems.stream()
         .map(item -> new ItemDto(
             item.getId(),
@@ -838,14 +838,14 @@ public class Controller {
     boolean keepRunning = true;
 
     while (keepRunning) {
-      String categoryMenu = "\nEnter the category of the item by writing the number in the list\n" +
-          "1: Tool\n" +
-          "2: Vehicle\n" +
-          "3: Game\n" +
-          "4: Toy\n" +
-          "5: Sport\n" +
-          "6: Other\n\n" +
-          "Press 0 to exit";
+      String categoryMenu = "\nEnter the category of the item by writing the number in the list\n"
+          + "1: Tool\n"
+          + "2: Vehicle\n"
+          + "3: Game\n"
+          + "4: Toy\n"
+          + "5: Sport\n"
+          + "6: Other\n\n"
+          + "Press 0 to exit";
 
       int userChoice;
       try {
