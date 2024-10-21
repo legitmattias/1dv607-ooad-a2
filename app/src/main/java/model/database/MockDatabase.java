@@ -100,7 +100,7 @@ public class MockDatabase implements ItemDataSource, MemberDataSource, ContractD
     Member member3 = new Member("ABC548", "Kiki Kickson", "kiki.kickson@gmail.com", "0709452123", 0);
     final Member member3Copy = new Member(member3);
     members.add(member3);
-    member2.setCredits(200);
+    member3.setCredits(500);
 
     Item item1 = new Item("ITE001", "Super Mario Bros", ItemCategory.GAME, "Ett klassiskt plattformer spel.", 0, 100,
         member1Copy);
@@ -112,7 +112,7 @@ public class MockDatabase implements ItemDataSource, MemberDataSource, ContractD
     // Item item2Copy = new Item(item2);
     items.add(item2);
 
-    Item item3 = new Item("ITE003", "Skridsor", ItemCategory.SPORT, "Hårt slipade grillor.", 0, 15,
+    Item item3 = new Item("ITE003", "Skridskor", ItemCategory.SPORT, "Hårt slipade grillor.", 0, 15,
         member3Copy);
     // final Item item3Copy = new Item(item3);
     items.add(item3);
