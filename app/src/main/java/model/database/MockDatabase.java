@@ -94,13 +94,13 @@ public class MockDatabase implements ItemDataSource, MemberDataSource, ContractD
 
     Member member2 = new Member("KFL458", "Sven Svensson", "sven.svensson@gmail.com", "0704442123", 0);
     final Member member2Copy = new Member(member2);
-    members.add(member2);
     member2.setCredits(200);
+    members.add(member2);
 
     Member member3 = new Member("ABC548", "Kiki Kickson", "kiki.kickson@gmail.com", "0709452123", 0);
     final Member member3Copy = new Member(member3);
-    members.add(member3);
     member3.setCredits(500);
+    members.add(member3);
 
     Item item1 = new Item("ITE001", "Super Mario Bros", ItemCategory.GAME, "Ett klassiskt plattformer spel.", 0, 100,
         member1Copy);
