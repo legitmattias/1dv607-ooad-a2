@@ -2,6 +2,9 @@ package model.dto;
 
 import java.util.ArrayList;
 
+/**
+ * Data Transfer Object (DTO) for verbose member information.
+ */
 public class VerboseInfoDto {
   private String id;
   private String name;
@@ -61,8 +64,8 @@ public class VerboseInfoDto {
   }
 
   // Add an item to the member's list.
-  public void addItem(ItemDto ItemDto) {
-    items.add(ItemDto);
+  public void addItem(ItemDto itemDto) {
+    items.add(itemDto);
   }
 
   /**

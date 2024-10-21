@@ -60,8 +60,8 @@ public class ContractDto {
   @Override
   public String toString() {
     return "ContractDto{"
-        + "borrowerName='" + borrowerName + '\'' +
-        ", startDay=" + startDay
+        + "borrowerName='" + borrowerName + '\''
+        + ", startDay=" + startDay
         + ", endDay=" + endDay
         + '}';
   }

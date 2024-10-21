@@ -1,11 +1,10 @@
 package model.database;
 
 import java.util.ArrayList;
-
-import model.item.Item;
-import model.item.ItemCategory;
 import model.contract.Contract;
 import model.contract.ContractStatus;
+import model.item.Item;
+import model.item.ItemCategory;
 import model.member.Member;
 
 /**
@@ -16,8 +15,7 @@ import model.member.Member;
  * and {@link ContractDataSource} interfaces, providing methods to load and
  * retrieve these objects.
  * 
- * <p>
- * This class uses mock data for demonstration or testing purposes. Data is
+ * <p>This class uses mock data for demonstration or testing purposes. Data is
  * manually added using
  * the {@code addMockData} method, which populates the {@code ArrayList} fields
  * for items, members,
@@ -91,17 +89,17 @@ public class MockDatabase implements ItemDataSource, MemberDataSource, ContractD
    */
   private void addMockData() {
     Member member1 = new Member("W4FGF7", "Alexander Karlsson", "alexander.karlsson@gmail.com", "0704567184", 0);
-    Member member1Copy = new Member(member1);
+    final Member member1Copy = new Member(member1);
     members.add(member1);
 
     Member member2 = new Member("KFL458", "Sven Svensson", "sven.svensson@gmail.com", "0704442123", 0);
-    Member member2Copy = new Member(member2);
+    final Member member2Copy = new Member(member2);
     members.add(member2);
     member2.setCredits(200);
 
     Item item1 = new Item("ITE001", "Super Mario Bros", ItemCategory.GAME, "Ett klassiskt plattformer spel.", 0, 100,
         member1Copy);
-    Item item1Copy = new Item(item1);
+    final Item item1Copy = new Item(item1);
     items.add(item1);
 
     Item item2 = new Item("ITE002", "Hammare", ItemCategory.TOOL,

@@ -32,15 +32,15 @@ public class Contract {
   /**
    * Creates an instance of Contract.
    *
-   * @param id        - A unique identifier
-   * @param item      - The item the contract should involve
-   * @param borrower  - The member that borrows the item
-   * @param lender    - The member that lends the item
-   * @param startDay  - The first day of the contract period
-   * @param endDay    - The last day the contract is active
-   * @param totalCost - Total cost of the rental
-   * @param status    - Archived, Active, or Future
-   * @throws Exception - If the borrower does not have enough credits
+   * @param id a unique identifier
+   * @param item the item the contract should involve
+   * @param borrower the member that borrows the item
+   * @param lender the member that lends the item
+   * @param startDay the first day of the contract period
+   * @param endDay the last day the contract is active
+   * @param totalCost total cost of the rental
+   * @param status archived, Active, or Future
+   * @throws Exception if the borrower does not have enough credits
    */
   public Contract(String id, Item item, Member borrower, Member lender, int startDay, int endDay, int totalCost,
       ContractStatus status) {

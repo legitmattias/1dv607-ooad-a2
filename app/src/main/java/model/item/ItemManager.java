@@ -3,10 +3,10 @@ package model.item;
 import java.util.ArrayList;
 import java.util.Optional;
 import java.util.stream.Collectors;
-import model.member.Member;
-import model.time.TimeObserver;
 import model.database.ItemDataSource;
 import model.exceptions.ItemNotFoundException;
+import model.member.Member;
+import model.time.TimeObserver;
 import model.utils.IdGenerator;
 
 /**
