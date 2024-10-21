@@ -97,15 +97,30 @@ public class MockDatabase implements ItemDataSource, MemberDataSource, ContractD
     members.add(member2);
     member2.setCredits(200);
 
+    Member member3 = new Member("ABC548", "Kiki Kickson", "kiki.kickson@gmail.com", "0709452123", 0);
+    final Member member3Copy = new Member(member3);
+    members.add(member3);
+    member2.setCredits(200);
+
     Item item1 = new Item("ITE001", "Super Mario Bros", ItemCategory.GAME, "Ett klassiskt plattformer spel.", 0, 100,
         member1Copy);
     final Item item1Copy = new Item(item1);
     items.add(item1);
 
     Item item2 = new Item("ITE002", "Hammare", ItemCategory.TOOL,
-        "Ett redskap som man kan slå hårt med. (Undvik fingrar)", 0, 100, member2Copy);
+        "Ett redskap som man kan slå hårt med. (Undvik fingrar)", 0, 10, member2Copy);
     // Item item2Copy = new Item(item2);
     items.add(item2);
+
+    Item item3 = new Item("ITE003", "Skridsor", ItemCategory.SPORT, "Hårt slipade grillor.", 0, 15,
+        member3Copy);
+    // final Item item3Copy = new Item(item3);
+    items.add(item3);
+
+    Item item4 = new Item("ITE004", "Nallebjörn", ItemCategory.TOY, "Lite sliten men mjuk.", 0, 30,
+        member3Copy);
+    // final Item item3Copy = new Item(item3);
+    items.add(item4);
 
     Contract contract1 = new Contract("CON001", item1Copy, member1Copy, member2Copy, 0, 1, 100, ContractStatus.ACTIVE);
     contracts.add(contract1);

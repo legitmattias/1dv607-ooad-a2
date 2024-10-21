@@ -20,11 +20,16 @@ import model.time.Time;
 import view.ModelView;
 
 /**
- * The {@link Controller} class is responsible for handling the coordination between the view and the model.
+ * The {@link Controller} class is responsible for handling the coordination
+ * between the view and the model.
  * 
- * <p>This class interacts with various managers ({@link ContractManager}, {@link ItemManager},
- * and {@link MemberManager}) to process requests from the view and return appropriate data.
- * The {@link Time} class is also included for time-related functionalities.</p>
+ * <p>
+ * This class interacts with various managers ({@link ContractManager},
+ * {@link ItemManager},
+ * and {@link MemberManager}) to process requests from the view and return
+ * appropriate data.
+ * The {@link Time} class is also included for time-related functionalities.
+ * </p>
  */
 public class Controller {
   Time time;
@@ -34,17 +39,28 @@ public class Controller {
   ModelView modelView;
 
   /**
-   * Constructs a new {@link Controller} instance with the specified view, managers, and time.
+   * Constructs a new {@link Controller} instance with the specified view,
+   * managers, and time.
    * 
-   * <p>This constructor initializes the controller with the provided {@link ModelView}, {@link ContractManager},
-   * {@link ItemManager}, {@link MemberManager}, and {@link Time} instances, allowing the controller to handle
-   * business logic, data manipulation, and communication between the view and model.</p>
+   * <p>
+   * This constructor initializes the controller with the provided
+   * {@link ModelView}, {@link ContractManager},
+   * {@link ItemManager}, {@link MemberManager}, and {@link Time} instances,
+   * allowing the controller to handle
+   * business logic, data manipulation, and communication between the view and
+   * model.
+   * </p>
    *
-   * @param modelView the {@link ModelView} instance to interact with the user interface.
-   * @param contractManager the {@link ContractManager} responsible for managing contract-related operations.
-   * @param itemManager the {@link ItemManager} responsible for managing item-related operations.
-   * @param memberManager the {@link MemberManager} responsible for managing member-related operations.
-   * @param time the {@link Time} instance for handling time-related operations.
+   * @param modelView       the {@link ModelView} instance to interact with the
+   *                        user interface.
+   * @param contractManager the {@link ContractManager} responsible for managing
+   *                        contract-related operations.
+   * @param itemManager     the {@link ItemManager} responsible for managing
+   *                        item-related operations.
+   * @param memberManager   the {@link MemberManager} responsible for managing
+   *                        member-related operations.
+   * @param time            the {@link Time} instance for handling time-related
+   *                        operations.
    */
   public Controller(ModelView modelView, ContractManager contractManager,
       ItemManager itemManager, MemberManager memberManager, Time time) {
@@ -85,7 +101,9 @@ public class Controller {
       Member currentMember = memberManager.getMemberById(memberId).orElseThrow(
           () -> new MemberNotFoundException("Member with id " + memberId + " does not exist."));
 
-      String itemName = modelView.promptForInfo("Enter the name of the item", scanner);
+      scanner.nextLine();
+
+      String itemName = modelView.promptForInfo("Enter the name of the item:", scanner);
       ItemCategory itemCategory = promptUserForItemCategory(scanner);
       if (itemCategory == null) {
         modelView.displayMessage("Exiting item creation...");
@@ -144,43 +162,53 @@ public class Controller {
       ArrayList<Item> allItems = getAllItems();
       ArrayList<ItemDto> itemDtos = convertItemsToDTOs(allItems);
 
+      // Prompt the user to select an item to borrow.
       int userChoice = modelView.promptForItemToBorrow(itemDtos, scanner);
-      // If the user chooses 0, break.
+
+      // If the user chooses 0, cancel the process.
       if (userChoice == 0) {
+        modelView.displayMessage("Action cancelled.");
         return;
       }
 
-      // Get the member instance of borrower
+      // Check if userChoice is within the valid range.
+      if (userChoice < 1 || userChoice > itemDtos.size()) {
+        modelView.displayErrorMessage("Invalid item selection.");
+        return;
+      }
+
+      // Get the member instance of borrower.
       Member borrower = memberManager
           .getMemberById(memberId)
-          .orElseThrow(
-              () -> new MemberNotFoundException("Member with id " + memberId + " does not exist."));
+          .orElseThrow(() -> new MemberNotFoundException("Member with id " + memberId + " does not exist."));
 
-      // Get the chosen item from the array
+      // Get the chosen item from the array (adjust for zero-based index).
       Item itemToBorrow = allItems.get(userChoice - 1);
 
-      int startDay = Integer
-          .parseInt(modelView.promptForInfo("What day would you like to start borrowing the item?", scanner));
+      modelView.displayMessage("Today is day " + time.getDay());
+      // Prompt for start day.
+      String startDayInput = modelView.promptForInfo("What day would you like to start borrowing the item?", scanner);
+      int startDay = Integer.parseInt(startDayInput);
 
-      int amountOfDays = Integer
-          .parseInt(modelView.promptForInfo("How many days would you like to borrow the item?", scanner));
+      // Prompt for amount of days.
+      String amountOfDaysInput = modelView.promptForInfo("How many days would you like to borrow the item?", scanner);
+      int amountOfDays = Integer.parseInt(amountOfDaysInput);
 
-      // -1 to include the first day
+      // Calculate the end day.
       int endDay = startDay + amountOfDays - 1;
 
-      // Get the member instance of lender
+      // Get the member instance of lender.
       Member lender = itemToBorrow.getOwner();
 
-      // Create the contract
+      // Create the contract.
       ArrayList<Member> membersToUpdate = contractManager.add(itemToBorrow, borrower, lender, startDay, endDay);
 
-      // Update the members with new credits
-      membersToUpdate.stream()
-          .forEach(member -> memberManager.update(member));
+      // Update the members with new credits.
+      membersToUpdate.forEach(member -> memberManager.update(member));
 
       modelView.displayMessage("Contract was created successfully");
     } catch (Exception e) {
-      modelView.displayErrorMessage("An unexpected error occured: " + e.getMessage());
+      modelView.displayErrorMessage("An unexpected error occurred: " + e.getMessage());
     }
   }
 
@@ -658,7 +686,6 @@ public class Controller {
         })
         .collect(Collectors.toCollection(ArrayList::new));
   }
-
 
   /**
    * Retrieves all members from the {@link MemberManager}.
