@@ -32,10 +32,10 @@ public class Member {
   /**
    * Constructs a new {@link Member} with the specified details.
    *
-   * @param id          the unique identifier for the member.
-   * @param name        the name of the member.
-   * @param email       the email address of the member.
-   * @param phonenumber the phone number of the member.
+   * @param id the unique identifier for the member.
+   * @param name the name of the member.
+   * @param email the email address of the member.
+   * @param phoneNumber the phone number of the member.
    * @param creationDay the day the member was created, represented as an integer.
    */
   public Member(String id, String name, String email, String phoneNumber, int creationDay) {
@@ -116,6 +116,11 @@ public class Member {
     return name;
   }
 
+  /**
+   * Set name of member.
+   *
+   * @param name the name to be set.
+   */
   public void setName(String name) {
     if (name == null) {
       throw new IllegalArgumentException("Name cannot be null.");
@@ -134,6 +139,11 @@ public class Member {
     return email;
   }
 
+  /**
+   * Validate and set email.
+   *
+   * @param email email to be set.
+   */
   public void setEmail(String email) {
     if (email == null) {
       throw new IllegalArgumentException("Email cannot be null");
@@ -153,6 +163,11 @@ public class Member {
     return phoneNumber;
   }
 
+  /**
+   * Validate and set phone number.
+   *
+   * @param phoneNumber phone number to be set.
+   */
   public void setPhoneNumber(String phoneNumber) {
     if (phoneNumber == null) {
       throw new IllegalArgumentException("Phone number cannot be null");
@@ -175,6 +190,11 @@ public class Member {
     return credits;
   }
 
+  /**
+   * Set credits, if supplied credits is greater than or equal to 0.
+   *
+   * @param credits credits to be set.
+   */
   public void setCredits(int credits) {
     if (credits < 0) {
       throw new IllegalArgumentException("Credits must be a positive integer greater than zero.");
@@ -187,6 +207,11 @@ public class Member {
     return creationDay;
   }
 
+  /**
+   * Set creation day for member, if supplied creationDay is greater or equal to 0.
+   *
+   * @param creationDay creation day for member.
+   */
   private void setCreationDay(int creationDay) {
     if (creationDay < 0) {
       throw new IllegalArgumentException("Creation day must be a positive integer greater than zero.");

@@ -2,7 +2,6 @@ package controller;
 
 import java.util.InputMismatchException;
 import java.util.Scanner;
-
 import view.RoleSelectionView;
 import view.UserView;
 
