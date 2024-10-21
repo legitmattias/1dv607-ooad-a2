@@ -132,6 +132,19 @@ public class Controller {
     }
   }
 
+  public void handleCreateItem(Scanner scanner) {
+    try {
+      ArrayList<MemberDTO> memberDTOs = convertMembersToDTOs(getAllMembers());
+      modelView.displayMessage("Pick an owner of the item:\n");
+      int ownerIndex = promptUserForMemberSelection(memberDTOs, scanner);
+      Member owner = getAllMembers().get(ownerIndex);
+  
+      handleCreateItem(owner.getId(), scanner);
+    } catch (Exception e) {
+      modelView.displayErrorMessage("An unexpected error occured: " + e.getMessage());
+    }
+  }
+
   /**
    * Handles the request to create a contract. 
    *
@@ -142,16 +155,7 @@ public class Controller {
     try {
       ArrayList<Item> allItems = getAllItems();
 
-      ArrayList<ItemDTO> itemDTOs = allItems.stream()
-        .map(item -> new ItemDTO(
-            item.getId(),
-            item.getName(),
-            item.getCategory(),
-            item.getDescription(),
-            item.getCreationDay(),
-            item.getCostPerDay()
-          ))
-        .collect(Collectors.toCollection(ArrayList::new));
+      ArrayList<ItemDTO> itemDTOs = convertItemsToDTOs(allItems);
 
       int userChoice = modelView.promptForItemToBorrow(itemDTOs, scanner);
 
@@ -220,6 +224,37 @@ public class Controller {
   }
 
   /**
+   * Handles the creation from a contract, where the borrower is selected by the user.
+   *
+   * @param scanner the {@link Scanner} to capture user input.
+   */
+  public void handleCreateContract(Scanner scanner) {
+    try {
+      
+      // Get the borrower
+      ArrayList<MemberDTO> memberDTOs = convertMembersToDTOs(getAllMembers());
+      modelView.displayMessage("Pick a borrower");
+      int borrowerIndex = promptUserForMemberSelection(memberDTOs, scanner);
+      Member borrower = getAllMembers().get(borrowerIndex);
+
+      handleCreateContract(borrower.getId(), scanner);
+
+      // // Get the item
+      // ArrayList<ItemDTO> itemDTOs = convertItemsToDTOs(getAllItems());
+      // int itemIndex = modelView.promptForItemToBorrow(itemDTOs, scanner);
+      // Item chosenItem = getAllItems().get(itemIndex);
+
+      // // Get the start and end day
+      // int startDay = Integer.parseInt(modelView.promptForInfo("What is the start day of the contract?\n", scanner));
+      // int endDay = Integer.parseInt(modelView.promptForInfo("What is the end day of the contract?\n", scanner));
+  
+      // contractManager.add(chosenItem, borrower, chosenItem.getOwner(), startDay, endDay); 
+    } catch (Exception e) {
+      modelView.displayErrorMessage("An unexpected error occured: " + e.getMessage());
+    }
+  }
+
+  /**
    * Handles the request to retrieve and display simple information about all
    * members.
    */
@@ -254,7 +289,24 @@ public class Controller {
     }
   }
 
-  public void handleAdvanceDay() {
+  /**
+   * Handles the request from the suer to advance day.
+   *
+   * @param scanner the {@link Scanner} to capture user input.
+   */
+  public void handleAdvanceDay(Scanner scanner) {
+    try {
+      int numberOfDays = Integer.parseInt(
+      modelView.promptForInfo(
+        "How many days would you like to advance?\n",
+        scanner
+      )
+    );
+    time.advanceDay(numberOfDays);
+    modelView.displayMessage("Days successfully incremented to " + time.getDay()); 
+    } catch (Exception e) {
+      modelView.displayErrorMessage("An unexpected error occured: " + e.getMessage());
+    }
   }
 
   /**
@@ -481,6 +533,20 @@ public class Controller {
             member.getCredits(),
             member.getCreationDay()))
         .collect(Collectors.toCollection(ArrayList::new));
+  }
+
+  private ArrayList<ItemDTO> convertItemsToDTOs(ArrayList<Item> allItems) {
+    ArrayList<ItemDTO> itemDTOs = allItems.stream()
+        .map(item -> new ItemDTO(
+            item.getId(),
+            item.getName(),
+            item.getCategory(),
+            item.getDescription(),
+            item.getCreationDay(),
+            item.getCostPerDay()
+          ))
+        .collect(Collectors.toCollection(ArrayList::new));
+    return itemDTOs;
   }
 
   /**
