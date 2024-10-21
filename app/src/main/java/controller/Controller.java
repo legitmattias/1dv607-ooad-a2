@@ -252,7 +252,24 @@ public class Controller {
     }
   }
 
-  public void handleAdvanceDay() {
+  /**
+   * Handles the request from the suer to advance day.
+   *
+   * @param scanner the {@link Scanner} to capture user input.
+   */
+  public void handleAdvanceDay(Scanner scanner) {
+    try {
+      int numberOfDays = Integer.parseInt(
+      modelView.promptForInfo(
+        "How many days would you like to advance?\n",
+        scanner
+      )
+    );
+    time.advanceDay(numberOfDays);
+    modelView.displayMessage("Days successfully incremented to " + time.getDay()); 
+    } catch (Exception e) {
+      modelView.displayErrorMessage("An unexpected error occured: " + e.getMessage());
+    }
   }
 
   /**
