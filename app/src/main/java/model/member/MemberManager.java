@@ -1,13 +1,13 @@
 package model.member;
 
-import java.util.Map;
 import java.util.ArrayList;
+import java.util.Map;
 import java.util.Optional;
 import java.util.stream.Collectors;
-import model.utils.IdGenerator;
 import model.database.MemberDataSource;
 import model.exceptions.MemberNotFoundException;
 import model.time.TimeObserver;
+import model.utils.IdGenerator;
 
 /**
  * Manages a collection of {@link Member} objects, providing methods to add, update,
@@ -51,7 +51,7 @@ public class MemberManager implements TimeObserver {
 
   /**
    * Retrieves a list of deep copies of all members.
-   * 
+   *
    * @return a {@link ArrayList} of copied {@link Member} objects.
    */
   public ArrayList<Member> getMembers() {
@@ -62,7 +62,7 @@ public class MemberManager implements TimeObserver {
 
   /**
    * Finds and retrieves a member by their unique identifier.
-   * 
+   *
    * @param id the unique identifier of the member.
    * @return an {@link Optional} containing the found member if it exists, or empty if not found.
    */
@@ -75,7 +75,7 @@ public class MemberManager implements TimeObserver {
 
   /**
    * Adds a new member to the member list, ensuring that the email and phone number are unique.
-   * 
+   *
    * @param name the name of the new member.
    * @param email the email address of the new member.
    * @param phonenumber the phone number of the new member.
@@ -91,7 +91,7 @@ public class MemberManager implements TimeObserver {
 
   /**
    * Updates an existing member's details, ensuring the email and phone number are still unique.
-   * 
+   *
    * @param newMemberData the {@link Member} object containing the updated member details.
    * @throws MemberNotFoundException if the member is not found or the new email/phone are already taken.
    */
@@ -99,28 +99,31 @@ public class MemberManager implements TimeObserver {
     validateMemberUniqueness(newMemberData);
 
     findMember(newMemberData).ifPresentOrElse(
-      memberToUpdate -> updateMemberFields(memberToUpdate, newMemberData),
-      () -> { throw new MemberNotFoundException("Member was not found"); });
+        memberToUpdate -> updateMemberFields(memberToUpdate, newMemberData),
+        () -> {
+          throw new MemberNotFoundException("Member was not found");
+        }
+    );
   }
 
   /**
    * Updates the credits of members in the current list based on the provided list.
-   * 
+   *
    * @param membersToUpdate a list of members with updated credit values.
    * @throws NullPointerException if {@code membersToUpdate} is null.
    */
   public void updateCredits(ArrayList<Member> membersToUpdate) {
     Map<Member, Integer> updateMap = membersToUpdate.stream()
-      .collect(Collectors.toMap(member -> member, Member::getCredits));
+        .collect(Collectors.toMap(member -> member, Member::getCredits));
     
     members.stream()
-      .filter(updateMap::containsKey)
-      .forEach(member -> member.setCredits(updateMap.get(member)));
+        .filter(updateMap::containsKey)
+        .forEach(member -> member.setCredits(updateMap.get(member)));
   }
 
   /**
    * Removes a member from the member list.
-   * 
+   *
    * @param member the {@link Member} to remove.
    */
   public void delete(Member member) {
@@ -172,13 +175,6 @@ public class MemberManager implements TimeObserver {
     }
   }
 
-  private boolean isEmailTaken(Member newMemberData) {
-    return members
-      .stream()
-      .filter(member -> !member.equals(newMemberData))
-      .anyMatch(member -> member.getEmail().equals(newMemberData.getEmail()));
-  }
-
   private boolean isPhoneNumberTaken(Member newMemberData) {
     return members
       .stream()
@@ -186,14 +182,21 @@ public class MemberManager implements TimeObserver {
       .anyMatch(member -> member.getPhoneNumber().equals(newMemberData.getPhoneNumber()));
   }
 
-  private boolean isEmailTaken(String email) {
-    return members.stream()
-      .anyMatch(member -> email.equals(member.getEmail()));
-  }
-
   private boolean isPhonenumberTaken(String phonenumber) {
     return members.stream()
       .anyMatch(member -> phonenumber.equals(member.getPhoneNumber()));
+  }
+
+  private boolean isEmailTaken(Member newMemberData) {
+    return members
+      .stream()
+      .filter(member -> !member.equals(newMemberData))
+      .anyMatch(member -> member.getEmail().equals(newMemberData.getEmail()));
+  }
+
+  private boolean isEmailTaken(String email) {
+    return members.stream()
+      .anyMatch(member -> email.equals(member.getEmail()));
   }
 
   private void loadData(MemberDataSource database) {
