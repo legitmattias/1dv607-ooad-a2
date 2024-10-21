@@ -5,12 +5,12 @@
 **Environment**: Ubuntu 24.04.1 LTS, openjdk 17.0.2  
 **Performed by**:  Mattias Ubbesen, Alex Lindström, Alex Söderberg.
 
-| Test case | Result | Note                         |
-|-----------|--------|------------------------------|
-| 5.1       | ok     |                              |
-| 1.1       | ok     |   Number used: 070-12345678  |
-| 1.2       | ok     |   Number used: 070-12345678 and 070-87654321  |
-| 1.3       | ok     |   Number used: 070-12345678  |
+| Test case | Result | Note                       |
+|-----------|--------|----------------------------|
+| 5.1       | ok     |                            |
+| 1.1       | ok     |   Number used: 0701234567  |
+| 1.2       | ok     |   Number used: 0701234567 and 0707654321  |
+| 1.3       | ok     |   Number used: 0701234567  |
 | 2.1       | ok     |      |
 | 2.2       | ok     |      |
 | 2.3       | ok     |      |
