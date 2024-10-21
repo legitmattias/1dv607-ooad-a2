@@ -5,9 +5,9 @@ import java.util.Optional;
 import java.util.stream.Collectors;
 import model.member.Member;
 import model.time.TimeObserver;
-import model.utils.IdGenerator;
 import model.database.ItemDataSource;
 import model.exceptions.ItemNotFoundException;
+import model.utils.IdGenerator;
 
 /**
  * Manages a collection of {@link Item} objects, providing methods to add,
@@ -33,7 +33,7 @@ public class ItemManager implements TimeObserver {
   private ArrayList<Item> items = new ArrayList<>();
   private ItemFactory itemFactory;
   private int currentDay;
-  private final int ITEM_CREATION_CREDIT_BONUS = 100;
+  private final int itemCreationCreditBonus = 100;
 
   /**
    * Constructs an {@link ItemManager} instance with the specified current day.
@@ -92,7 +92,7 @@ public class ItemManager implements TimeObserver {
    * provided or is left blank (name, description), it retains the original
    * value.
    * </p>
-   * 
+   *
    * @param item        The {@link Item} object to update.
    * @param name        The new name for the item. If null or blank, the name is
    *                    not updated.
@@ -184,7 +184,7 @@ public class ItemManager implements TimeObserver {
   }
 
   private void rewardMemberForNewItem(Member owner) {
-    owner.setCredits(owner.getCredits() + ITEM_CREATION_CREDIT_BONUS);
+    owner.setCredits(owner.getCredits() + itemCreationCreditBonus);
   }
 
   private int getCurrentDay() {
