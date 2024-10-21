@@ -20,7 +20,7 @@ public class MemberFactory {
    *
    * @param idGenerator an instance of {@link IdGenerator} used to generate unique IDs for members.
    */
-  public MemberFactory (IdGenerator idGenerator) {
+  public MemberFactory(IdGenerator idGenerator) {
     this.idGenerator = idGenerator;
   }
 
@@ -33,7 +33,7 @@ public class MemberFactory {
    * @param creationDay the day of creation represented as an integer.
    * @return a new {@link Member} with the specified details.
    */
-  public Member createMember (String name, String email, String phonenumber, int creationDay) {
+  public Member createMember(String name, String email, String phonenumber, int creationDay) {
     String id = idGenerator.generateId();
 
     return new Member(id, name, email, phonenumber, creationDay);
