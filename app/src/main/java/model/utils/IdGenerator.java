@@ -1,6 +1,7 @@
 package model.utils;
 
 import java.util.ArrayList;
+import java.util.Random;
 
 /**
  * The IdGenerator class is responsible for generating unique alphanumeric IDs.
@@ -12,6 +13,9 @@ public class IdGenerator {
   // Setting up the Id requirements.
   private String allowedCharacters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
   private int idLength = 6;
+
+  // Use Random for generating random numbers
+  private Random random = new Random();
 
   /**
    * Generates a unique ID by generating random IDs and checking
@@ -37,7 +41,8 @@ public class IdGenerator {
   protected String generateRandomId() {
     StringBuilder sb = new StringBuilder(idLength);
     for (int i = 0; i < idLength; i++) {
-      int index = (int) (allowedCharacters.length() * Math.random());
+      // Use Random.nextInt with bound to get a random index in the allowedCharacters string
+      int index = random.nextInt(allowedCharacters.length());
       sb.append(allowedCharacters.charAt(index));
     }
     return sb.toString();
