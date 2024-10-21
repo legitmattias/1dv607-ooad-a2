@@ -1,9 +1,6 @@
 package controller;
 
-import java.lang.StackWalker.Option;
 import java.util.ArrayList;
-import java.util.Optional;
-import java.util.stream.Collector;
 import java.util.stream.Collectors;
 import java.util.InputMismatchException;
 import java.util.Scanner;
@@ -15,7 +12,6 @@ import model.item.ItemCategory;
 import model.member.MemberManager;
 import model.member.Member;
 import model.time.Time;
-import model.database.MockDatabase;
 import model.dto.*;
 import model.exceptions.*;
 import view.ModelView;
