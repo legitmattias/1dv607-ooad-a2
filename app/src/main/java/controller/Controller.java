@@ -185,6 +185,12 @@ public class Controller {
       // Get the chosen item from the array (adjust for zero-based index).
       Item itemToBorrow = allItems.get(userChoice - 1);
 
+      // Get member instance of lender.
+      String lenderId = itemToBorrow.getOwner().getId();
+      Member lender = memberManager
+        .getMemberById(lenderId)
+        .orElseThrow(() -> new MemberNotFoundException("Member with id " + lenderId + " does not exist."));
+
       modelView.displayMessage("Today is day " + time.getDay());
       // Prompt for start day.
       String startDayInput = modelView.promptForInfo("What day would you like to start borrowing the item?", scanner);
@@ -196,9 +202,6 @@ public class Controller {
 
       // Calculate the end day.
       int endDay = startDay + amountOfDays - 1;
-
-      // Get the member instance of lender.
-      Member lender = itemToBorrow.getOwner();
 
       // Create the contract.
       ArrayList<Member> membersToUpdate = contractManager.add(itemToBorrow, borrower, lender, startDay, endDay);
