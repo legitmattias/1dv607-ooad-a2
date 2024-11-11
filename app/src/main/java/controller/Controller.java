@@ -623,7 +623,7 @@ public class Controller implements SystemController {
             });
 
             // Add the item to the VerboseInfoDto.
-            verboseInfoDto.getItems().add(itemDto);
+            verboseInfoDto.addItem(itemDto);
           }
 
           return verboseInfoDto;
