@@ -43,7 +43,7 @@ public class Time {
   public void advanceDay(int increment) {
     day += increment;
     if (day < 0) {
-      throw new InvalidDayException("Current day can not be less than 0.");
+      throw new InvalidDayException();
     }
     notifyObservers();
   }

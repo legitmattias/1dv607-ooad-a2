@@ -1,8 +1,7 @@
 package view;
 
-import java.util.Scanner;
-
 import controller.UserChoice;
+import java.util.Scanner;
 
 /**
  * Represents the view for user interactions in the system.
@@ -13,6 +12,13 @@ import controller.UserChoice;
  * </p>
  */
 public class UserView {
+
+  /**
+   * Prompts the user to choose an option from the member menu.
+   *
+   * @param scanner The {@link Scanner} object to capture user input.
+   * @return The {@link UserChoice} selected by the user.
+   */
   public UserChoice promptMemberChoice(Scanner scanner) {
     String memberSelectionMenu = "\nMember menu:\n"
         + "1. Delete member\n"
@@ -48,6 +54,12 @@ public class UserView {
     }
   }
 
+  /**
+   * Displays the admin menu and prompts the user to choose an option.
+   *
+   * @param scanner The {@link Scanner} object to capture user input.
+   * @return The {@link UserChoice} selected by the user.
+   */
   public UserChoice promptAdminMenu(Scanner scanner) {
     String adminSelectionMenu = "\nAdmin menu:\n"
         + "1. Advance day\n"
@@ -62,7 +74,7 @@ public class UserView {
         + "\nEnter choice: ";
 
     System.out.println(adminSelectionMenu);
-    
+
     int adminChoice = scanner.nextInt();
 
     switch (adminChoice) {

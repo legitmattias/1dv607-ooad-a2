@@ -16,13 +16,20 @@ import java.util.Scanner;
  * </p>
  */
 public class RoleSelectionView {
+
+  /**
+   * Displays the role selection menu and prompts the user to choose a role.
+   *
+   * @param scanner The {@link Scanner} object to capture user input.
+   * @return The selected role as a {@link String}.
+   */
   public UserRole promptRoleSelectionMenu(Scanner scanner) {
     String roleSelection = "\nSelect your role:\n"
         + "1. Admin\n"
         + "2. Member\n"
         + "0. Exit\n"
         + "\nEnter choice: ";
-    
+
     System.out.println(roleSelection);
 
     int userChoice = scanner.nextInt();

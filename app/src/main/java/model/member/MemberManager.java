@@ -106,7 +106,7 @@ public class MemberManager implements TimeObserver {
     findMember(newMemberData).ifPresentOrElse(
         memberToUpdate -> updateMemberFields(memberToUpdate, newMemberData),
         () -> {
-          throw new MemberNotFoundException("Member was not found");
+          throw new MemberNotFoundException();
         }
     );
   }
