@@ -58,7 +58,7 @@ public class MockDatabase implements ItemDataSource, MemberDataSource, ContractD
    * @return a list of all {@link Item} objects stored in the mock database.
    */
   public ArrayList<Item> loadItems() {
-    return items;
+    return new ArrayList<>(items);
   }
 
   /**
@@ -68,7 +68,7 @@ public class MockDatabase implements ItemDataSource, MemberDataSource, ContractD
    * @return a list of all {@link Member} objects stored in the mock database.
    */
   public ArrayList<Member> loadMembers() {
-    return members;
+    return new ArrayList<>(members);
   }
 
   /**
@@ -78,7 +78,7 @@ public class MockDatabase implements ItemDataSource, MemberDataSource, ContractD
    * @return a list of all {@link Contract} objects stored in the mock database.
    */
   public ArrayList<Contract> loadContracts() {
-    return contracts;
+    return new ArrayList<>(contracts);
   }
 
   /**

@@ -31,12 +31,12 @@ import view.ModelView;
  * The {@link Time} class is also included for time-related functionalities.
  * </p>
  */
-public class Controller {
-  Time time;
-  ContractManager contractManager;
-  ItemManager itemManager;
-  MemberManager memberManager;
-  ModelView modelView;
+public class Controller implements SystemController {
+  private Time time;
+  private ContractManager contractManager;
+  private ItemManager itemManager;
+  private MemberManager memberManager;
+  private ModelView modelView;
 
   /**
    * Constructs a new {@link Controller} instance with the specified view,
@@ -72,10 +72,9 @@ public class Controller {
   }
 
   /**
-   * Handles a request from the user to create a new member.
-   *
-   * @param scanner Scanner for taking input.
+   * {@inheritDoc}
    */
+  @Override
   public void handleCreateMember(Scanner scanner) {
     try {
       scanner.nextLine();
@@ -91,14 +90,11 @@ public class Controller {
   }
 
   /**
-   * Handles the request from the user to create a new item.
-   *
-   * @param memberId The ID of the current member
-   * @param scanner  Scanner for taking input
+   * {@inheritDoc}
    */
   public void handleCreateItem(String memberId, Scanner scanner) {
     try {
-      Member currentMember = memberManager.getMemberById(memberId).orElseThrow(
+      final Member currentMember = memberManager.getMemberById(memberId).orElseThrow(
           () -> new MemberNotFoundException("Member with id " + memberId + " does not exist."));
 
       scanner.nextLine();
@@ -134,9 +130,7 @@ public class Controller {
   }
 
   /**
-   * Handles the request to create new item.
-   *
-   * @param scanner The {@link Scanner} object to capture user input.
+   * {@inheritDoc}
    */
   public void handleCreateItem(Scanner scanner) {
     try {
@@ -152,10 +146,7 @@ public class Controller {
   }
 
   /**
-   * Handles the request to create a contract.
-   *
-   * @param memberId - The borrower's id.
-   * @param scanner  - The scanner to use for input.
+   * {@inheritDoc}
    */
   public void handleCreateContract(String memberId, Scanner scanner) {
     try {
@@ -188,8 +179,8 @@ public class Controller {
       // Get member instance of lender.
       String lenderId = itemToBorrow.getOwner().getId();
       Member lender = memberManager
-        .getMemberById(lenderId)
-        .orElseThrow(() -> new MemberNotFoundException("Member with id " + lenderId + " does not exist."));
+          .getMemberById(lenderId)
+          .orElseThrow(() -> new MemberNotFoundException("Member with id " + lenderId + " does not exist."));
 
       modelView.displayMessage("Today is day " + time.getDay());
       // Prompt for start day.
@@ -216,10 +207,7 @@ public class Controller {
   }
 
   /**
-   * Handles the creation from a contract, where the borrower is selected by the
-   * user.
-   *
-   * @param scanner the {@link Scanner} to capture user input.
+   * {@inheritDoc}
    */
   public void handleCreateContract(Scanner scanner) {
     try {
@@ -252,15 +240,7 @@ public class Controller {
   }
 
   /**
-   * Handles the request to retrieve full information about a member by their ID.
-   * 
-   * <p>
-   * This method retrieves a list of all members, prompts the user to select a
-   * member,
-   * and then presents the full information for the selected member.
-   * </p>
-   *
-   * @param scanner The {@link Scanner} object to capture user input.
+   * {@inheritDoc}
    */
   public void handleFullMemberInfo(Scanner scanner) {
     try {
@@ -472,9 +452,9 @@ public class Controller {
   }
 
   /**
-   * Handles the request to retrieve and display simple information about all
-   * members.
+   * {@inheritDoc}
    */
+  @Override
   public void handleSimpleMemberInfo() {
     try {
       // Fetch the list of SimpleInfoDtos by calling the private method.
@@ -489,10 +469,9 @@ public class Controller {
   }
 
   /**
-   * Handles the request to retrieve and display verbose information about all
-   * members,
-   * including owned items and active contracts.
+   * {@inheritDoc}
    */
+  @Override
   public void handleVerboseMemberInfo() {
     try {
       // Fetch the list of VerboseInfoDtos by calling the private method.
@@ -507,10 +486,9 @@ public class Controller {
   }
 
   /**
-   * Handles the request from the suer to advance day.
-   *
-   * @param scanner the {@link Scanner} to capture user input.
+   * {@inheritDoc}
    */
+  @Override
   public void handleAdvanceDay(Scanner scanner) {
     try {
       int numberOfDays = Integer.parseInt(
@@ -525,19 +503,9 @@ public class Controller {
   }
 
   /**
-   * Handles the request to delete a member by their ID.
-   * 
-   * <p>
-   * This method attempts to delete a member from the system by first retrieving
-   * the member with the provided ID, and then calling
-   * {@link MemberManager#delete(Member)}
-   * to remove the member. If the member is not found, a
-   * {@link MemberNotFoundException}
-   * is thrown and handled.
-   * </p>
-   *
-   * @param memberId the ID of the member to be deleted.
+   * {@inheritDoc}
    */
+  @Override
   public void handleDeleteMember(String memberId, Scanner scanner) {
     try {
       // Attempt to delete the member with the given ID.
@@ -555,9 +523,7 @@ public class Controller {
   }
 
   /**
-   * Handles the request to delete a member by their ID.
-   *
-   * @param scanner the {@link Scanner} to capture user input.
+   * {@inheritDoc}
    */
   public void handleDeleteMember(Scanner scanner) {
     try {

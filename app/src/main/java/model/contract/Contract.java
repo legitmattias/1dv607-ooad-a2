@@ -45,9 +45,9 @@ public class Contract {
   public Contract(String id, Item item, Member borrower, Member lender, int startDay, int endDay, int totalCost,
       ContractStatus status) {
     this.id = id;
-    this.item = item;
-    this.borrower = borrower;
-    this.lender = lender;
+    this.item = new Item(item);
+    this.borrower = new Member(borrower);
+    this.lender = new Member(lender);
     this.startDay = startDay;
     this.endDay = endDay;
     this.totalCost = totalCost;
@@ -61,9 +61,9 @@ public class Contract {
    */
   public Contract(Contract other) {
     this.id = other.getId();
-    this.item = other.getItem();
-    this.borrower = other.getBorrower();
-    this.lender = other.getLender();
+    this.item = new Item(other.getItem());
+    this.borrower = new Member(other.getBorrower());
+    this.lender = new Member(other.getLender());
     this.startDay = other.getStartDay();
     this.endDay = other.getEndDay();
     this.totalCost = other.getTotalCost();
@@ -80,15 +80,15 @@ public class Contract {
   }
 
   public Item getItem() {
-    return this.item;
+    return new Item(item);
   }
 
   public Member getBorrower() {
-    return this.borrower;
+    return new Member(borrower);
   }
 
   public Member getLender() {
-    return this.lender;
+    return new Member(lender);
   }
 
   public int getStartDay() {
