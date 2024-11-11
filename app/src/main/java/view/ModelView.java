@@ -21,7 +21,8 @@ public class ModelView {
    */
   public String promptForInfo(String question, Scanner scanner) {
     String answer;
-    System.out.println(question);
+    System.out.print(question);
+    scanner.nextLine();
     answer = scanner.nextLine();
 
     return answer;
