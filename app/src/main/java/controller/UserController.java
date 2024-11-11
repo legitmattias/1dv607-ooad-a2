@@ -14,7 +14,7 @@ import view.UserView;
 public class UserController {
 
   private RoleSelectionView roleSelectionView;
-  private Controller controller;
+  private SystemController controller;
   private UserView userView;
 
   /**
@@ -26,7 +26,7 @@ public class UserController {
    * @param roleSelectionView The {@link RoleSelectionView} for selecting user
    *                          roles.
    */
-  public UserController(Controller controller, UserView userView, RoleSelectionView roleSelectionView) {
+  public UserController(SystemController controller, UserView userView, RoleSelectionView roleSelectionView) {
     this.roleSelectionView = roleSelectionView;
     this.controller = controller;
     this.userView = userView;

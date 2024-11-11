@@ -33,7 +33,7 @@ public class ItemManager implements TimeObserver {
   private ArrayList<Item> items = new ArrayList<>();
   private ItemFactory itemFactory;
   private int currentDay;
-  private final int itemCreationCreditBonus = 100;
+  private static final int itemCreationCreditBonus = 100;
 
   /**
    * Constructs an {@link ItemManager} instance with the specified current day.

@@ -60,7 +60,7 @@ public class VerboseInfoDto {
   }
 
   public ArrayList<ItemDto> getItems() {
-    return items;
+    return new ArrayList<>(items);
   }
 
   // Add an item to the member's list.
