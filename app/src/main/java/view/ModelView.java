@@ -445,6 +445,8 @@ public class ModelView {
    */
   private int promptForIntInput(String question, Scanner scanner) {
     System.out.print(question);
-    return scanner.nextInt();
+    int input = scanner.nextInt(); 
+    scanner.nextLine();
+    return input;
   }
 }
