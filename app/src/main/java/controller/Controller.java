@@ -63,6 +63,9 @@ public class Controller implements SystemController {
     this.contractManager = new ContractManager(time.getDay(), mockDatabase);
     this.itemManager = new ItemManager(time.getDay(), mockDatabase);
     this.memberManager = new MemberManager(time.getDay(), mockDatabase);
+    time.addObserver(memberManager);
+    time.addObserver(itemManager);
+    time.addObserver(contractManager);
   }
 
   /**
