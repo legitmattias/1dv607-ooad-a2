@@ -83,7 +83,7 @@ public class Controller implements SystemController {
       String phoneNumber = modelView.promptForInfo("Enter a phone number: ", scanner);
 
       memberManager.add(name, email, phoneNumber);
-      modelView.displayMessage("\nMember was successfully created.");
+      modelView.showSuccess();
     } catch (Exception e) {
       modelView.displayErrorMessage("An unexpected error occured: " + e.getMessage());
     }
@@ -121,7 +121,7 @@ public class Controller implements SystemController {
       // Update member with credit reward
       memberManager.update(updatedMember);
 
-      modelView.displayMessage("Item successfully created!");
+      modelView.showSuccess();
     } catch (MemberNotFoundException e) {
       modelView.displayErrorMessage("Member not found: " + e.getMessage());
     } catch (Exception e) {
@@ -200,7 +200,7 @@ public class Controller implements SystemController {
       // Update the members with new credits.
       membersToUpdate.forEach(member -> memberManager.update(member));
 
-      modelView.displayMessage("Contract was created successfully");
+      modelView.showSuccess();
     } catch (Exception e) {
       modelView.displayErrorMessage("An unexpected error occurred: " + e.getMessage());
     }
@@ -384,7 +384,7 @@ public class Controller implements SystemController {
       Integer newCostPerDay = costInput.isBlank() ? null : Integer.parseInt(costInput);
 
       updateItem(selectedItem, newName, newCategory, newDescription, newCostPerDay);
-      modelView.displayMessage("Item was updated successfully.");
+      modelView.showSuccess();
 
     } catch (MemberNotFoundException e) {
       modelView.displayErrorMessage("Member not found: " + e.getMessage());
@@ -428,7 +428,7 @@ public class Controller implements SystemController {
       Integer newCostPerDay = costInput.isBlank() ? null : Integer.parseInt(costInput);
 
       updateItem(selectedItem, newName, newCategory, newDescription, newCostPerDay);
-      modelView.displayMessage("Item was updated successfully.");
+      modelView.showSuccess();
 
     } catch (NumberFormatException e) {
       modelView.displayErrorMessage("Invalid cost per day value. Please enter a valid integer.");
@@ -482,7 +482,7 @@ public class Controller implements SystemController {
               "How many days would you like to advance?\n",
               scanner));
       time.advanceDay(numberOfDays);
-      modelView.displayMessage("Days successfully incremented to " + time.getDay());
+      modelView.showSuccess();
     } catch (Exception e) {
       modelView.displayErrorMessage("An unexpected error occured: " + e.getMessage());
     }
@@ -775,7 +775,7 @@ public class Controller implements SystemController {
 
       } catch (InputMismatchException e) {
         scanner.nextLine();
-        modelView.displayErrorMessage("\nInvalid input. Please choose again.");
+        modelView.invalidInput();
       }
     }
 
@@ -806,7 +806,7 @@ public class Controller implements SystemController {
       try {
         userChoice = Integer.parseInt(modelView.promptForInfo(categoryMenu, scanner));
       } catch (NumberFormatException e) {
-        modelView.displayMessage("Invalid input. Please enter a number.\n");
+        modelView.invalidInput();
         continue; // Go back to the beginning of the loop
       }
 
@@ -838,7 +838,7 @@ public class Controller implements SystemController {
         case 0:
           return null; // User chose to exit
         default:
-          modelView.displayMessage("Invalid choice. Please try again.\n");
+          modelView.invalidInput();
           break;
       }
     }
@@ -864,10 +864,10 @@ public class Controller implements SystemController {
     if (isConfirmed) {
       // Delete the member if confirmed.
       deleteMember(member);
-      modelView.displayMessage("Member " + member.getName() + " was successfully deleted.");
+      modelView.showSuccess();
     } else {
       // Deletion canceled.
-      modelView.displayMessage("Deletion canceled.");
+      modelView.returnToMainMenu();
     }
   }
 }

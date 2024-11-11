@@ -228,9 +228,9 @@ public class ModelView {
    *
    * @param message The message to display.
    */
-  public void displayMessage(String message) {
-    System.out.println(message);
-  }
+  // public void displayMessage(String message) {
+  //   System.out.println(message);
+  // }
 
   /**
    * Displays an error message to the user.
@@ -238,6 +238,18 @@ public class ModelView {
    * @param message The message to be displayed.
    */
   public void displayErrorMessage(String message) {
-    System.out.println(message);
+    System.out.println("An error occured: " + message);
+  }
+
+  public void showSuccess() {
+    System.out.println("Success!");
+  }
+
+  public void returnToMainMenu() {
+    System.out.println("Returning to main menu.");
+  }
+
+  public void invalidInput() {
+    System.out.println("Invalid input.");
   }
 }
