@@ -17,5 +17,6 @@ package controller;
 public enum UserRole {
   ADMIN,
   MEMBER,
-  EXIT
+  EXIT,
+  INVALID_ROLE
 }

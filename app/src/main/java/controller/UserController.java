@@ -51,15 +51,9 @@ public class UserController {
    * @return The {@link UserRole} selected by the user.
    */
   private UserRole roleSelectionMenu(Scanner scanner) {
-    String roleSelection = "\nSelect your role:\n"
-        + "1. Admin\n"
-        + "2. Member\n"
-        + "0. Exit\n"
-        + "\nEnter choice: ";
-
     while (true) {
       try {
-        UserRole userSelectedRole = roleSelectionView.promptMenuSelection(scanner, roleSelection);
+        UserRole userSelectedRole = roleSelectionView.promptRoleSelectionMenu(scanner);
         return userSelectedRole;
       } catch (InputMismatchException e) {
         scanner.nextLine();
@@ -80,15 +74,22 @@ public class UserController {
    * @param memberId The ID of the member (for member-specific actions).
    */
   private void handleMenu(Scanner scanner, UserRole userRole, String memberId) {
-    switch (userRole) {
-      case ADMIN:
-        handleAdminMenu(scanner);
-        break;
-      case MEMBER:
-        handleMemberMenu(scanner, memberId);
-        break;
-      default:
-        break;
+    boolean keepRunning = true;
+
+    while (keepRunning) {
+      switch (userRole) {
+        case ADMIN:
+          handleAdminMenu(scanner);
+          break;
+        case MEMBER:
+          handleMemberMenu(scanner, memberId);
+          break;
+        case EXIT:
+          keepRunning = false;
+          break;
+        default:
+          break;
+      }
     }
   }
 
@@ -98,50 +99,38 @@ public class UserController {
    * @param scanner The {@link Scanner} object to capture user input.
    */
   private void handleAdminMenu(Scanner scanner) {
-    String adminSelection = "\nAdmin menu:\n"
-        + "1. Advance day\n"
-        + "2. Create member\n"
-        + "3. Delete member\n"
-        + "4. Create item\n"
-        + "5. Create contract\n"
-        + "6. View full Member information\n"
-        + "7. View simple member information\n"
-        + "8. View verbose member information\n"
-        + "0. Exit\n"
-        + "\nEnter choice: ";
-
     boolean keepRunning = true;
 
     while (keepRunning) {
       try {
-        int userChoice = userView.promptMenuSelection(scanner, adminSelection);
+        UserChoice userChoice = userView.promptAdminMenu(scanner);
 
         switch (userChoice) {
-          case 1:
+          case ADVANCE_DAY:
             controller.handleAdvanceDay(scanner);
             break;
-          case 2:
+          case CREATE_MEMBER:
             controller.handleCreateMember(scanner);
             break;
-          case 3:
+          case DELETE_MEMBER:
             controller.handleDeleteMember(scanner);
             break;
-          case 4:
+          case CREATE_ITEM:
             controller.handleCreateItem(scanner);
             break;
-          case 5:
+          case CREATE_CONTRACT:
             controller.handleCreateContract(scanner);
             break;
-          case 6:
+          case VIEW_FULL_MEMBER_INFO:
             controller.handleFullMemberInfo(scanner);
             break;
-          case 7:
+          case VIEW_SIMPLE_MEMBER_INFO:
             controller.handleSimpleMemberInfo();
             break;
-          case 8:
+          case VIEW_VERBOSE_MEMBER_INFO:
             controller.handleVerboseMemberInfo();
             break;
-          case 0:
+          case EXIT:
             keepRunning = false;
             break;
           default:
@@ -161,42 +150,32 @@ public class UserController {
    * @param memberId The ID of the member for member-specific actions.
    */
   private void handleMemberMenu(Scanner scanner, String memberId) {
-    String memberSelection = "\nMember menu:\n"
-        + "1. Delete member\n"
-        + "2. Create item\n"
-        + "3. Create contract\n"
-        + "4. View full Member information\n"
-        + "5. View simple member information\n"
-        + "6. View verbose member information\n"
-        + "0. Exit\n"
-        + "\nEnter choice: ";
-
     boolean keepRunning = true;
 
     while (keepRunning) {
       try {
-        int userChoice = userView.promptMenuSelection(scanner, memberSelection);
+        UserChoice userChoice = userView.promptMemberChoice(scanner);
 
         switch (userChoice) {
-          case 1:
+          case DELETE_MEMBER:
             controller.handleDeleteMember(memberId, scanner);
             return;
-          case 2:
+          case CREATE_ITEM:
             controller.handleCreateItem(memberId, scanner);
             break;
-          case 3:
+          case CREATE_CONTRACT:
             controller.handleCreateContract(memberId, scanner);
             break;
-          case 4:
+          case VIEW_FULL_MEMBER_INFO:
             controller.handleFullMemberInfo(scanner);
             break;
-          case 5:
+          case VIEW_SIMPLE_MEMBER_INFO:
             controller.handleSimpleMemberInfo();
             break;
-          case 6:
+          case VIEW_VERBOSE_MEMBER_INFO:
             controller.handleVerboseMemberInfo();
             break;
-          case 0:
+          case EXIT:
             keepRunning = false;
             break;
           default:

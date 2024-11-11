@@ -16,27 +16,18 @@ import java.util.Scanner;
  * </p>
  */
 public class RoleSelectionView {
+  public UserRole promptRoleSelectionMenu(Scanner scanner) {
+    String roleSelection = "\nSelect your role:\n"
+        + "1. Admin\n"
+        + "2. Member\n"
+        + "0. Exit\n"
+        + "\nEnter choice: ";
+    
+    System.out.println(roleSelection);
 
-  /**
-   * Prompts the user to select a role from the provided menu.
-   *
-   * <p>
-   * The method prints out the selection menu and reads user input from the
-   * {@link Scanner}. Based on the input,
-   * it returns the appropriate {@link UserRole}, or throws an exception if the
-   * input is invalid.
-   * </p>
-   *
-   * @param scanner       the {@link Scanner} to capture user input.
-   * @param selectionMenu the menu of options displayed to the user.
-   * @return the {@link UserRole} selected by the user.
-   * @throws IllegalArgumentException if an invalid input is provided.
-   */
-  public UserRole promptMenuSelection(Scanner scanner, String selectionMenu) {
-    System.out.print(selectionMenu);
-    int userInput = scanner.nextInt();
+    int userChoice = scanner.nextInt();
 
-    switch (userInput) {
+    switch (userChoice) {
       case 1:
         return UserRole.ADMIN;
       case 2:
@@ -44,7 +35,7 @@ public class RoleSelectionView {
       case 0:
         return UserRole.EXIT;
       default:
-        throw new IllegalArgumentException("Invalid input. No role selected.");
+        return UserRole.INVALID_ROLE;
     }
   }
 }

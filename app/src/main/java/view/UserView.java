@@ -2,6 +2,8 @@ package view;
 
 import java.util.Scanner;
 
+import controller.UserChoice;
+
 /**
  * Represents the view for user interactions in the system.
  * 
@@ -11,26 +13,80 @@ import java.util.Scanner;
  * </p>
  */
 public class UserView {
+  public UserChoice promptMemberChoice(Scanner scanner) {
+    String memberSelectionMenu = "\nMember menu:\n"
+        + "1. Delete member\n"
+        + "2. Create item\n"
+        + "3. Create contract\n"
+        + "4. View full Member information\n"
+        + "5. View simple member information\n"
+        + "6. View verbose member information\n"
+        + "0. Back\n"
+        + "\nEnter choice: ";
 
-  /**
-   * Prompts the user with a selection menu and returns the user's choice.
-   *
-   * <p>
-   * This method displays the given selection menu and captures the user's
-   * input. The user is expected to provide a numeric selection, which is then
-   * returned.
-   * </p>
-   *
-   * @param scanner       the {@link Scanner} object used to capture user input.
-   * @param selectionMenu the menu or message to display for user selection.
-   * @return the numeric choice entered by the user.
-   */
-  public int promptMenuSelection(Scanner scanner, String selectionMenu) {
-    System.out.print(selectionMenu);
+    System.out.println(memberSelectionMenu);
 
-    int userChoice = scanner.nextInt();
+    int memberChoice = scanner.nextInt();
 
-    return userChoice;
+    switch (memberChoice) {
+      case 1:
+        return UserChoice.DELETE_MEMBER;
+      case 2:
+        return UserChoice.CREATE_ITEM;
+      case 3:
+        return UserChoice.CREATE_CONTRACT;
+      case 4:
+        return UserChoice.VIEW_FULL_MEMBER_INFO;
+      case 5:
+        return UserChoice.VIEW_SIMPLE_MEMBER_INFO;
+      case 6:
+        return UserChoice.VIEW_VERBOSE_MEMBER_INFO;
+      case 7:
+        return UserChoice.EXIT;
+      default:
+        return UserChoice.INVALID_CHOICE;
+    }
+  }
+
+  public UserChoice promptAdminMenu(Scanner scanner) {
+    String adminSelectionMenu = "\nAdmin menu:\n"
+        + "1. Advance day\n"
+        + "2. Create member\n"
+        + "3. Delete member\n"
+        + "4. Create item\n"
+        + "5. Create contract\n"
+        + "6. View full Member information\n"
+        + "7. View simple member information\n"
+        + "8. View verbose member information\n"
+        + "0. Back\n"
+        + "\nEnter choice: ";
+
+    System.out.println(adminSelectionMenu);
+    
+    int adminChoice = scanner.nextInt();
+
+    switch (adminChoice) {
+      case 1:
+        return UserChoice.ADVANCE_DAY;
+      case 2:
+        return UserChoice.CREATE_MEMBER;
+      case 3:
+        return UserChoice.DELETE_MEMBER;
+      case 4:
+        return UserChoice.CREATE_ITEM;
+      case 5:
+        return UserChoice.CREATE_CONTRACT;
+      case 6:
+        return UserChoice.VIEW_FULL_MEMBER_INFO;
+      case 7:
+        return UserChoice.VIEW_SIMPLE_MEMBER_INFO;
+      case 8:
+        return UserChoice.VIEW_VERBOSE_MEMBER_INFO;
+      case 0:
+        return UserChoice.EXIT;
+      default:
+        return UserChoice.INVALID_CHOICE;
+    }
   }
 
   /**
