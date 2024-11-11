@@ -102,4 +102,39 @@ public interface SystemController {
    * including owned items and active contracts.
    */
   public void handleVerboseMemberInfo();
+
+  /**
+   * Handles the process of updating member information.
+   *
+   * @param scanner The {@link Scanner} object to capture user input.
+   */
+  public void handleUpdateMember(Scanner scanner);
+
+  /**
+   * Handles the process of updating member information for a specific member.
+   *
+   * @param memberId The ID of the member to update.
+   * @param scanner  The {@link Scanner} object to capture user input.
+   */
+  public void handleUpdateMember(String memberId, Scanner scanner);
+
+  /**
+   * Handles the process of updating item information.
+   *
+   * @param scanner The {@link Scanner} object to capture user input.
+   */
+  public void handleUpdateItem(Scanner scanner);
+
+  /**
+   * Handles the process of updating item information for a specific member.
+   *
+   * @param memberId The ID of the member whose item is to be updated.
+   * @param scanner  The {@link Scanner} object to capture user input.
+   */
+  public void handleUpdateItem(String memberId, Scanner scanner);
+
+  /**
+   * Handles the process of listing all items.
+   */
+  public void handleListItems();
 }

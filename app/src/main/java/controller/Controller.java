@@ -63,6 +63,9 @@ public class Controller implements SystemController {
     this.contractManager = new ContractManager(time.getDay(), mockDatabase);
     this.itemManager = new ItemManager(time.getDay(), mockDatabase);
     this.memberManager = new MemberManager(time.getDay(), mockDatabase);
+    time.addObserver(memberManager);
+    time.addObserver(itemManager);
+    time.addObserver(contractManager);
   }
 
   /**
@@ -260,14 +263,17 @@ public class Controller implements SystemController {
               case NAME:
                 String newName = modelView.promptForMemberName(scanner);
                 member.setName(newName);
+                memberManager.update(member);
                 break;
               case EMAIL:
                 String nameEmail = modelView.promptForMemberEmail(scanner);
                 member.setEmail(nameEmail);
+                memberManager.update(member);
                 break;
               case PHONENUMBER:
                 String newPhoneNumber = modelView.promptForMemberPhoneNumber(scanner);
                 member.setPhoneNumber(newPhoneNumber);
+                memberManager.update(member);
                 break;
               case EXIT:
                 keepRunning = false;
@@ -316,7 +322,6 @@ public class Controller implements SystemController {
           if (userInput == 0) {
             return;
           }
-
           handleUpdateMember(members.get(userInput - 1).getId(), scanner);
 
           return;
@@ -623,7 +628,7 @@ public class Controller implements SystemController {
             });
 
             // Add the item to the VerboseInfoDto.
-            verboseInfoDto.getItems().add(itemDto);
+            verboseInfoDto.addItem(itemDto);
           }
 
           return verboseInfoDto;
@@ -826,5 +831,11 @@ public class Controller implements SystemController {
       // Deletion canceled.
       modelView.returnToMainMenu();
     }
+  }
+
+  @Override
+  public void handleListItems() {
+    // TODO Auto-generated method stub
+    throw new UnsupportedOperationException("Unimplemented method 'handleListItems'");
   }
 }

@@ -116,6 +116,15 @@ public class UserController {
           case VIEW_VERBOSE_MEMBER_INFO:
             controller.handleVerboseMemberInfo();
             break;
+          case UPDATE_MEMBER:
+            controller.handleUpdateMember(scanner);
+            break;
+          case UPDATE_ITEM:
+            controller.handleUpdateItem(scanner);
+            break;
+          case LIST_ITEMS:
+            controller.handleListItems();
+            break;
           case EXIT:
             return;
           default:
@@ -157,6 +166,15 @@ public class UserController {
             break;
           case VIEW_VERBOSE_MEMBER_INFO:
             controller.handleVerboseMemberInfo();
+            break;
+          case UPDATE_MEMBER:
+            controller.handleUpdateMember(memberId, scanner);
+            break;
+          case UPDATE_ITEM:
+            controller.handleUpdateItem(memberId, scanner);
+            break;
+          case LIST_ITEMS:
+            controller.handleListItems();
             break;
           case EXIT:
             return;
