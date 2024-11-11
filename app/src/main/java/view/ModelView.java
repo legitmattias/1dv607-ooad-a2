@@ -350,14 +350,69 @@ public class ModelView {
     return promptForIntInput("Enter the number of days to advance: ", scanner);
   }
 
-  public String promptForMemberProperty(String choiceUpdateMenu, Scanner scanner) {
-    // TODO Implement ENUM returns.
-    throw new UnsupportedOperationException("Unimplemented method 'promptForMemberProperty'");
+  /**
+   * Prompts the user to select a member property from the available options.
+   *
+   * @param scanner The {@link Scanner} object to capture user input.
+   * @return The selected {@link MemberProperty}.
+   */
+  public MemberProperty promptForMemberProperty(Scanner scanner) {
+    String choiceUpdateMenu = "1. Update name\n"
+        + "2. Update email\n"
+        + "3. Update phone number\n"
+        + "0. Exit\n";
+
+    int userChoice = promptForIntInput(choiceUpdateMenu, scanner);
+
+    switch (userChoice) {
+      case 1:
+        return MemberProperty.NAME;
+      case 2:
+        return MemberProperty.EMAIL;
+      case 3:
+        return MemberProperty.PHONENUMBER;
+      case 0:
+        return MemberProperty.EXIT;
+      default:
+        return MemberProperty.INVALID_CHOICE;
+    }
   }
 
-  public String promptForItemCategorySelection(String categoryMenu, Scanner scanner) {
-    // TODO Implement ENUM returns.
-    throw new UnsupportedOperationException("Unimplemented method 'promptForItemCategorySelection'");
+  /**
+   * Prompts the user to select an item category from the available options.
+   *
+   * @param scanner The {@link Scanner} object to capture user input.
+   * @return The selected item category as a {@link String}.
+   */
+  public ItemCategorySelection promptForItemCategorySelection(Scanner scanner) {
+    String categoryMenu = "\nEnter the category of the item by writing the number in the list\n"
+        + "1: Tool\n"
+        + "2: Vehicle\n"
+        + "3: Game\n"
+        + "4: Toy\n"
+        + "5: Sport\n"
+        + "6: Other\n"
+        + "0: Exit\n";
+
+    int userChoice = promptForIntInput(categoryMenu, scanner);
+    switch (userChoice) {
+      case 1:
+        return ItemCategorySelection.TOOL;
+      case 2:
+        return ItemCategorySelection.VEHICLE;
+      case 3:
+        return ItemCategorySelection.GAME;
+      case 4:
+        return ItemCategorySelection.TOY;
+      case 5:
+        return ItemCategorySelection.SPORT;
+      case 6:
+        return ItemCategorySelection.OTHER;
+      case 0:
+        return ItemCategorySelection.EXIT;
+      default:
+        return ItemCategorySelection.INVALID_CHOICE;
+    }
   }
 
   /**

@@ -4,9 +4,6 @@ package controller;
  * Represents the various choices a user can make in the system.
  */
 public enum UserChoice {
-  /**
-   * Choice to advance the day.
-   */
   ADVANCE_DAY,
   CREATE_MEMBER,
   DELETE_MEMBER,
