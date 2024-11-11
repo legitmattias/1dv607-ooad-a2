@@ -78,14 +78,14 @@ public class Controller implements SystemController {
   public void handleCreateMember(Scanner scanner) {
     try {
       scanner.nextLine();
-      String name = modelView.promptForInfo("Enter a name: ", scanner);
-      String email = modelView.promptForInfo("Enter an email: ", scanner);
-      String phoneNumber = modelView.promptForInfo("Enter a phone number: ", scanner);
+      String name = modelView.promptForMemberName(scanner);
+      String email = modelView.promptForMemberEmail(scanner);
+      String phoneNumber = modelView.promptForMemberPhoneNumber(scanner);
 
       memberManager.add(name, email, phoneNumber);
-      modelView.displayMessage("\nMember was successfully created.");
+      modelView.showSuccess();
     } catch (Exception e) {
-      modelView.displayErrorMessage("An unexpected error occured: " + e.getMessage());
+      modelView.displayErrorMessage(e.getMessage());
     }
   }
 
@@ -95,25 +95,24 @@ public class Controller implements SystemController {
   public void handleCreateItem(String memberId, Scanner scanner) {
     try {
       final Member currentMember = memberManager.getMemberById(memberId).orElseThrow(
-          () -> new MemberNotFoundException("Member with id " + memberId + " does not exist."));
+          () -> new MemberNotFoundException());
 
       scanner.nextLine();
 
-      String itemName = modelView.promptForInfo("Enter the name of the item:", scanner);
-      ItemCategory itemCategory = promptUserForItemCategory(scanner);
+      String itemName = modelView.promptForItemName(scanner);
+      ItemCategory itemCategory = promptForItemCategory(scanner);
       if (itemCategory == null) {
-        modelView.displayMessage("Exiting item creation...");
+        modelView.returnToMainMenu();
         return; // Exit if the user chose to exit
       }
 
-      String itemDescription = modelView.promptForInfo(
-          "Enter the description of the item:", scanner);
+      String itemDescription = modelView.promptForItemDescription(scanner);
 
       int costPerDay;
       try {
-        costPerDay = Integer.parseInt(modelView.promptForInfo("Enter the daily cost of the item:", scanner));
+        costPerDay = modelView.promptForItemDailyCost(scanner);
       } catch (NumberFormatException e) {
-        modelView.displayErrorMessage("Invalid cost. Please enter a valid number.");
+        modelView.showInvalidInput();
         return; // Exit if the cost is invalid
       }
 
@@ -121,11 +120,11 @@ public class Controller implements SystemController {
       // Update member with credit reward
       memberManager.update(updatedMember);
 
-      modelView.displayMessage("Item successfully created!");
+      modelView.showSuccess();
     } catch (MemberNotFoundException e) {
-      modelView.displayErrorMessage("Member not found: " + e.getMessage());
+      modelView.displayErrorMessage(e.getMessage());
     } catch (Exception e) {
-      modelView.displayErrorMessage("An unexpected error occurred: " + e.getMessage());
+      modelView.displayErrorMessage(e.getMessage());
     }
   }
 
@@ -135,13 +134,12 @@ public class Controller implements SystemController {
   public void handleCreateItem(Scanner scanner) {
     try {
       ArrayList<MemberDto> memberDtos = convertMembersToDtos(getAllMembers());
-      modelView.displayMessage("Pick an owner of the item:\n");
       int ownerIndex = promptUserForMemberSelection(memberDtos, scanner);
       Member owner = getAllMembers().get(ownerIndex);
 
       handleCreateItem(owner.getId(), scanner);
     } catch (Exception e) {
-      modelView.displayErrorMessage("An unexpected error occured: " + e.getMessage());
+      modelView.displayErrorMessage(e.getMessage());
     }
   }
 
@@ -158,20 +156,20 @@ public class Controller implements SystemController {
 
       // If the user chooses 0, cancel the process.
       if (userChoice == 0) {
-        modelView.displayMessage("Action cancelled.");
+        modelView.returnToMainMenu();
         return;
       }
 
       // Check if userChoice is within the valid range.
       if (userChoice < 1 || userChoice > itemDtos.size()) {
-        modelView.displayErrorMessage("Invalid item selection.");
+        modelView.showInvalidInput();
         return;
       }
 
       // Get the member instance of borrower.
       Member borrower = memberManager
           .getMemberById(memberId)
-          .orElseThrow(() -> new MemberNotFoundException("Member with id " + memberId + " does not exist."));
+          .orElseThrow(() -> new MemberNotFoundException());
 
       // Get the chosen item from the array (adjust for zero-based index).
       Item itemToBorrow = allItems.get(userChoice - 1);
@@ -180,16 +178,14 @@ public class Controller implements SystemController {
       String lenderId = itemToBorrow.getOwner().getId();
       Member lender = memberManager
           .getMemberById(lenderId)
-          .orElseThrow(() -> new MemberNotFoundException("Member with id " + lenderId + " does not exist."));
+          .orElseThrow(() -> new MemberNotFoundException());
 
-      modelView.displayMessage("Today is day " + time.getDay());
+      modelView.displayCurrentDay(time.getDay());
       // Prompt for start day.
-      String startDayInput = modelView.promptForInfo("What day would you like to start borrowing the item?", scanner);
-      int startDay = Integer.parseInt(startDayInput);
+      int startDay = modelView.promptForContractStartDay(scanner);
 
       // Prompt for amount of days.
-      String amountOfDaysInput = modelView.promptForInfo("How many days would you like to borrow the item?", scanner);
-      int amountOfDays = Integer.parseInt(amountOfDaysInput);
+      int amountOfDays = modelView.promptForContractAmountOfDays(scanner);
 
       // Calculate the end day.
       int endDay = startDay + amountOfDays - 1;
@@ -200,9 +196,9 @@ public class Controller implements SystemController {
       // Update the members with new credits.
       membersToUpdate.forEach(member -> memberManager.update(member));
 
-      modelView.displayMessage("Contract was created successfully");
+      modelView.showSuccess();
     } catch (Exception e) {
-      modelView.displayErrorMessage("An unexpected error occurred: " + e.getMessage());
+      modelView.displayErrorMessage(e.getMessage());
     }
   }
 
@@ -214,14 +210,13 @@ public class Controller implements SystemController {
 
       // Get the borrower
       ArrayList<MemberDto> memberDtos = convertMembersToDtos(getAllMembers());
-      modelView.displayMessage("Pick a borrower");
       int borrowerIndex = promptUserForMemberSelection(memberDtos, scanner);
       Member borrower = getAllMembers().get(borrowerIndex);
 
       // Call other handleCreateContract method with extracted borrower id.
       handleCreateContract(borrower.getId(), scanner);
     } catch (Exception e) {
-      modelView.displayErrorMessage("An unexpected error occured: " + e.getMessage());
+      modelView.displayErrorMessage(e.getMessage());
     }
   }
 
@@ -245,7 +240,7 @@ public class Controller implements SystemController {
       modelView.presentFullMemberInfo(selectedMember);
 
     } catch (Exception e) {
-      modelView.displayErrorMessage("An unexpected error occurred: " + e.getMessage());
+      modelView.displayErrorMessage(e.getMessage());
     }
   }
 
@@ -260,6 +255,8 @@ public class Controller implements SystemController {
    */
   public void handleUpdateMember(String id, Scanner scanner) {
     try {
+
+      // TODO: Move menu to view and implement ENUMs.
       String choiceUpdateMenu = "1. Update name\n"
           + "2. Update email\n"
           + "3. Update phone number\n"
@@ -270,39 +267,39 @@ public class Controller implements SystemController {
         while (keepRunning) {
           try {
 
-            String userInput = modelView.promptForInfo(choiceUpdateMenu, scanner);
+            String userInput = modelView.promptForMemberProperty(choiceUpdateMenu, scanner);
             int choice = Integer.parseInt(userInput);
 
             switch (choice) {
               case 1:
-                String newName = modelView.promptForInfo("Enter name:", scanner);
+                String newName = modelView.promptForMemberName(scanner);
                 member.setName(newName);
                 break;
               case 2:
-                String nameEmail = modelView.promptForInfo("Enter email:", scanner);
+                String nameEmail = modelView.promptForMemberEmail(scanner);
                 member.setEmail(nameEmail);
                 break;
               case 3:
-                String newPhoneNumber = modelView.promptForInfo("Enter phone number:", scanner);
+                String newPhoneNumber = modelView.promptForMemberPhoneNumber(scanner);
                 member.setPhoneNumber(newPhoneNumber);
                 break;
               case 0:
                 keepRunning = false;
                 break;
               default:
-                modelView.displayErrorMessage("Please choose a valid option (0-3).");
+                modelView.showInvalidInput();
             }
           } catch (NumberFormatException e) {
-            modelView.displayErrorMessage("Invalid value.");
+            modelView.showInvalidInput();
             scanner.next();
           } catch (IllegalArgumentException e) {
-            modelView.displayErrorMessage("\n" + e.getMessage());
+            modelView.displayErrorMessage(e.getMessage());
             scanner.next();
           }
         }
       });
     } catch (Exception e) {
-      modelView.displayErrorMessage("An unexpected error occurred: " + e.getMessage());
+      modelView.displayErrorMessage(e.getMessage());
     }
   }
 
@@ -326,7 +323,7 @@ public class Controller implements SystemController {
           int userInput = modelView.promptForMemberSelection(memberDtos, scanner);
 
           if (userInput > members.size() || userInput < 0) {
-            modelView.displayErrorMessage("Invalid selection. Please select a valid member.");
+            modelView.showInvalidInput();
             continue;
           }
 
@@ -338,12 +335,12 @@ public class Controller implements SystemController {
 
           return;
         } catch (InputMismatchException e) {
-          modelView.displayErrorMessage("Please enter a valid number.");
+          modelView.showInvalidInput();
           scanner.next();
         }
       }
     } catch (Exception e) {
-      modelView.displayErrorMessage("An unexpected error occurred: " + e.getMessage());
+      modelView.displayErrorMessage(e.getMessage());
     }
   }
 
@@ -363,7 +360,7 @@ public class Controller implements SystemController {
   public void handleUpdateItem(String memberId, Scanner scanner) {
     try {
       Member member = memberManager.getMemberById(memberId)
-          .orElseThrow(() -> new MemberNotFoundException("Member with ID " + memberId + " not found."));
+          .orElseThrow(() -> new MemberNotFoundException());
 
       // Retrieve the items and prompt the user to select one for updating.
       ArrayList<Item> ownedItems = itemManager.getItemsOfMember(member);
@@ -371,27 +368,27 @@ public class Controller implements SystemController {
       int itemIndex = modelView.promptForItemSelection(itemDtos, scanner) - 1;
 
       if (itemIndex < 0 || itemIndex >= ownedItems.size()) {
-        modelView.displayErrorMessage("Invalid item selection.");
+        modelView.showInvalidInput();
         return;
       }
 
       Item selectedItem = ownedItems.get(itemIndex);
 
-      String newName = modelView.promptForInfo("Enter new name (leave blank to keep current): ", scanner);
-      ItemCategory newCategory = promptUserForItemCategory(scanner);
-      String newDescription = modelView.promptForInfo("Enter new description (leave blank to keep current): ", scanner);
-      String costInput = modelView.promptForInfo("Enter new cost per day (leave blank to keep current): ", scanner);
+      String newName = modelView.promptForItemNewName(scanner);
+      ItemCategory newCategory = promptForItemCategory(scanner);
+      String newDescription = modelView.promptForItemNewDescription(scanner);
+      String costInput = modelView.promptForItemNewDailyCost(scanner);
       Integer newCostPerDay = costInput.isBlank() ? null : Integer.parseInt(costInput);
 
       updateItem(selectedItem, newName, newCategory, newDescription, newCostPerDay);
-      modelView.displayMessage("Item was updated successfully.");
+      modelView.showSuccess();
 
     } catch (MemberNotFoundException e) {
-      modelView.displayErrorMessage("Member not found: " + e.getMessage());
+      modelView.displayErrorMessage(e.getMessage());
     } catch (NumberFormatException e) {
-      modelView.displayErrorMessage("Invalid cost per day value. Please enter a valid integer.");
+      modelView.showInvalidInput();
     } catch (Exception e) {
-      modelView.displayErrorMessage("An unexpected error occurred: " + e.getMessage());
+      modelView.displayErrorMessage(e.getMessage());
     }
   }
 
@@ -415,25 +412,25 @@ public class Controller implements SystemController {
       int itemIndex = modelView.promptForItemSelection(itemDtos, scanner) - 1;
 
       if (itemIndex < 0 || itemIndex >= allItems.size()) {
-        modelView.displayErrorMessage("Invalid item selection.");
+        modelView.showInvalidInput();
         return;
       }
 
       Item selectedItem = allItems.get(itemIndex);
 
-      String newName = modelView.promptForInfo("Enter new name (leave blank to keep current): ", scanner);
-      ItemCategory newCategory = promptUserForItemCategory(scanner);
-      String newDescription = modelView.promptForInfo("Enter new description (leave blank to keep current): ", scanner);
-      String costInput = modelView.promptForInfo("Enter new cost per day (leave blank to keep current): ", scanner);
+      String newName = modelView.promptForItemNewName(scanner);
+      ItemCategory newCategory = promptForItemCategory(scanner);
+      String newDescription = modelView.promptForItemNewDescription(scanner);
+      String costInput = modelView.promptForItemNewDailyCost(scanner);
       Integer newCostPerDay = costInput.isBlank() ? null : Integer.parseInt(costInput);
 
       updateItem(selectedItem, newName, newCategory, newDescription, newCostPerDay);
-      modelView.displayMessage("Item was updated successfully.");
+      modelView.showSuccess();
 
     } catch (NumberFormatException e) {
-      modelView.displayErrorMessage("Invalid cost per day value. Please enter a valid integer.");
+      modelView.showInvalidInput();
     } catch (Exception e) {
-      modelView.displayErrorMessage("An unexpected error occurred: " + e.getMessage());
+      modelView.displayErrorMessage(e.getMessage());
     }
   }
 
@@ -450,7 +447,7 @@ public class Controller implements SystemController {
       modelView.presentSimpleMemberInfo(simpleInfoDtos);
 
     } catch (Exception e) {
-      modelView.displayErrorMessage("An unexpected error occurred: " + e.getMessage());
+      modelView.displayErrorMessage(e.getMessage());
     }
   }
 
@@ -467,7 +464,7 @@ public class Controller implements SystemController {
       modelView.presentVerboseMemberInfo(verboseInfoDtos);
 
     } catch (Exception e) {
-      modelView.displayErrorMessage("An unexpected error occurred: " + e.getMessage());
+      modelView.displayErrorMessage(e.getMessage());
     }
   }
 
@@ -477,14 +474,12 @@ public class Controller implements SystemController {
   @Override
   public void handleAdvanceDay(Scanner scanner) {
     try {
-      int numberOfDays = Integer.parseInt(
-          modelView.promptForInfo(
-              "How many days would you like to advance?\n",
-              scanner));
+      modelView.displayCurrentDay(time.getDay());
+      int numberOfDays = modelView.promptForNumberOfDaysToAdvance(scanner);
       time.advanceDay(numberOfDays);
-      modelView.displayMessage("Days successfully incremented to " + time.getDay());
+      modelView.displayCurrentDay(time.getDay());
     } catch (Exception e) {
-      modelView.displayErrorMessage("An unexpected error occured: " + e.getMessage());
+      modelView.displayErrorMessage(e.getMessage());
     }
   }
 
@@ -498,13 +493,13 @@ public class Controller implements SystemController {
       deleteCurrentUser(memberId, scanner);
 
       // Inform the view that the member was deleted successfully.
-      modelView.displayMessage("Member with ID " + memberId + " was successfully deleted.");
+      modelView.showSuccess();
     } catch (MemberNotFoundException e) {
       // Handle the case where the member with the provided ID is not found.
-      modelView.displayErrorMessage("Member not found: " + e.getMessage());
+      modelView.displayErrorMessage(e.getMessage());
     } catch (Exception e) {
       // Handle any unexpected exceptions.
-      modelView.displayErrorMessage("An unexpected error occurred: " + e.getMessage());
+      modelView.displayErrorMessage(e.getMessage());
     }
   }
 
@@ -534,9 +529,9 @@ public class Controller implements SystemController {
       processMemberDeletion(selectedMember, scanner);
 
     } catch (MemberNotFoundException e) {
-      modelView.displayErrorMessage("Member not found: " + e.getMessage());
+      modelView.displayErrorMessage(e.getMessage());
     } catch (Exception e) {
-      modelView.displayErrorMessage("An unexpected error occurred: " + e.getMessage());
+      modelView.displayErrorMessage(e.getMessage());
     }
   }
 
@@ -685,7 +680,7 @@ public class Controller implements SystemController {
    */
   private void deleteCurrentUser(String memberId, Scanner scanner) {
     Member memberToDelete = memberManager.getMemberById(memberId)
-        .orElseThrow(() -> new MemberNotFoundException("Member with ID " + memberId + " not found"));
+        .orElseThrow(() -> new MemberNotFoundException());
 
     // Ask for confirmation before deleting the member.
     processMemberDeletion(memberToDelete, scanner);
@@ -775,7 +770,7 @@ public class Controller implements SystemController {
 
       } catch (InputMismatchException e) {
         scanner.nextLine();
-        modelView.displayErrorMessage("\nInvalid input. Please choose again.");
+        modelView.showInvalidInput();
       }
     }
 
@@ -788,10 +783,10 @@ public class Controller implements SystemController {
    * @param scanner Scanner for taking input
    * @return The chosen ItemCategory, or null if the user chooses to exit
    */
-  private ItemCategory promptUserForItemCategory(Scanner scanner) {
+  private ItemCategory promptForItemCategory(Scanner scanner) {
     ItemCategory itemCategory = ItemCategory.OTHER;
     boolean keepRunning = true;
-
+    // TODO: Move menu to view and implement ENUMs.
     while (keepRunning) {
       String categoryMenu = "\nEnter the category of the item by writing the number in the list\n"
           + "1: Tool\n"
@@ -804,9 +799,9 @@ public class Controller implements SystemController {
 
       int userChoice;
       try {
-        userChoice = Integer.parseInt(modelView.promptForInfo(categoryMenu, scanner));
+        userChoice = Integer.parseInt(modelView.promptForItemCategorySelection(categoryMenu, scanner));
       } catch (NumberFormatException e) {
-        modelView.displayMessage("Invalid input. Please enter a number.\n");
+        modelView.showInvalidInput();
         continue; // Go back to the beginning of the loop
       }
 
@@ -838,7 +833,7 @@ public class Controller implements SystemController {
         case 0:
           return null; // User chose to exit
         default:
-          modelView.displayMessage("Invalid choice. Please try again.\n");
+          modelView.showInvalidInput();
           break;
       }
     }
@@ -864,10 +859,10 @@ public class Controller implements SystemController {
     if (isConfirmed) {
       // Delete the member if confirmed.
       deleteMember(member);
-      modelView.displayMessage("Member " + member.getName() + " was successfully deleted.");
+      modelView.showSuccess();
     } else {
       // Deletion canceled.
-      modelView.displayMessage("Deletion canceled.");
+      modelView.returnToMainMenu();
     }
   }
 }

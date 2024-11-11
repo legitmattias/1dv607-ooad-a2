@@ -8,10 +8,8 @@ public class ItemNotFoundException extends RuntimeException {
   /**
    * Constructs a new {@link ItemNotFoundException} with the specified detail
    * message.
-   *
-   * @param message the detail message.
    */
-  public ItemNotFoundException(String message) {
-    super(message);
+  public ItemNotFoundException() {
+    super("Item not found.");
   }
 }

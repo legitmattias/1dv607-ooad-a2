@@ -79,7 +79,7 @@ public class ItemManager implements TimeObserver {
     findItem(updatedItem).ifPresentOrElse(
         itemToUpdate -> updateItemFields(itemToUpdate, updatedItem),
         () -> {
-          throw new ItemNotFoundException("Item with ID " + updatedItem.getId() + " was not found");
+          throw new ItemNotFoundException();
         });
   }
 

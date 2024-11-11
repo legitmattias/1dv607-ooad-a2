@@ -14,21 +14,6 @@ import model.dto.VerboseInfoDto;
 public class ModelView {
 
   /**
-   * Prints out a question to the user and returns the answer as a string.
-   *
-   * @param question A string containing a question to the user.
-   * @return A string containing the answer from the user.
-   */
-  public String promptForInfo(String question, Scanner scanner) {
-    String answer;
-    System.out.print(question);
-    scanner.nextLine();
-    answer = scanner.nextLine();
-
-    return answer;
-  }
-
-  /**
    * Presents the properties of a MemberDto object to the user.
    *
    * @param info The MemberDto Info object.
@@ -128,7 +113,7 @@ public class ModelView {
       counter++;
     }
 
-    System.out.println("\n Press 0 to cancel.");
+    System.out.print("\nChoose a member (Press 0 to cancel): ");
 
     return scanner.nextInt();
   }
@@ -161,11 +146,9 @@ public class ModelView {
    * @return True if deletion is confirmed.
    */
   public boolean confirmMemberDeletion(Scanner scanner) {
-    System.out.println("Are you sure you want to delete current member?");
-    System.out.println("1. Yes");
-    System.out.println("2. No, cancel deletion.");
-    int input = scanner.nextInt();
-    return input == 1;
+    System.out.println("Are you sure you want to delete current member? y/n");
+    String input = scanner.next();
+    return input.equals("y") || input.equals("Y");
   }
 
   /**
@@ -227,20 +210,186 @@ public class ModelView {
   }
 
   /**
-   * Displays a message to the user.
-   *
-   * @param message The message to display.
-   */
-  public void displayMessage(String message) {
-    System.out.println(message);
-  }
-
-  /**
    * Displays an error message to the user.
    *
    * @param message The message to be displayed.
    */
   public void displayErrorMessage(String message) {
-    System.out.println(message);
+    System.out.println("An error occured: " + message);
+  }
+
+  public void showSuccess() {
+    System.out.println("Success!");
+  }
+
+  public void returnToMainMenu() {
+    System.out.println("Returning to main menu.");
+  }
+
+  public void showInvalidInput() {
+    System.out.println("Invalid input.");
+  }
+
+  /**
+   * Prompts for the member's name.
+   *
+   * @param scanner The {@link Scanner} object for input.
+   * @return The member's name as a string.
+   */
+  public String promptForMemberName(Scanner scanner) {
+    return promptForStringInput("Enter name: ", scanner);
+  }
+
+  /**
+   * Prompts for the member's email.
+   *
+   * @param scanner The {@link Scanner} object for input.
+   * @return The member's email as a string.
+   */
+  public String promptForMemberEmail(Scanner scanner) {
+    return promptForStringInput("Enter email: ", scanner);
+  }
+
+  /**
+   * Prompts for the member's phone number.
+   *
+   * @param scanner The {@link Scanner} object for input.
+   * @return The member's phone number as a string.
+   */
+  public String promptForMemberPhoneNumber(Scanner scanner) {
+    return promptForStringInput("Enter phone number: ", scanner);
+  }
+
+  /**
+   * Prompts for the item's name.
+   *
+   * @param scanner The {@link Scanner} object for input.
+   * @return The item's name as a string.
+   */
+  public String promptForItemName(Scanner scanner) {
+    return promptForStringInput("Enter item name: ", scanner);
+  }
+
+  /**
+   * Prompts for the item's new name.
+   *
+   * @param scanner The {@link Scanner} object for input.
+   * @return The item's new name as a string.
+   */
+  public String promptForItemNewName(Scanner scanner) {
+    return promptForStringInput("Enter new item name (leave blank to keep current): ", scanner);
+  }
+
+  /**
+   * Prompts for the item's description.
+   *
+   * @param scanner The {@link Scanner} object for input.
+   * @return The item's description as a string.
+   */
+  public String promptForItemDescription(Scanner scanner) {
+    return promptForStringInput("Enter item description: ", scanner);
+  }
+
+  /**
+   * Prompts for the item's new description.
+   *
+   * @param scanner The {@link Scanner} object for input.
+   * @return The item's new description as a string.
+   */
+  public String promptForItemNewDescription(Scanner scanner) {
+    return promptForStringInput("Enter new item description (leave blank to keep current): ", scanner);
+  }
+
+  /**
+   * Prompts for the item's daily cost.
+   *
+   * @param scanner The {@link Scanner} object for input.
+   * @return The item's daily cost as an integer.
+   */
+  public int promptForItemDailyCost(Scanner scanner) {
+    return promptForIntInput("Enter cost per day: ", scanner);
+  }
+
+  /**
+   * Prompts for the item's new daily cost.
+   *
+   * @param scanner The {@link Scanner} object for input.
+   * @return The item's new daily cost as an integer.
+   */
+  public String promptForItemNewDailyCost(Scanner scanner) {
+    return promptForStringInput("Enter new cost per day (leave blank to keep current): ", scanner);
+  }
+
+  /**
+   * Prompts for the contract's start day.
+   *
+   * @param scanner The {@link Scanner} object for input.
+   * @return The contract's start day as an integer.
+   */
+  public int promptForContractStartDay(Scanner scanner) {
+    return promptForIntInput("Enter the start day for the contract: ", scanner);
+  }
+
+  /**
+   * Prompts for the number of days the contract will be in effect.
+   *
+   * @param scanner The {@link Scanner} object for input.
+   * @return The number of days for the contract as an integer.
+   */
+  public int promptForContractAmountOfDays(Scanner scanner) {
+    return promptForIntInput("Enter the number of days for the contract: ", scanner);
+  }
+
+  /**
+   * Prompts for the number of days to advance.
+   *
+   * @param scanner The {@link Scanner} object for input.
+   * @return The number of days to advance as an integer.
+   */
+  public int promptForNumberOfDaysToAdvance(Scanner scanner) {
+    return promptForIntInput("Enter the number of days to advance: ", scanner);
+  }
+
+  public String promptForMemberProperty(String choiceUpdateMenu, Scanner scanner) {
+    // TODO Implement ENUM returns.
+    throw new UnsupportedOperationException("Unimplemented method 'promptForMemberProperty'");
+  }
+
+  public String promptForItemCategorySelection(String categoryMenu, Scanner scanner) {
+    // TODO Implement ENUM returns.
+    throw new UnsupportedOperationException("Unimplemented method 'promptForItemCategorySelection'");
+  }
+
+  /**
+   * Displays the current day to the user.
+   *
+   * @param day The current day to be displayed.
+   */
+  public void displayCurrentDay(int day) {
+    System.out.println("Current day: " + day);
+  }
+
+  /**
+   * Prompts the user with a question and retrieves a string response.
+   *
+   * @param question The question to present to the user.
+   * @param scanner  The {@link Scanner} object for input.
+   * @return A string representing the user's answer.
+   */
+  private String promptForStringInput(String question, Scanner scanner) {
+    System.out.print(question);
+    return scanner.nextLine();
+  }
+
+  /**
+   * Prompts the user with a question and retrieves an integer response.
+   *
+   * @param question The question to present to the user.
+   * @param scanner  The {@link Scanner} object for input.
+   * @return An integer representing the user's answer.
+   */
+  private int promptForIntInput(String question, Scanner scanner) {
+    System.out.print(question);
+    return scanner.nextInt();
   }
 }

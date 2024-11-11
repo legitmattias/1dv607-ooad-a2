@@ -8,10 +8,8 @@ public class InvalidDayException extends RuntimeException {
   /**
    * Constructs a new {@link InvalidDayException} with the specified detail
    * message.
-   *
-   * @param message the detail message.
    */
-  public InvalidDayException(String message) {
-    super(message);
+  public InvalidDayException() {
+    super("Invalid day.");
   }
 }
