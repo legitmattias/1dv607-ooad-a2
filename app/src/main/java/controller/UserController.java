@@ -40,8 +40,22 @@ public class UserController {
    * @param memberId The ID of the member (if applicable).
    */
   public void start(Scanner scanner, String memberId) {
-    UserRole userRole = roleSelectionMenu(scanner);
-    handleMenu(scanner, userRole, memberId);
+    while (true) {
+      UserRole userRole = roleSelectionMenu(scanner);
+  
+      switch (userRole) {
+        case ADMIN:
+          handleAdminMenu(scanner);
+          break;
+        case MEMBER:
+          handleMemberMenu(scanner, memberId);
+          break;
+        case EXIT:
+          return;
+        case INVALID_ROLE:
+          break;
+      }
+    }
   }
 
   /**
@@ -57,38 +71,10 @@ public class UserController {
         return userSelectedRole;
       } catch (InputMismatchException e) {
         scanner.nextLine();
-        userView.displayErrorMessage("\nInvalid input. No role selected.");
+        userView.showInvalidInput();
       } catch (IllegalArgumentException e) {
         scanner.nextLine();
-        userView.displayErrorMessage("\n" + e.getMessage());
-      }
-    }
-  }
-
-  /**
-   * Displays the appropriate menu based on the selected {@link UserRole} and
-   * delegates actions to the controller.
-   *
-   * @param scanner  The {@link Scanner} object to capture user input.
-   * @param userRole The selected {@link UserRole}.
-   * @param memberId The ID of the member (for member-specific actions).
-   */
-  private void handleMenu(Scanner scanner, UserRole userRole, String memberId) {
-    boolean keepRunning = true;
-
-    while (keepRunning) {
-      switch (userRole) {
-        case ADMIN:
-          handleAdminMenu(scanner);
-          break;
-        case MEMBER:
-          handleMemberMenu(scanner, memberId);
-          break;
-        case EXIT:
-          keepRunning = false;
-          break;
-        default:
-          break;
+        userView.displayErrorMessage(e.getMessage());
       }
     }
   }
@@ -99,9 +85,7 @@ public class UserController {
    * @param scanner The {@link Scanner} object to capture user input.
    */
   private void handleAdminMenu(Scanner scanner) {
-    boolean keepRunning = true;
-
-    while (keepRunning) {
+    while (true) {
       try {
         UserChoice userChoice = userView.promptAdminMenu(scanner);
 
@@ -131,14 +115,13 @@ public class UserController {
             controller.handleVerboseMemberInfo();
             break;
           case EXIT:
-            keepRunning = false;
-            break;
+            return;
           default:
             break;
         }
       } catch (InputMismatchException e) {
         scanner.nextLine();
-        userView.displayErrorMessage("\nInvalid input.");
+        userView.showInvalidInput();
       }
     }
   }
@@ -150,9 +133,7 @@ public class UserController {
    * @param memberId The ID of the member for member-specific actions.
    */
   private void handleMemberMenu(Scanner scanner, String memberId) {
-    boolean keepRunning = true;
-
-    while (keepRunning) {
+    while (true) {
       try {
         UserChoice userChoice = userView.promptMemberChoice(scanner);
 
@@ -176,14 +157,13 @@ public class UserController {
             controller.handleVerboseMemberInfo();
             break;
           case EXIT:
-            keepRunning = false;
-            break;
+            return;
           default:
             break;
         }
       } catch (InputMismatchException e) {
         scanner.nextLine();
-        userView.displayErrorMessage("\nInvalid input.");
+        userView.showInvalidInput();
       }
     }
   }

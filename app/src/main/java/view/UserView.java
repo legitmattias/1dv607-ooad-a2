@@ -47,7 +47,7 @@ public class UserView {
         return UserChoice.VIEW_SIMPLE_MEMBER_INFO;
       case 6:
         return UserChoice.VIEW_VERBOSE_MEMBER_INFO;
-      case 7:
+      case 0:
         return UserChoice.EXIT;
       default:
         return UserChoice.INVALID_CHOICE;
@@ -113,5 +113,12 @@ public class UserView {
    */
   public void displayErrorMessage(String errorMessage) {
     System.out.println(errorMessage);
+  }
+
+  /**
+   * Display an error message that input is invalid.
+   */
+  public void showInvalidInput() {
+    System.out.println("Invalid input.");
   }
 }
