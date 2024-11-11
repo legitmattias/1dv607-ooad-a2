@@ -27,6 +27,9 @@ public class UserView {
         + "4. View full Member information\n"
         + "5. View simple member information\n"
         + "6. View verbose member information\n"
+        + "7. Update member information\n"
+        + "8. Update item information\n"
+        + "9. List all items\n"
         + "0. Back\n"
         + "\nEnter choice: ";
 
@@ -47,6 +50,12 @@ public class UserView {
         return UserChoice.VIEW_SIMPLE_MEMBER_INFO;
       case 6:
         return UserChoice.VIEW_VERBOSE_MEMBER_INFO;
+      case 7:
+        return UserChoice.UPDATE_MEMBER;
+      case 8:
+        return UserChoice.UPDATE_ITEM;
+      case 9:
+        return UserChoice.LIST_ITEMS;
       case 0:
         return UserChoice.EXIT;
       default:
@@ -70,6 +79,9 @@ public class UserView {
         + "6. View full Member information\n"
         + "7. View simple member information\n"
         + "8. View verbose member information\n"
+        + "9. Update member information\n"
+        + "10. Update item information\n"
+        + "11. List all items\n"
         + "0. Back\n"
         + "\nEnter choice: ";
 
@@ -94,6 +106,12 @@ public class UserView {
         return UserChoice.VIEW_SIMPLE_MEMBER_INFO;
       case 8:
         return UserChoice.VIEW_VERBOSE_MEMBER_INFO;
+      case 9:
+        return UserChoice.UPDATE_MEMBER;
+      case 10:
+        return UserChoice.UPDATE_ITEM;
+      case 11:
+        return UserChoice.LIST_ITEMS;
       case 0:
         return UserChoice.EXIT;
       default:

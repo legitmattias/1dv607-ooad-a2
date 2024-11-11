@@ -133,6 +133,7 @@ public class ModelView {
       System.out.println("  Name: " + item.getName());
       System.out.println("  Category: " + item.getCategory());
       System.out.println("____________________________");
+      counter++;
     }
 
     System.out.println("\n Press 0 to cancel.");
@@ -277,6 +278,7 @@ public class ModelView {
    * @return The item's new name as a string.
    */
   public String promptForItemNewName(Scanner scanner) {
+    scanner.nextLine();
     return promptForStringInput("Enter new item name (leave blank to keep current): ", scanner);
   }
 
