@@ -5,6 +5,7 @@ import java.util.InputMismatchException;
 import java.util.Scanner;
 import java.util.stream.Collectors;
 import model.contract.ContractManager;
+import model.database.MockDatabase;
 import model.dto.ContractDto;
 import model.dto.ItemDto;
 import model.dto.MemberDto;
@@ -53,22 +54,13 @@ public class Controller implements SystemController {
    *
    * @param modelView       the {@link ModelView} instance to interact with the
    *                        user interface.
-   * @param contractManager the {@link ContractManager} responsible for managing
-   *                        contract-related operations.
-   * @param itemManager     the {@link ItemManager} responsible for managing
-   *                        item-related operations.
-   * @param memberManager   the {@link MemberManager} responsible for managing
-   *                        member-related operations.
-   * @param time            the {@link Time} instance for handling time-related
-   *                        operations.
    */
-  public Controller(ModelView modelView, ContractManager contractManager,
-      ItemManager itemManager, MemberManager memberManager, Time time) {
-    this.time = time;
+  public Controller(ModelView modelView, MockDatabase mockDatabase) {
+    this.time = new Time();
     this.modelView = modelView;
-    this.contractManager = contractManager;
-    this.itemManager = itemManager;
-    this.memberManager = memberManager;
+    this.contractManager = new ContractManager(time.getDay(), mockDatabase);
+    this.itemManager = new ItemManager(time.getDay(), mockDatabase);
+    this.memberManager = new MemberManager(time.getDay(), mockDatabase);
   }
 
   /**

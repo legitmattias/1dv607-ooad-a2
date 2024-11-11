@@ -42,7 +42,7 @@ public class UserController {
   public void start(Scanner scanner, String memberId) {
     while (true) {
       UserRole userRole = roleSelectionMenu(scanner);
-  
+
       switch (userRole) {
         case ADMIN:
           handleAdminMenu(scanner);
@@ -53,6 +53,8 @@ public class UserController {
         case EXIT:
           return;
         case INVALID_ROLE:
+          break;
+        default:
           break;
       }
     }
