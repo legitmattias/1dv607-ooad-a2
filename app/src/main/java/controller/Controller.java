@@ -5,6 +5,7 @@ import java.util.InputMismatchException;
 import java.util.Scanner;
 import java.util.stream.Collectors;
 import model.contract.ContractManager;
+import model.database.MockDatabase;
 import model.dto.ContractDto;
 import model.dto.ItemDto;
 import model.dto.MemberDto;
@@ -17,6 +18,8 @@ import model.item.ItemManager;
 import model.member.Member;
 import model.member.MemberManager;
 import model.time.Time;
+import view.ItemCategorySelection;
+import view.MemberProperty;
 import view.ModelView;
 
 /**
@@ -51,24 +54,15 @@ public class Controller implements SystemController {
    * model.
    * </p>
    *
-   * @param modelView       the {@link ModelView} instance to interact with the
-   *                        user interface.
-   * @param contractManager the {@link ContractManager} responsible for managing
-   *                        contract-related operations.
-   * @param itemManager     the {@link ItemManager} responsible for managing
-   *                        item-related operations.
-   * @param memberManager   the {@link MemberManager} responsible for managing
-   *                        member-related operations.
-   * @param time            the {@link Time} instance for handling time-related
-   *                        operations.
+   * @param modelView the {@link ModelView} instance to interact with the
+   *                  user interface.
    */
-  public Controller(ModelView modelView, ContractManager contractManager,
-      ItemManager itemManager, MemberManager memberManager, Time time) {
-    this.time = time;
+  public Controller(ModelView modelView, MockDatabase mockDatabase) {
+    this.time = new Time();
     this.modelView = modelView;
-    this.contractManager = contractManager;
-    this.itemManager = itemManager;
-    this.memberManager = memberManager;
+    this.contractManager = new ContractManager(time.getDay(), mockDatabase);
+    this.itemManager = new ItemManager(time.getDay(), mockDatabase);
+    this.memberManager = new MemberManager(time.getDay(), mockDatabase);
   }
 
   /**
@@ -103,7 +97,7 @@ public class Controller implements SystemController {
       ItemCategory itemCategory = promptForItemCategory(scanner);
       if (itemCategory == null) {
         modelView.returnToMainMenu();
-        return; // Exit if the user chose to exit
+        return;
       }
 
       String itemDescription = modelView.promptForItemDescription(scanner);
@@ -255,35 +249,27 @@ public class Controller implements SystemController {
    */
   public void handleUpdateMember(String id, Scanner scanner) {
     try {
-
-      // TODO: Move menu to view and implement ENUMs.
-      String choiceUpdateMenu = "1. Update name\n"
-          + "2. Update email\n"
-          + "3. Update phone number\n"
-          + "0. Exit\n";
-
       memberManager.getMemberById(id).ifPresent(member -> {
         boolean keepRunning = true;
         while (keepRunning) {
           try {
 
-            String userInput = modelView.promptForMemberProperty(choiceUpdateMenu, scanner);
-            int choice = Integer.parseInt(userInput);
+            MemberProperty memberProperty = modelView.promptForMemberProperty(scanner);
 
-            switch (choice) {
-              case 1:
+            switch (memberProperty) {
+              case NAME:
                 String newName = modelView.promptForMemberName(scanner);
                 member.setName(newName);
                 break;
-              case 2:
+              case EMAIL:
                 String nameEmail = modelView.promptForMemberEmail(scanner);
                 member.setEmail(nameEmail);
                 break;
-              case 3:
+              case PHONENUMBER:
                 String newPhoneNumber = modelView.promptForMemberPhoneNumber(scanner);
                 member.setPhoneNumber(newPhoneNumber);
                 break;
-              case 0:
+              case EXIT:
                 keepRunning = false;
                 break;
               default:
@@ -376,6 +362,10 @@ public class Controller implements SystemController {
 
       String newName = modelView.promptForItemNewName(scanner);
       ItemCategory newCategory = promptForItemCategory(scanner);
+      if (newCategory == null) {
+        modelView.returnToMainMenu();
+        return;
+      }
       String newDescription = modelView.promptForItemNewDescription(scanner);
       String costInput = modelView.promptForItemNewDailyCost(scanner);
       Integer newCostPerDay = costInput.isBlank() ? null : Integer.parseInt(costInput);
@@ -420,6 +410,10 @@ public class Controller implements SystemController {
 
       String newName = modelView.promptForItemNewName(scanner);
       ItemCategory newCategory = promptForItemCategory(scanner);
+      if (newCategory == null) {
+        modelView.returnToMainMenu();
+        return;
+      }
       String newDescription = modelView.promptForItemNewDescription(scanner);
       String costInput = modelView.promptForItemNewDailyCost(scanner);
       Integer newCostPerDay = costInput.isBlank() ? null : Integer.parseInt(costInput);
@@ -784,60 +778,28 @@ public class Controller implements SystemController {
    * @return The chosen ItemCategory, or null if the user chooses to exit
    */
   private ItemCategory promptForItemCategory(Scanner scanner) {
-    ItemCategory itemCategory = ItemCategory.OTHER;
-    boolean keepRunning = true;
-    // TODO: Move menu to view and implement ENUMs.
-    while (keepRunning) {
-      String categoryMenu = "\nEnter the category of the item by writing the number in the list\n"
-          + "1: Tool\n"
-          + "2: Vehicle\n"
-          + "3: Game\n"
-          + "4: Toy\n"
-          + "5: Sport\n"
-          + "6: Other\n\n"
-          + "Press 0 to exit";
-
-      int userChoice;
-      try {
-        userChoice = Integer.parseInt(modelView.promptForItemCategorySelection(categoryMenu, scanner));
-      } catch (NumberFormatException e) {
-        modelView.showInvalidInput();
-        continue; // Go back to the beginning of the loop
-      }
-
+    while (true) {
+      ItemCategorySelection userChoice = modelView.promptForItemCategorySelection(scanner);
       switch (userChoice) {
-        case 1:
-          itemCategory = ItemCategory.TOOL;
-          keepRunning = false;
-          break;
-        case 2:
-          itemCategory = ItemCategory.VEHICLE;
-          keepRunning = false;
-          break;
-        case 3:
-          itemCategory = ItemCategory.GAME;
-          keepRunning = false;
-          break;
-        case 4:
-          itemCategory = ItemCategory.TOY;
-          keepRunning = false;
-          break;
-        case 5:
-          itemCategory = ItemCategory.SPORT;
-          keepRunning = false;
-          break;
-        case 6:
-          itemCategory = ItemCategory.OTHER;
-          keepRunning = false;
-          break;
-        case 0:
-          return null; // User chose to exit
+        case TOOL:
+          return ItemCategory.TOOL;
+        case VEHICLE:
+          return ItemCategory.VEHICLE;
+        case GAME:
+          return ItemCategory.GAME;
+        case TOY:
+          return ItemCategory.TOY;
+        case SPORT:
+          return ItemCategory.SPORT;
+        case OTHER:
+          return ItemCategory.OTHER;
+        case EXIT:
+          return null;
         default:
           modelView.showInvalidInput();
           break;
       }
     }
-    return itemCategory;
   }
 
   /**
