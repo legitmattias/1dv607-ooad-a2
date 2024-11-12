@@ -128,6 +128,7 @@ public class ModelView {
    */
   public int promptForItemSelection(ArrayList<ItemDto> items, Scanner scanner) {
     int counter = 1;
+    System.out.println("\n");
     for (ItemDto item : items) {
       System.out.println(counter + ":");
       System.out.println("  Name: " + item.getName());
@@ -136,7 +137,7 @@ public class ModelView {
       counter++;
     }
 
-    System.out.println("\n Press 0 to cancel.");
+    System.out.println("\nChoose an item.\n Press 0 to cancel.");
 
     return scanner.nextInt();
   }
@@ -450,5 +451,35 @@ public class ModelView {
     int input = scanner.nextInt(); 
     scanner.nextLine();
     return input;
+  }
+
+  /**
+   * Presents the item information to the user.
+   *
+   * @param allContractDtos The list of all contracts.
+   * @param itemDto The item to present.
+   */
+  public void presentItemInfo(ArrayList<ContractDto> allContractDtos, ItemDto itemDto) {
+    System.out.println("Item name: " + itemDto.getName());
+    System.out.println("Item category: " + itemDto.getCategory());
+    System.out.println("Item description: " + itemDto.getDescription());
+    System.out.println("Item cost per day: " + itemDto.getCostPerDay());
+    System.out.println("Contracts:");
+    System.out.println("____________________________");
+    if (allContractDtos.isEmpty()) {
+      System.out.println("No contracts for this item.");
+    } else {
+      presentItemContracts(allContractDtos);
+    }
+  }
+
+  private void presentItemContracts(ArrayList<ContractDto> contractDtos) {
+    for (ContractDto contractDto : contractDtos) {
+      System.out.println("    Contract start day: " + contractDto.getStartDay());
+      System.out.println("    Contract end day: " + contractDto.getEndDay());
+      System.out.println("    Contract borrower name: " + contractDto.getBorrowerName());
+      System.out.println("    Contract status: " + contractDto.getStatus());
+      System.out.println("____________________________");
+    }
   }
 }

@@ -123,7 +123,7 @@ public class UserController {
             controller.handleUpdateItem(scanner);
             break;
           case LIST_ITEMS:
-            controller.handleListItems();
+            controller.handleListItems(scanner);
             break;
           case EXIT:
             return;
@@ -174,7 +174,7 @@ public class UserController {
             controller.handleUpdateItem(memberId, scanner);
             break;
           case LIST_ITEMS:
-            controller.handleListItems();
+            controller.handleListItems(scanner);
             break;
           case EXIT:
             return;
