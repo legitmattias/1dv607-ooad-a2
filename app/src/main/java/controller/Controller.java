@@ -2,6 +2,7 @@ package controller;
 
 import java.util.ArrayList;
 import java.util.InputMismatchException;
+import java.util.NoSuchElementException;
 import java.util.Scanner;
 import java.util.stream.Collectors;
 import model.contract.Contract;
@@ -838,21 +839,33 @@ public class Controller implements SystemController {
 
   @Override
   public void handleListItems(Scanner scanner) {
-    try {
-      ArrayList<Item> allItems = getAllItems();
-      ArrayList<ItemDto> itemDtos = convertItemsToDtos(allItems);
+    ArrayList<Item> allItems = getAllItems();
+    ArrayList<ItemDto> itemDtos = convertItemsToDtos(allItems);
 
-      int userChoice = modelView.promptForItemSelection(itemDtos, scanner);
-      ItemDto selectedItemDto = itemDtos.get(userChoice - 1);
-      Item selectedItem = itemManager.getItemById(selectedItemDto.getId()).orElseThrow();
+    while (true) {
+      try {
+        int userChoice = modelView.promptForItemSelection(itemDtos, scanner) - 1;
+        
+        if (userChoice == -1) {
+          modelView.returnToMainMenu();
+          return;
+        }
 
-      // Put together arraylists of contracts
-      ArrayList<Contract> allContracts = contractManager.getContractsOfItem(selectedItem);
+        ItemDto selectedItemDto = itemDtos.get(userChoice);
+        Item selectedItem = itemManager.getItemById(selectedItemDto.getId()).orElseThrow();
+        
+        // Put together arraylists of contracts
+        ArrayList<Contract> allContracts = contractManager.getContractsOfItem(selectedItem);
 
-      ArrayList<ContractDto> allContractDtos = convertContractsToDtos(allContracts);
-      modelView.presentItemInfo(allContractDtos, selectedItemDto);
-    } catch (Exception e) {
-      modelView.displayErrorMessage(e.getMessage());
+        ArrayList<ContractDto> allContractDtos = convertContractsToDtos(allContracts);
+        modelView.presentItemInfo(allContractDtos, selectedItemDto);
+        return;
+      } catch(IndexOutOfBoundsException | NoSuchElementException e) {
+        scanner.nextLine();
+        modelView.showInvalidInput();
+      } catch (Exception e) {
+        modelView.displayErrorMessage(e.getMessage());
+      }
     }
   }
 
