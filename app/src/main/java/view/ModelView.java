@@ -128,6 +128,7 @@ public class ModelView {
    */
   public int promptForItemSelection(ArrayList<ItemDto> items, Scanner scanner) {
     int counter = 1;
+    System.out.println("\n");
     for (ItemDto item : items) {
       System.out.println(counter + ":");
       System.out.println("  Name: " + item.getName());
@@ -136,7 +137,7 @@ public class ModelView {
       counter++;
     }
 
-    System.out.println("\n Press 0 to cancel.");
+    System.out.println("\nChoose an item.\n Press 0 to cancel.");
 
     return scanner.nextInt();
   }
@@ -175,16 +176,6 @@ public class ModelView {
   }
 
   /**
-   * Prompts the user with a question of how many days to advance.
-   *
-   * @return An integer that equals the amount of days to increment with.
-   */
-  public int promptForAdvanceDay(Scanner scanner) {
-    System.out.println("How many days do you want to advance?");
-    return scanner.nextInt();
-  }
-
-  /**
    * Prompts a question to the user about what item the user owuld like to borrow.
    * Displays a list of all items.
    *
@@ -216,19 +207,19 @@ public class ModelView {
    * @param message The message to be displayed.
    */
   public void displayErrorMessage(String message) {
-    System.out.println("An error occured: " + message);
+    System.out.println("\nAn error occured: " + message);
   }
 
   public void showSuccess() {
-    System.out.println("Success!");
+    System.out.println("\nOperation succeeded.\n");
   }
 
   public void returnToMainMenu() {
-    System.out.println("Returning to main menu.");
+    System.out.println("\nReturning to main menu...\n");
   }
 
   public void showInvalidInput() {
-    System.out.println("Invalid input.");
+    System.out.println("\nInvalid input.\n");
   }
 
   /**
@@ -394,7 +385,8 @@ public class ModelView {
         + "4: Toy\n"
         + "5: Sport\n"
         + "6: Other\n"
-        + "0: Exit\n";
+        + "0: Exit\n"
+        + "\nEnter choice: ";
 
     int userChoice = promptForIntInput(categoryMenu, scanner);
     switch (userChoice) {
@@ -450,5 +442,35 @@ public class ModelView {
     int input = scanner.nextInt(); 
     scanner.nextLine();
     return input;
+  }
+
+  /**
+   * Presents the item information to the user.
+   *
+   * @param allContractDtos The list of all contracts.
+   * @param itemDto The item to present.
+   */
+  public void presentItemInfo(ArrayList<ContractDto> allContractDtos, ItemDto itemDto) {
+    System.out.println("Item name: " + itemDto.getName());
+    System.out.println("Item category: " + itemDto.getCategory());
+    System.out.println("Item description: " + itemDto.getDescription());
+    System.out.println("Item cost per day: " + itemDto.getCostPerDay());
+    System.out.println("Contracts:");
+    System.out.println("____________________________");
+    if (allContractDtos.isEmpty()) {
+      System.out.println("No contracts for this item.");
+    } else {
+      presentItemContracts(allContractDtos);
+    }
+  }
+
+  private void presentItemContracts(ArrayList<ContractDto> contractDtos) {
+    for (ContractDto contractDto : contractDtos) {
+      System.out.println("    Contract start day: " + contractDto.getStartDay());
+      System.out.println("    Contract end day: " + contractDto.getEndDay());
+      System.out.println("    Contract borrower name: " + contractDto.getBorrowerName());
+      System.out.println("    Contract status: " + contractDto.getStatus());
+      System.out.println("____________________________");
+    }
   }
 }

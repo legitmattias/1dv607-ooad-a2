@@ -136,5 +136,5 @@ public interface SystemController {
   /**
    * Handles the process of listing all items.
    */
-  public void handleListItems();
+  public void handleListItems(Scanner scanner);
 }
