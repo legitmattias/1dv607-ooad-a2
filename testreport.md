@@ -3,7 +3,7 @@
 **Test Report**  
 **Date**: 2024-11-17  
 **Environment**: Ubuntu 24.04.1 LTS, openjdk 17.0.2  
-**Performed by**: Mattias Ubbesen, Alex Lindström, Alex Söderberg.
+**Performed by**: Mattias Ubbesen (mu222cu), Alex Lindström (al223gv), Alex Söderberg (as228gc)
 
 | Test case | Result | Note                          |
 |-----------|--------|-------------------------------|

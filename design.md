@@ -1,5 +1,7 @@
-# Boatclub OO-Design
+# Stuff Lending System-Design
 This document describes the design according to the requirements presented in assignment 2.
+
+**Performed by**: Mattias Ubbesen (mu222cu), Alex Lindström (al223gv), Alex Söderberg (as228gc)
 
 ## Architectural Overview
 The application uses the model-view-controller (MVC) architectural pattern. The view is passive and gets called from the controller. The view may only read information from the model, not directly change it.
