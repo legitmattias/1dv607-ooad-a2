@@ -20,6 +20,8 @@ public class UserView {
    * @return The {@link UserChoice} selected by the user.
    */
   public UserChoice promptMemberChoice(Scanner scanner) {
+    displayCurrentUserInfo();
+
     String memberSelectionMenu = "\nMember menu:\n"
         + "1. Delete member\n"
         + "2. Create item\n"
@@ -33,7 +35,7 @@ public class UserView {
         + "0. Back\n"
         + "\nEnter choice: ";
 
-    System.out.println(memberSelectionMenu);
+    System.out.print(memberSelectionMenu);
 
     int memberChoice = scanner.nextInt();
 
@@ -85,7 +87,7 @@ public class UserView {
         + "0. Back\n"
         + "\nEnter choice: ";
 
-    System.out.println(adminSelectionMenu);
+    System.out.print(adminSelectionMenu);
 
     int adminChoice = scanner.nextInt();
 
@@ -138,5 +140,9 @@ public class UserView {
    */
   public void showInvalidInput() {
     System.out.println("Invalid input.");
+  }
+
+  private void displayCurrentUserInfo() {
+    System.out.println("\n\nCurrent user is a preset member");;
   }
 }

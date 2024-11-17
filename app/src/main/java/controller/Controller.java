@@ -478,6 +478,7 @@ public class Controller implements SystemController {
       modelView.displayCurrentDay(time.getDay());
       int numberOfDays = modelView.promptForNumberOfDaysToAdvance(scanner);
       time.advanceDay(numberOfDays);
+      modelView.showSuccess();
       modelView.displayCurrentDay(time.getDay());
     } catch (Exception e) {
       modelView.displayErrorMessage(e.getMessage());
@@ -860,7 +861,7 @@ public class Controller implements SystemController {
         ArrayList<ContractDto> allContractDtos = convertContractsToDtos(allContracts);
         modelView.presentItemInfo(allContractDtos, selectedItemDto);
         return;
-      } catch(IndexOutOfBoundsException | NoSuchElementException e) {
+      } catch (IndexOutOfBoundsException | NoSuchElementException e) {
         scanner.nextLine();
         modelView.showInvalidInput();
       } catch (Exception e) {
