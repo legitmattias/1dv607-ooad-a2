@@ -31,6 +31,7 @@ The system is structured into several layers to ensure modularity and maintainab
 - Retrieve information about members, including:
   - **Simple Info**: Displays basic details.
   - **Verbose Info**: Includes detailed information about items owned and contracts.
+  - **Full Info**: Displays personal data for a member.
 
 #### Item Management
 - Create and manage items with the following attributes:
@@ -51,6 +52,19 @@ The system is structured into several layers to ensure modularity and maintainab
 
 ---
 
+## Additional Implementation Details
+
+1. **Defensive Handling in Managers**:
+   - The `MemberManager`, `ItemManager`, and `ContractManager` always return copies of `Member`, `Item`, and `Contract` objects. This ensures that the controller layer does not manipulate the actual objects directly. Instead, after the controller applies any changes to the copies, the updated data is passed back to the managers, which then update the actual objects. This design enhances the integrity of the model.
+
+2. **Use of DTOs**:
+   - The controller layer uses Data Transfer Objects (DTOs) to pass data about members, items, and contracts to the view layer. This abstraction separates the internal implementation of objects from the data presented to the user.
+
+3. **Interfaces**:
+   - Multiple interfaces are used where appropriate to define contracts and promote flexibility in the system's architecture.
+
+---
+
 ## Improvements from Feedback
 
 Based on the feedback received, we implemented the following changes:
@@ -62,14 +76,3 @@ Based on the feedback received, we implemented the following changes:
    - Resolved a bug where the `advance day` feature was not working correctly.
 4. **Resolved Checkstyle and FindBugs Issues**:
    - Refactored code to address all reported issues, including defensive copying and avoiding mutable objects being passed to the controller.
-
----
-
-## Attachments
-
-- **`design.md`**: Contains all design diagrams illustrating the structure and behavior of the system.
-- **`testreport.md`**: Summarizes the test cases and results, showing that all tests have passed successfully.
-
----
-
-This implementation adheres to the requirements outlined in the assignment and incorporates feedback to ensure robustness and maintainability.
