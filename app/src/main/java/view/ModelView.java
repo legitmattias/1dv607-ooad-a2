@@ -21,7 +21,7 @@ public class ModelView {
   public void presentFullMemberInfo(MemberDto info) {
     System.out.println("ID: " + info.getId());
     System.out.println("Name: " + info.getName());
-    System.out.println("Email" + info.getEmail());
+    System.out.println("Email: " + info.getEmail());
     System.out.println("Phone number: " + info.getPhoneNumber());
     System.out.println("Credits: " + info.getCredits());
     System.out.println("Creation day: " + info.getCreationDay());
