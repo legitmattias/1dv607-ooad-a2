@@ -30,7 +30,7 @@ public class RoleSelectionView {
         + "0. Exit\n"
         + "\nEnter choice: ";
 
-    System.out.println(roleSelection);
+    System.out.print(roleSelection);
 
     int userChoice = scanner.nextInt();
 

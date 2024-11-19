@@ -2,8 +2,10 @@ package controller;
 
 import java.util.ArrayList;
 import java.util.InputMismatchException;
+import java.util.NoSuchElementException;
 import java.util.Scanner;
 import java.util.stream.Collectors;
+import model.contract.Contract;
 import model.contract.ContractManager;
 import model.database.MockDatabase;
 import model.dto.ContractDto;
@@ -476,6 +478,7 @@ public class Controller implements SystemController {
       modelView.displayCurrentDay(time.getDay());
       int numberOfDays = modelView.promptForNumberOfDaysToAdvance(scanner);
       time.advanceDay(numberOfDays);
+      modelView.showSuccess();
       modelView.displayCurrentDay(time.getDay());
     } catch (Exception e) {
       modelView.displayErrorMessage(e.getMessage());
@@ -620,7 +623,9 @@ public class Controller implements SystemController {
               ContractDto contractDto = new ContractDto(
                   contract.getBorrower().getName(),
                   contract.getStartDay(),
-                  contract.getEndDay());
+                  contract.getEndDay(),
+                  contract.getStatus()
+                );
               itemDto.setActiveContract(contractDto);
             }, () -> {
               // Handle the case when there is no active contract.
@@ -834,8 +839,44 @@ public class Controller implements SystemController {
   }
 
   @Override
-  public void handleListItems() {
-    // TODO Auto-generated method stub
-    throw new UnsupportedOperationException("Unimplemented method 'handleListItems'");
+  public void handleListItems(Scanner scanner) {
+    ArrayList<Item> allItems = getAllItems();
+    ArrayList<ItemDto> itemDtos = convertItemsToDtos(allItems);
+
+    while (true) {
+      try {
+        int userChoice = modelView.promptForItemSelection(itemDtos, scanner) - 1;
+        
+        if (userChoice == -1) {
+          modelView.returnToMainMenu();
+          return;
+        }
+
+        ItemDto selectedItemDto = itemDtos.get(userChoice);
+        Item selectedItem = itemManager.getItemById(selectedItemDto.getId()).orElseThrow();
+        
+        // Put together arraylists of contracts
+        ArrayList<Contract> allContracts = contractManager.getContractsOfItem(selectedItem);
+
+        ArrayList<ContractDto> allContractDtos = convertContractsToDtos(allContracts);
+        modelView.presentItemInfo(allContractDtos, selectedItemDto);
+        return;
+      } catch (IndexOutOfBoundsException | NoSuchElementException e) {
+        scanner.nextLine();
+        modelView.showInvalidInput();
+      } catch (Exception e) {
+        modelView.displayErrorMessage(e.getMessage());
+      }
+    }
+  }
+
+  private ArrayList<ContractDto> convertContractsToDtos(ArrayList<Contract> contracts) {
+    return contracts.stream()
+        .map(contract -> new ContractDto(
+            contract.getBorrower().getName(),
+            contract.getStartDay(),
+            contract.getEndDay(),
+            contract.getStatus()))
+        .collect(Collectors.toCollection(ArrayList::new));
   }
 }
